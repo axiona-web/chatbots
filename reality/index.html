@@ -547,11 +547,9 @@ nav{top:38px !important}.hero{padding-top:160px !important}
   </div>
 </div>
 
-<script src="/site.js?v=20260928g"></script>
+<script src="/site.js?v=20261129g"></script>
 <script>
 (function(){
-  // Firemný Make webhook (axiona-dopyty) — jediný zdroj pravdy je WEBHOOK v /site.js
-  var WEBHOOK_URL = window.WEBHOOK;
   var SEND_URL = 'https://api.axiona-group.sk/send.php';
 
   function track(name, params){ try{ if(typeof gtag === 'function') gtag('event', name, params || {}); }catch(e){} }
@@ -659,9 +657,8 @@ nav{top:38px !important}.hero{padding-top:160px !important}
         .then(function(r){ return r.ok; })
         .catch(function(){ return false; });
     }
-    // e-mail (send.php) aj tabuľka (Make) paralelne — dopyt sa nestratí, ak jedna cesta zlyhá
+    // send.php pošle e-mail a zapíše dopyt do tabuľky (Make) zo servera
     var jobs = [post(SEND_URL)];
-    if(WEBHOOK_URL) jobs.push(post(WEBHOOK_URL));
 
     Promise.all(jobs).then(function(results){
       if(results.indexOf(true) !== -1){

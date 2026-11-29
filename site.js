@@ -1,6 +1,5 @@
 // ===== Axiona Group — shared site JS =====
 var EMAIL   = 'office@axiona-group.sk';
-var WEBHOOK = 'https://hook.eu1.make.com/2guic4tnnrc6ci6n3mqmjveaw1vhw1v8';
 
 // JAZYK STRÁNKY (sk / en / de) — texty, ktoré vypisuje JavaScript
 var LANG = (document.documentElement.lang || 'sk').slice(0, 2);
@@ -118,7 +117,6 @@ function submitForm(){
   .then(function(){
     document.getElementById('contact-form').style.display = 'none';
     document.getElementById('form-success').style.display = 'block';
-    fetch(WEBHOOK, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)}).catch(function(){});
   })
   .catch(function(){
     btn.disabled = false;

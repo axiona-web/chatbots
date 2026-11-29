@@ -10,12 +10,56 @@ header('Access-Control-Allow-Methods: POST');
 header('Access-Control-Allow-Headers: Content-Type');
 header('Content-Type: application/json; charset=UTF-8');
 
+// Adresa Make webhooku (tabuľka axiona-dopyty) je len na serveri v send-config.php, nie v kóde webu.
+// Vzor: send-config.example.php. Súbor send-config.php sa do repozitára neukladá.
+$config = [];
+if (is_file(__DIR__ . '/send-config.php')) {
+    $loaded = include __DIR__ . '/send-config.php';
+    if (is_array($loaded)) {
+        $config = $loaded;
+    }
+}
+$hook = isset($config['make_webhook']) && is_string($config['make_webhook']) ? trim($config['make_webhook']) : '';
+if ($hook !== '' && (strpos($hook, 'https://') !== 0 || strpos($hook, 'SEM_VLOZTE') !== false)) {
+    $hook = '';
+}
+
+// Kontrola nasadenia bez odoslania dopytu: GET send.php?ping=1 → verzia a či je nastavená tabuľka
+if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['ping'])) {
+    echo json_encode(['ok' => true, 'v' => 2, 'sheet' => $hook !== '']);
+    exit;
+}
+
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     echo json_encode(['ok' => false]);
     exit;
 }
 
 date_default_timezone_set('Europe/Bratislava');
+
+// Obmedzenie počtu odoslaní z jednej IP adresy (ochrana tabuľky a schránky pred zaplavením)
+function rate_limited($limit, $window) {
+    $ip = isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : 'unknown';
+    $file = rtrim(sys_get_temp_dir(), '/') . '/axiona-send-' . hash('sha256', $ip) . '.json';
+    $now = time();
+    $hits = [];
+    if (is_file($file)) {
+        $old = json_decode((string) @file_get_contents($file), true);
+        if (is_array($old)) {
+            foreach ($old as $t) {
+                if (is_int($t) && $t > $now - $window) {
+                    $hits[] = $t;
+                }
+            }
+        }
+    }
+    if (count($hits) >= $limit) {
+        return true;
+    }
+    $hits[] = $now;
+    @file_put_contents($file, json_encode($hits), LOCK_EX);
+    return false;
+}
 
 $data = json_decode(file_get_contents('php://input'), true);
 if (!is_array($data)) {
@@ -25,6 +69,12 @@ if (!is_array($data)) {
 // Honeypot: vyplnené skryté pole company_website = robot → rovnaká úspešná odpoveď, e-mail sa neodošle
 if (isset($data['company_website']) && is_scalar($data['company_website']) && trim((string) $data['company_website']) !== '') {
     echo json_encode(['ok' => true]);
+    exit;
+}
+
+if (rate_limited(8, 3600)) {
+    http_response_code(429);
+    echo json_encode(['ok' => false, 'error' => 'limit']);
     exit;
 }
 
@@ -56,6 +106,17 @@ $clen_ru = null;
 if (array_key_exists('clen_ru', $data)) {
     $v = $data['clen_ru'];
     $clen_ru = ($v === true || $v === 1 || $v === '1' || $v === 'true' || $v === 'áno') ? 'áno' : 'nie';
+}
+
+// Povinné údaje každého dopytu (rovnaké pravidlá ako validateLead v site.js): meno a priezvisko, firma, e-mail, telefón
+$name_parts = array_filter(preg_split('/\s+/u', $meno), function ($p) {
+    return mb_strlen(preg_replace('/[^\p{L}]/u', '', $p)) >= 2;
+});
+$phone_digits = preg_replace('/\D/', '', $telefon);
+if (count($name_parts) < 2 || mb_strlen($firma) < 2 || !filter_var($email, FILTER_VALIDATE_EMAIL)
+        || !preg_match('/^[+0-9 ()\/-]+$/', $telefon) || strlen($phone_digits) < 9) {
+    echo json_encode(['ok' => false, 'error' => 'missing']);
+    exit;
 }
 
 $to      = 'office@axiona-group.sk';
@@ -101,4 +162,30 @@ if ($dump) {
     $ok = mail($to, $subject, $body, $headers);
 }
 
-echo json_encode(['ok' => $ok]);
+// Zápis do tabuľky: celý pôvodný dopyt ide do Make webhooku zo servera
+$sheet = false;
+if ($hook !== '') {
+    unset($data['company_website']);
+    $json = json_encode($data, JSON_UNESCAPED_UNICODE);
+    if (function_exists('curl_init')) {
+        $ch = curl_init($hook);
+        curl_setopt_array($ch, [
+            CURLOPT_POST => true,
+            CURLOPT_POSTFIELDS => $json,
+            CURLOPT_HTTPHEADER => ['Content-Type: application/json'],
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_CONNECTTIMEOUT => 4,
+            CURLOPT_TIMEOUT => 8,
+        ]);
+        curl_exec($ch);
+        $code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
+        $sheet = $code >= 200 && $code < 300;
+    } else {
+        $ctx = stream_context_create(['http' => ['method' => 'POST', 'header' => "Content-Type: application/json\r\n", 'content' => $json, 'timeout' => 8, 'ignore_errors' => true]]);
+        $res = @file_get_contents($hook, false, $ctx);
+        $sheet = $res !== false && isset($http_response_header[0]) && preg_match('/\s2\d\d\s/', $http_response_header[0]);
+    }
+}
+
+echo json_encode(['ok' => $ok || $sheet, 'mail' => $ok, 'sheet' => $sheet]);

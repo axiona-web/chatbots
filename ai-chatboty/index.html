@@ -1296,7 +1296,6 @@ nav{top:38px !important}.hero{padding-top:160px !important}
 // =========================================
 var WORKER_URL = 'https://axiona-proxy.office-450.workers.dev';
 var EMAIL   = 'office@axiona-group.sk';
-var WEBHOOK = 'https://hook.eu1.make.com/2guic4tnnrc6ci6n3mqmjveaw1vhw1v8';
 // =========================================
 
 // Set emails
@@ -1395,7 +1394,6 @@ function submitForm(){
   .then(function(){
     document.getElementById('contact-form').style.display = 'none';
     document.getElementById('form-success').style.display = 'block';
-    fetch(WEBHOOK, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)}).catch(function(){});
   })
   .catch(function(){
     btn.disabled = false;
@@ -1509,7 +1507,6 @@ function sendLeadCard(){
   };
   leadSent = true;
   fetch('https://api.axiona-group.sk/send.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).catch(function(){});
-  fetch(WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).catch(function(){});
   card.sent = true;
   renderMessages(false);
 }

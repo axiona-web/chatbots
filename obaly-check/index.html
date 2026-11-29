@@ -299,9 +299,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px}
 (function(){
   "use strict";
 
-  /* Sem vlož URL webhooku (Make.com, Formspree, vlastný endpoint).
-     Kým je prázdny, kontakt sa neodošle a stránka to férovo povie. */
-  var FORM_ENDPOINT = "https://hook.eu1.make.com/2guic4tnnrc6ci6n3mqmjveaw1vhw1v8";
+  /* Dopyt ide na send.php, ktorý pošle e-mail a zapíše ho do tabuľky axiona-dopyty. */
+  var FORM_ENDPOINT = "https://api.axiona-group.sk/send.php";
 
   var form   = document.getElementById("chk");
   var res    = document.getElementById("res");
@@ -455,18 +454,12 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px}
     send.disabled = true;
     msg.textContent = "Odosielam…";
 
-    // e-mailová notifikácia (rovnako ako formuláre na webe)
-    fetch("https://api.axiona-group.sk/send.php", {
-      method: "POST", headers: {"Content-Type":"application/json"},
-      body: JSON.stringify({meno: payload.meno, firma: payload.firma, email: payload.email, telefon: payload.telefon,
-        web: payload.web, sprava: "obaly-check — " + payload.sprava, cas: payload.cas})
-    }).catch(function(){});
     fetch(FORM_ENDPOINT, {
       method: "POST",
       headers: {"Content-Type":"application/json"},
       body: JSON.stringify(payload)
-    }).then(function(r){
-      if(!r.ok) throw new Error("HTTP " + r.status);
+    }).then(function(r){ return r.json(); }).then(function(j){
+      if(!j || !j.ok) throw new Error("send");
       msg.className = "msg ok";
       msg.textContent = "Hotovo. Rozpis vám príde na " + em + ".";
       send.textContent = "Odoslané";

@@ -8,7 +8,6 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var LIVE = /(^|\.)axiona-group\.sk$/.test(location.hostname);
   var SEND_URL = 'https://api.axiona-group.sk/send.php';
-  var HOOK = (typeof WEBHOOK !== 'undefined') ? WEBHOOK : '';
   var MAIL = (typeof EMAIL !== 'undefined') ? EMAIL : 'office@axiona-group.sk';
   var REDUCED = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   var NS = 'http://www.w3.org/2000/svg';
@@ -962,7 +961,6 @@
         .then(function (r) { return r.json(); })
         .then(function () {
           done();
-          if (HOOK) fetch(HOOK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }).catch(function () {});
         })
         .catch(function () {
           btn.disabled = false; btn.textContent = label;
