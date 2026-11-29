@@ -1,7 +1,4 @@
-/* Čítanie DXF v prehliadači — rovnaké pravidlá ako src/mfgi/dxf/geometry.py:
-   vrstvy kót/textov/rámu/ohybov sa nerežú, duplicitné čiary sa počítajú raz, úseky sa spájajú do obrysov (tolerancia 0,01),
-   dĺžka rezu = súčet všetkých obrysov, prepichy = uzavreté obrysy, plocha = vonkajší obrys − otvory. Výsledok v mm.
-   Overenie: tests/unit/test_web_calc.py (syntetické DXF so známou geometriou). */
+/* Čítanie DXF v prehliadači pre ukážku. Výsledok v mm. */
 (function (root) {
   "use strict";
 

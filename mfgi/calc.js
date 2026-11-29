@@ -1,5 +1,4 @@
-/* Webová kalkulačka — rovnaké vzorce ako src/mfgi/costing/engine.py (material_cost/v1, laser_cutting/v1, …).
-   Sadzby sú UKÁŽKOVÉ (knowledge_demo, D-043). Parita s enginom: tests/unit/test_web_calc.py. */
+/* Ukážková kalkulácia plechového dielu. Sadzby sú vymyslené, nie ceny žiadnej firmy. */
 (function (root) {
   "use strict";
 
@@ -149,8 +148,7 @@
     return out;
   }
 
-  /* D-047: rovnaké označenie ako aplikácia, PDF a Excel. Verejná kalkulačka nemá ako sadzbu overiť —
-     zmena sadzby v prehliadači ju neoverí, preto stav nikdy nie je VERIFIED a označenie je vždy. */
+  /* Kalkulácia je vždy označená ako demonštračná. */
   const LABEL_SK = "DEMONŠTRAČNÁ KALKULÁCIA – NIE JE ZÁVÄZNOU CENOVOU PONUKOU";
   const LABEL_EN = "DEMO CALCULATION – NOT A COMMERCIAL QUOTATION";
   const leaves = (o, p = "") => Object.entries(o).flatMap(([k, v]) => (v && typeof v === "object" && !Array.isArray(v) ? leaves(v, p + k + ".") : [[p + k, v]]));
