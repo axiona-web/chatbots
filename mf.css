@@ -75,6 +75,15 @@ button,input,select,textarea{font:inherit;color:inherit}
 .nav-links{display:flex;gap:26px;margin-left:auto}
 .nav-links a{font-weight:600;font-size:15.5px;text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
 .nav-links a:hover{border-bottom-color:var(--amber)}
+.nav-more{position:relative}
+.nav-more summary{list-style:none;cursor:pointer;font-weight:600;font-size:15.5px;padding:6px 0;border-bottom:2px solid transparent;display:flex;align-items:center;gap:7px}
+.nav-more summary::-webkit-details-marker{display:none}
+.nav-more summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .15s}
+.nav-more[open] summary::after{transform:rotate(225deg) translate(-2px,-1px)}
+.nav-more summary:hover,.nav-more[open] summary{border-bottom-color:var(--amber)}
+.nav-drop{position:absolute;right:-18px;top:calc(100% + 12px);min-width:250px;display:grid;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 44px -20px rgba(18,35,47,.4);padding:8px}
+.nav-links .nav-drop a{padding:10px 14px;border:0;border-radius:11px;font-size:15.5px}
+.nav-links .nav-drop a:hover{background:var(--soft)}
 .nav-end{display:flex;align-items:center;gap:12px}
 .lang-switch{display:flex;gap:2px;font-size:13px;font-weight:700}
 .lang-switch a{text-decoration:none;padding:6px 8px;color:var(--muted);border-radius:999px}
@@ -458,12 +467,13 @@ mark.on{background-size:100% 86%}
 .svc-box{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,10fr);gap:clamp(18px,3vw,44px);align-items:center;padding:clamp(20px,2.4vw,28px)}
 .svc-h h2{font-size:clamp(22px,2.1vw,27px)}
 .svc-h p{font-size:15px;line-height:1.5;color:var(--muted);margin-top:8px}
-.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .svc a{display:flex;flex-direction:column;gap:6px;padding:15px 17px 17px;text-decoration:none;height:100%;background:var(--card);border:1px solid var(--line);border-radius:var(--r2);transition:transform .15s,border-color .15s}
 .svc a:hover{transform:translateY(-2px);border-color:var(--ink)}
 .svc b{font-size:16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .svc b::after{content:"";width:9px;height:9px;border-right:2px solid var(--muted);border-top:2px solid var(--muted);transform:rotate(45deg);flex:none}
 .svc span{font-size:14px;color:var(--muted);line-height:1.45}
+.svc em{font-style:normal;font-size:14px;font-weight:650;color:var(--gold);margin-top:auto;padding-top:6px}
 
 /* Pätička */
 footer{margin-top:clamp(52px,7vw,96px);background:var(--navy);color:var(--navy-ink);padding:clamp(40px,5vw,64px) 0 96px}
@@ -509,6 +519,9 @@ footer{margin-top:clamp(52px,7vw,96px);background:var(--navy);color:var(--navy-i
   .nav-links.open{display:flex}
   .nav-links a{padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}
   .nav-links a:last-child{border-bottom:0}
+  .nav-more summary{padding:14px 0;font-size:17px;justify-content:space-between;border-bottom:0}
+  .nav-drop{position:static;min-width:0;border:0;box-shadow:none;padding:0 0 10px;background:transparent}
+  .nav-links .nav-drop a{padding:10px 12px;font-size:16px;color:var(--muted)}
   .top nav{gap:12px;position:relative}
   .nav-end{margin-left:auto}
   .hero-card{grid-template-columns:minmax(0,1fr);min-height:0}

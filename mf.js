@@ -975,6 +975,11 @@
     $$('[data-cta]').forEach(function (a) { a.addEventListener('click', function () { track('cta_click', { cta: a.dataset.cta }); }); });
     var tr = $('#traceBox');                                   // na úzkej obrazovke je rozpis zbalený, aby ukážka nebola príliš dlhá
     if (tr && window.matchMedia && matchMedia('(max-width:720px)').matches) tr.open = false;
+    var more = $('.nav-more');                                  // ponuka ďalších služieb sa zavrie klikom mimo alebo klávesom Esc
+    if (more) {
+      document.addEventListener('click', function (e) { if (more.open && !more.contains(e.target)) more.open = false; });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && more.open) { more.open = false; $('summary', more).focus(); } });
+    }
     var bar = $('#mcta'), cta = $('.hero .cta'), ask = $('#dopyt');
     if (bar && cta && ask && 'IntersectionObserver' in window) {
       var seen = { cta: true, ask: false };
