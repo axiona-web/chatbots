@@ -1,0 +1,240 @@
+/* Axiona Group — nový vzhľad podstránok (2026-11-29)
+   Podstránky (služby, právne texty, jazykové verzie) ostávajú na pôvodnom site.css / theme.css; tento súbor sa načíta
+   ako posledný a prepíše farby, písmo, tvary a hlavičku s pätičkou tak, aby sedeli s novou úvodnou stránkou (mf.css).
+   Väčšina pôvodných štýlov je postavená na premenných, preto stačí zmeniť premenné a pár tvarov. Pravidlá majú
+   predponu „html“, aby prebili aj štýly vložené priamo v stránkach. */
+
+/* Písmo Onest (SIL OFL). Pod starými názvami rodín je to isté písmo, takže každé pravidlo, ktoré žiada
+   DM Sans alebo Playfair Display, dostane Onest bez toho, aby sa muselo prepisovať. */
+@font-face{font-family:"Onest";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/onest-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Onest";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/onest-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/onest-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/onest-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/onest-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/onest-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+/* Farby: rovnaké ako na úvodnej stránke, zapísané do pôvodných premenných. */
+:root[data-theme=light]{
+  --dark:#F5F7F8;--dark2:#FFFFFF;--dark3:#EAEFF2;
+  --text:#12232F;--muted:#51626E;--muted2:#3F505C;
+  --accent:#F2B544;--accent-text:#84590C;--accent-light:#F8E7C0;
+  --border:#DCE3E8;--border2:#DCE3E8;
+  --green:#1E7B4B;--red:#B3261E;
+  --ink-rgb:18,35,47;--gold-rgb:242,181,68;--bg-rgb:245,247,248;
+  --navy:#12232F;--btn:#12232F;--btn-ink:#FFFFFF;--soft-btn:#F8E7C0;--soft-btn-ink:#4A3506;
+  --shadow:0 1px 2px rgba(18,35,47,.04),0 14px 34px -18px rgba(18,35,47,.18);
+  color-scheme:light;
+}
+:root[data-theme=dark]{
+  --dark:#0B141A;--dark2:#131F28;--dark3:#192833;
+  --text:#EAEFF2;--muted:#93A4AF;--muted2:#B5C2CB;
+  --accent:#F2B544;--accent-text:#E5B55A;--accent-light:rgba(242,181,68,.16);
+  --border:#26363F;--border2:#26363F;
+  --green:#62C690;--red:#F1877F;
+  --ink-rgb:234,239,242;--gold-rgb:242,181,68;--bg-rgb:11,20,26;
+  --navy:#0F212C;--btn:#F2B544;--btn-ink:#22190A;--soft-btn:#3B2F14;--soft-btn-ink:#F6DFA6;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 14px 34px -18px rgba(0,0,0,.6);
+  color-scheme:dark;
+}
+
+/* Základ */
+html{scroll-padding-top:92px;-webkit-text-size-adjust:100%}
+html body{font-family:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;background:var(--dark);color:var(--text)}
+html button,html input,html select,html textarea{font-family:inherit}
+html :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+html ::selection{background:var(--accent);color:#22190A}
+html em,html .ref-text,html .steps-note,html .pricing-footnote,html .deliverables-note p,html .demo-restart-note{font-style:normal}
+
+/* Nadpisy */
+html h1,html .doc-title{font-family:inherit;font-weight:750;font-size:clamp(34px,4.5vw,56px);line-height:1.06;letter-spacing:-.032em;text-wrap:balance}
+html h1 em{font-style:normal;color:var(--accent-text)}
+html h2,html .section-title,html .contact-left .cl-title{font-family:inherit;font-weight:750;font-size:clamp(27px,3.1vw,40px);line-height:1.12;letter-spacing:-.028em;text-wrap:balance}
+html .doc-wrap h2{font-size:clamp(20px,2vw,24px);letter-spacing:-.015em;margin-top:34px}
+html .ref-headline,html .price-name,html .pc-left .pc-name,html .cm-title,html .service-title,html .rl-uc-title{font-family:inherit;font-weight:700;letter-spacing:-.015em}
+html .price-name,html .service-title{font-size:23px}
+html .price-amount,html .rl-price-amount,html .cs-result{font-family:inherit;font-weight:750;letter-spacing:-.03em}
+html .section-label{display:none}
+html .section-sub,html .hero-sub{font-size:17.5px;line-height:1.55;color:var(--muted)}
+html .hero-sub{font-size:clamp(17px,1.4vw,19px);max-width:56ch}
+
+/* Popisky už nie sú verzálkami */
+html .not-for-title,html .ref-segment,html .cs-label,html .cs-block-title,html .price-tag,html .ni-title,html .price-rules .pr-title,html .form-label,html .footer-col-title,html .demo-flow-label,html .case-segment-badge,html .case-problem strong,html .case-solution strong,html .case-result-label,html .proof-item-header,html .proof-email-label,html .proof-sheet-cell.header,html .rl-node-title,html .rl-ba-label,html .rl-uc-num,html .rl-tag,html .rl-price-name,html .rl-page .deliverable-card .del-title,html [style*="text-transform:uppercase"]{text-transform:none !important;letter-spacing:0 !important}
+html .not-for-title,html .ref-segment,html .cs-label,html .price-tag,html .ni-title,html .price-rules .pr-title,html .demo-flow-label,html .proof-item-header{font-size:14px;font-weight:650}
+html .cs-block-title,html .case-problem strong,html .case-solution strong,html .case-result-label,html .proof-email-label,html .form-label{font-size:13.5px;font-weight:650}
+html .form-label{color:var(--text)}
+
+/* Lišta s ponukou a hlavička */
+html .promo-bar{position:static;background:var(--navy);color:#F2F5F7;font-family:inherit;font-size:14px;font-weight:500}
+html .promo-bar b,html .promo-bar .pb-cta{color:#F2B544}
+html nav{position:sticky;top:0 !important;height:76px;padding:0 max(24px,calc((100% - 1240px) / 2));gap:22px;justify-content:flex-start;background:color-mix(in srgb,var(--dark) 88%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:0}
+html .logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none;color:var(--text)}
+html .logo svg{width:44px;height:35px;flex:none}
+html .logo .wm{font-weight:500;font-size:22px;letter-spacing:-.02em;color:var(--accent-text)}
+html .logo .wm b{font-weight:800;color:var(--text)}
+html .logo .mk-l line{stroke:var(--text);stroke-width:2.2;opacity:.25}
+html .logo .mk-a{stroke:var(--accent);stroke-width:3.4}
+html .logo .mk-o{fill:none;stroke:var(--text);stroke-width:3.2}
+html .logo .mk-o.dim{opacity:.35}
+html .logo .mk-f{fill:var(--text)}
+html .logo .mk-r{fill:none;stroke:var(--accent);stroke-width:3.8;stroke-linecap:round;stroke-linejoin:round}
+html .logo .mk-g{fill:var(--accent)}
+html .nav-links{margin-left:auto;gap:22px}
+html .nav-links a{font-size:15px;font-weight:600;color:var(--text);padding:6px 0;border-bottom:2px solid transparent}
+html .nav-links a:hover,html .nav-links a[aria-current]{border-bottom-color:var(--accent);color:var(--text)}
+html .nav-links a[style*="color"]{color:var(--text) !important;border-bottom-color:var(--accent)}
+html .nav-end{gap:12px}
+html nav > .logo + .nav-end{margin-left:auto}
+html .nav-cta,html .nav-back{background:var(--soft-btn);color:var(--soft-btn-ink);font-size:14.5px;font-weight:650;padding:10px 17px;border-radius:999px;text-decoration:none;white-space:nowrap}
+html .lang-switch{border:0;padding:0;gap:2px}
+html .lang-switch a{font-size:13px;font-weight:700;letter-spacing:0;padding:6px 8px;border-radius:999px;color:var(--muted)}
+html .lang-switch a[aria-current]{background:var(--dark3);color:var(--text)}
+html .theme-toggle{width:42px;height:42px;border:0;background:var(--dark3);color:var(--text)}
+html .theme-toggle svg{width:19px;height:19px}
+html .nav-toggle{width:44px;height:44px;padding:0;border-radius:50%;background:var(--dark3);font-size:18px}
+@media (min-width:1025px){
+  html .nav-links a[href*="projekty.axiona-group.sk"],html .nav-links a.nav-extra{display:none}
+}
+@media (min-width:1025px) and (max-width:1260px){
+  html nav .nav-cta{display:none}
+  html .nav-links{gap:18px}
+  html .nav-links a{font-size:14.5px}
+}
+@media (max-width:1024px){
+  html nav{padding:0 24px;gap:12px}
+  html .nav-end{margin-left:auto}
+  html nav .nav-cta{margin:0}
+  html .nav-links{margin:0;gap:0;top:calc(100% + 4px);left:14px;right:14px;background:var(--dark2);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);padding:0 20px}
+  html .nav-links.open{padding:8px 20px}
+  html .nav-links a{padding:14px 0;font-size:17px;border-bottom:1px solid var(--border)}
+  html .nav-links a:last-child{border-bottom:0}
+  html .nav-links a.nav-cta-mobile{background:var(--btn);color:var(--btn-ink);border-radius:999px;margin:10px 0 6px;padding:14px;border-bottom:0}
+}
+@media (max-width:720px){
+  html nav{height:66px;padding:0 14px}
+  html .logo svg{width:38px;height:30px}
+  html .logo .wm{font-size:20px}
+  html nav .lang-switch{display:none}
+}
+
+/* Úvod podstránky: tmavá zaoblená karta ako na úvodnej stránke */
+html .hero{--text:#F2F5F7;--muted:#A9B8C2;--muted2:#C3CED6;--accent-text:#F2B544;--accent-light:rgba(242,181,68,.14);--border:rgba(255,255,255,.14);--border2:rgba(255,255,255,.14);--ink-rgb:255,255,255;--btn:#F2B544;--btn-ink:#22190A;
+  min-height:0 !important;width:min(100% - 48px,1240px);margin:10px auto 0;padding:clamp(46px,6vw,84px) 24px clamp(40px,5vw,68px) !important;border-radius:32px;background:var(--navy);color:var(--text);isolation:isolate}
+html .hero::before{top:-55%;width:1100px;height:1100px;background:radial-gradient(circle,rgba(130,170,198,.24) 0%,rgba(60,96,122,.08) 45%,transparent 66%)}
+html .hero-inner{animation:none;max-width:860px}
+html .hero h1{color:var(--text);margin-bottom:20px}
+html .hero-badge{background:rgba(242,181,68,.13);border:0;color:#F2B544;font-size:14.5px;font-weight:650;letter-spacing:0;text-transform:none;padding:7px 15px 7px 12px;margin-bottom:22px}
+html .hero-badge::before{width:7px;height:7px;background:currentColor;animation:none}
+html .hero-actions{gap:12px;margin-bottom:28px}
+html .hero-micro,html .hero-trust-bar{gap:10px;border-top:0;padding-top:0;margin-top:26px}
+html .micro-item,html .trust-item{font-size:14.5px;font-weight:600;color:#F2F5F7;background:rgba(255,255,255,.07);border-radius:999px;padding:8px 15px 8px 12px}
+html .trust-check{color:#F2B544}
+
+/* Tlačidlá */
+html .btn-primary,html .form-submit,html .sticky-cta-btn,html .cookie-btn-accept,html .cm-save-btn{background:var(--btn);color:var(--btn-ink);font-family:inherit;font-size:16px;font-weight:650;line-height:1.2;padding:15px 26px;border-radius:999px;transition:transform .15s,box-shadow .15s}
+html .btn-primary:hover,html .form-submit:hover{opacity:1;transform:translateY(-1px)}
+html .btn-ghost,html .cookie-btn-reject,html .cm-close-btn{font-family:inherit;font-size:16px;font-weight:650;line-height:1.2;padding:15px 26px;border-radius:999px;color:var(--text);border:1.5px solid rgba(var(--ink-rgb),.22);background:transparent}
+html .cookie-btn-accept,html .cookie-btn-reject,html .cm-save-btn,html .cm-close-btn{font-size:14.5px;padding:10px 14px}
+html .chat-send{background:var(--btn);color:var(--btn-ink);border-radius:50%}
+html a.btn-primary[style],html a.btn-ghost[style]{border-radius:999px !important}
+
+/* Sekcie a karty */
+html section{padding:clamp(46px,5.6vw,76px) 24px}
+html .problem-section,html .need-section,html .case-studies-section,html .proof-section,html .comparison-section,html .animated-demo-section{padding:clamp(46px,5.6vw,76px) 24px;background:transparent}
+html section[style*="--gold-rgb"]{background:transparent !important;border-color:transparent !important}
+html .container{max-width:1240px}
+html .for-who-card,html .deliverable-card,html .ref-card,html .price-card,html .price-custom,html .price-rules,html .problem-card,html .case-card,html .proof-item,html .need-card,html .service-card,html .chat-preview,html .animated-chat-wrap,html .faq-list,html .not-included,html .not-for,html .cookie-modal-box{border-radius:24px;border-color:var(--border);box-shadow:var(--shadow)}
+html .not-included,html .not-for{background:var(--dark3);border-color:transparent;box-shadow:none}
+html .faq-list{background:var(--dark2)}
+html .use-case,html .flow-step,html .case-result,html .case-study,html .deliverables-note{border-radius:16px}
+html .use-case:hover,html .use-case.active{border-color:var(--accent);background:var(--accent-light)}
+html .case-study,html .case-result,html .deliverables-note{background:var(--dark3);border-color:transparent}
+html .deliverables-note{border-left:0}
+html .problem-card::before{display:none}
+html .for-who-card:hover,html .service-card:hover{border-color:var(--text)}
+html .del-icon,html .problem-icon,html .service-icon{display:grid;place-items:center;width:46px;height:46px;border-radius:13px;background:var(--accent-light);font-size:21px;line-height:1}
+html .fw-title,html .del-title,html .problem-title,html .uc-title,html .step-title,html .fs-title,html .need-text strong{font-size:17px;font-weight:700;letter-spacing:-.01em;line-height:1.3}
+html .fw-desc,html .del-desc,html .problem-desc,html .uc-desc,html .step-desc,html .need-text,html .case-problem,html .case-solution,html .cs-block-text,html .service-desc,html .ref-text,html .pc-left .pc-desc,html .price-pitch,html .contact-left .cl-desc,html .cm-item,html .not-for-item,html .ni-item,html .price-rules li,html .deliverables-note p{font-size:15px;line-height:1.55}
+html .price-features li,html .price-monthly{font-size:15px;line-height:1.5}
+html .pricing-note-top,html .steps-note,html .pricing-footnote,html .demo-restart-note,html .case-result-text{font-size:15px}
+html .step-num{width:44px;height:44px;border:0;background:var(--btn);color:var(--btn-ink);font-family:inherit;font-weight:750;font-size:17px}
+html .steps-grid::before{top:22px;background:var(--border);height:2px}
+html .need-num{background:var(--accent-light);font-weight:750}
+html .price-card.featured{--text:#F2F5F7;--muted:#A9B8C2;--muted2:#C3CED6;--accent-text:#F2B544;--border2:rgba(255,255,255,.14);--btn:#F2B544;--btn-ink:#22190A;--ink-rgb:255,255,255;background:var(--navy);border-color:transparent;color:var(--text)}
+html .price-amount{font-size:36px}
+html .comparison-table th{background:var(--dark3);font-size:15px;font-weight:650}
+html .comparison-table td{font-size:15px}
+html .comparison-table tr.axiona-row td{background:var(--accent-light)}
+html .chat-topbar,html .animated-chat-top,html .proof-item-header,html .proof-sheet-cell.header{background:var(--dark3)}
+html .cm-bubble,html .acm-bubble{font-size:14.5px}
+html .faq-q{font-size:17px;font-weight:650;padding:19px 24px}
+html .faq-a{font-size:15.5px;line-height:1.6;color:var(--muted)}
+html details.faq-item[open] > .faq-q,html .faq-q.open{color:var(--text)}
+
+/* Formuláre */
+html .form-input,html .form-textarea,html .chat-input{background:var(--dark);border:1.5px solid var(--border);border-radius:12px;padding:12px 14px;font-size:16px;font-family:inherit}
+html .form-input:focus,html .form-textarea:focus,html .chat-input:focus{border-color:var(--text)}
+html .form-consent{font-size:13.5px}
+html .form-success{border-radius:16px;font-size:16px}
+:root[data-theme=dark] .form-success{color:#62C690}
+
+/* Pätička */
+html footer{--text:#F2F5F7;--muted:#A9B8C2;--muted2:#A9B8C2;--accent-text:#F2B544;--border2:rgba(255,255,255,.13);margin-top:clamp(40px,5vw,72px);background:var(--navy);color:var(--text);border-top:0;padding:clamp(40px,5vw,64px) 24px 40px}
+html .footer-inner{max-width:1240px}
+html footer .logo{margin-bottom:14px}
+html footer .logo .wm{color:#F2B544}
+html footer .logo .wm b{color:#fff}
+html footer .logo .mk-l line,html footer .logo .mk-o{stroke:#fff}
+html footer .logo .mk-f{fill:#fff}
+html .footer-brand .fb-desc{font-size:15px;line-height:1.55;max-width:38ch}
+html .footer-col-title{font-size:14.5px;font-weight:700;color:var(--text);margin-bottom:12px}
+html .footer-links{gap:9px}
+html .footer-links a{font-size:15px}
+html .footer-links a:hover,html .footer-legal a:hover{color:#fff;text-decoration:underline}
+html .footer-copy,html .footer-legal a{font-size:13.5px}
+html .footer-company{font-size:13.5px}
+
+/* Mobilné tlačidlo, cookies, ponuka jazyka */
+html .sticky-cta{background:color-mix(in srgb,var(--dark) 92%,transparent);border-top:1px solid var(--border);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+html #cookie-banner{left:16px;right:auto;bottom:16px;width:min(440px,calc(100% - 32px));flex-direction:column;align-items:stretch;gap:12px;padding:18px;background:var(--dark2);border:1px solid var(--border);border-radius:20px;box-shadow:0 20px 50px -20px rgba(18,35,47,.45);transform:translateY(160%)}
+html #cookie-banner.visible{transform:none}
+html #cookie-banner:not(.visible){visibility:hidden}
+html .cookie-text{font-size:14.5px;line-height:1.5;min-width:0}
+html .cookie-btns{flex-wrap:wrap;gap:8px}
+html .cookie-btns .cookie-btn-accept,html .cookie-btns .cookie-btn-reject{flex:1 1 auto}
+html .cookie-btn-settings{font-family:inherit;font-size:13.5px}
+html .lang-hint{border-radius:999px;font-size:14.5px}
+
+/* Stránka pre Realitnú úniu SR (reality.css) */
+html .rl-ru-section{background:transparent;border:0}
+html .rl-flow-wrap,html .rl-offer,html .rl-ru-section .rl-offer,html .rl-uc,html .rl-prices,html .rl-ba-col{background:var(--dark2);border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow)}
+html .rl-ba-col.after{--text:#F2F5F7;--muted:#A9B8C2;--muted2:#C3CED6;--accent-text:#F2B544;--border2:rgba(255,255,255,.14);--ink-rgb:255,255,255;background:var(--navy);border-color:transparent;color:var(--text)}
+html .rl-calc{background:var(--accent-light);border-color:transparent;border-radius:16px}
+html .rl-offer-benefits li{background:var(--dark);border-color:transparent;border-radius:16px}
+html .rl-hero-offer{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);border-radius:16px}
+html .rl-price-row.first{background:var(--accent-light)}
+html .rl-chain li,html .rl-check{border-radius:12px}
+html .rl-final::before{display:none}
+html .rl-node-dot{font-weight:750;font-size:13.5px}
+html .rl-node-title,html .rl-page .deliverable-card .del-title{font-size:15.5px;font-weight:700}
+html .rl-node-desc,html .rl-calc-note,html .rl-offer-notes p,html .rl-uc-foot,html .rl-legend,html .rl-nonmember,html .rl-hero-terms,html .rl-price-sub,html .rl-price-foot .rl-small,html .rl-err,html .rl-opt,html .rl-ba-steps .rl-manual{font-size:13.5px}
+html .rl-page .del-desc,html .rl-offer-benefits span,html .rl-chain li,html .rl-price-desc,html .rl-flow-note,html .rl-ba-foot,html .rl-price-foot p,html .rl-check,html .rl-form-error{font-size:15px}
+html .rl-uc-num,html .rl-tag,html .rl-ba-label,html .rl-num,html .rl-price-name{font-size:13.5px;font-weight:650}
+html .rl-uc-title{font-size:21px}
+
+/* Právne texty */
+html .doc-wrap{font-size:16px;line-height:1.65}
+html .doc-wrap p,html .doc-wrap li{color:var(--muted2)}
+html .highlight-box{border-radius:16px;background:var(--dark3);border-color:transparent;border-left:0}
+
+@media (max-width:768px){
+  html .hero{width:min(100% - 28px,1240px);border-radius:26px;padding:34px 20px 30px !important}
+  html section,html .problem-section,html .need-section,html .case-studies-section,html .proof-section,html .comparison-section,html .animated-demo-section{padding:44px 14px}
+  html .hero-micro,html .hero-trust-bar{justify-content:center}
+  html .micro-item,html .trust-item{font-size:13.5px;padding:7px 13px 7px 10px}
+  html footer{padding:36px 20px 96px}
+  html #cookie-banner{left:14px;bottom:14px;width:calc(100% - 28px)}
+  html .for-who-card,html .deliverable-card,html .ref-card,html .price-card,html .price-custom,html .price-rules,html .problem-card,html .case-card,html .proof-item,html .need-card,html .service-card,html .chat-preview,html .animated-chat-wrap,html .faq-list,html .not-included,html .not-for{border-radius:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  html *,html *::before,html *::after{transition:none !important;animation:none !important}
+}
