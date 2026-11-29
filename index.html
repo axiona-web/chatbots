@@ -271,7 +271,7 @@
 </script>
 <link rel="preload" href="/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/onest-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/mf.css?v=20261129b">
+<link rel="stylesheet" href="/mf.css?v=20261129c">
 <!-- Google Analytics: načíta sa až po súhlase s analytickými cookies (bez súhlasu žiadny request na Google) -->
 <script>window.axionaLoadGA=function(){if(window.__gaLoaded)return;window.__gaLoaded=true;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("consent","default",{analytics_storage:"granted",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});gtag("js",new Date());gtag("config","G-TCK43PYDBN");var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-TCK43PYDBN";document.head.appendChild(s);};(function(){var c=(document.cookie.match(/(?:^|; )cookie_consent=([^;]*)/)||[])[1]||"";if(c==="all"||c.indexOf("analytics")!==-1)window.axionaLoadGA();})();</script>
 <script src="/theme.js?v=2" defer></script>
@@ -305,7 +305,7 @@
 <section class="hero"><div class="wrap">
   <div class="hero-card">
     <div class="hero-txt">
-      <p class="eyebrow">Softvér pre kovovýroby</p>
+      <p class="eyebrow">Pre kovovýroby s laserom a ohraňovacím lisom</p>
       <h1>Z e-mailu s výkresmi <span>hotová cenová ponuka.</span></h1>
       <p class="lead">MFGI prečíta dopyt tak, ako príde, zmeria rez a ohyby a spočíta cenu podľa vašich sadzieb. Kalkulant ponuku už len skontroluje a pri každom čísle vidí, odkiaľ je.</p>
       <div class="cta">
@@ -316,7 +316,7 @@
     <div class="scene" id="scene" aria-hidden="true">
       <canvas id="sceneCv"></canvas>
       <div class="hud">
-        <p class="tag t-file"><b id="hFile">konzola.dxf</b><span id="hMat">S235JR · 3 mm</span></p>
+        <p class="tag t-file"><b id="hFile">konzola.dxf</b><span id="hMat">S235JR, 3 mm</span></p>
         <p class="tag t-cut"><span>Dĺžka rezu</span><b id="hCut">0 mm</b></p>
         <p class="tag t-time"><span>Čas rezu</span><b id="hTime">0:00</b></p>
         <p class="tag t-price"><span>Cena pri <i id="hQty">50</i> ks</span><b id="hPrice">–</b></p>
@@ -393,7 +393,16 @@
 
       <div class="draw" id="drop">
         <p class="pane-h">Rozvin z DXF</p>
-        <div class="draw-box"><svg id="part" role="img" aria-label="Diel načítaný z DXF s vyznačenou dráhou rezu"></svg></div>
+        <div class="draw-box">
+          <svg id="part" role="img" aria-label="Diel načítaný z DXF s kótami, priemermi otvorov a dráhou rezu"></svg>
+          <dl class="tblock" aria-label="Údaje o dieli">
+            <div><dt>Diel</dt><dd id="tbName">konzola</dd></div>
+            <div><dt>Materiál</dt><dd id="tbMat">S235JR</dd></div>
+            <div><dt>Hrúbka</dt><dd id="tbThk">3 mm</dd></div>
+            <div><dt>Hmotnosť</dt><dd id="tbMass">–</dd></div>
+            <div><dt>Otvory</dt><dd id="tbHoles">–</dd></div>
+          </dl>
+        </div>
         <div class="draw-foot">
           <button class="cut-btn" type="button" id="cutBtn"><span id="cutLbl">Spustiť rez</span></button>
           <p class="cut-time"><b id="cutClock">0:00,0</b> <span id="cutInfo"></span></p>
@@ -409,7 +418,7 @@
           <label class="row" data-t="mat"><span>Materiál</span><select id="iMat"></select><em id="sMat">e-mail</em></label>
           <label class="row" data-t="thk"><span>Hrúbka</span><span class="unit"><input id="iThk" type="number" inputmode="decimal" min="0.5" max="20" step="0.5" value="3"> mm</span><em id="sThk">e-mail</em></label>
           <label class="row" data-t="qty"><span>Množstvá</span><span class="unit"><input id="iQty" type="text" inputmode="numeric" value="50, 200" aria-describedby="qtyHelp"> ks</span><em id="sQty">e-mail</em></label>
-          <label class="row" data-t="coat"><span>Prášková farba</span><span class="chk"><input id="iCoat" type="checkbox" checked> <span id="coatTxt">RAL 9005</span></span><em id="sCoat">e-mail</em></label>
+          <label class="row" data-t="coat"><span>Prášková farba</span><span class="chk"><input id="iCoat" type="checkbox" checked> <i class="ral" id="coatSw" aria-hidden="true"></i><span id="coatTxt">RAL 9005</span></span><em id="sCoat">e-mail</em></label>
           <div class="row" data-t="dim"><span>Rozmer</span><b id="vDim">–</b><em>DXF</em></div>
           <div class="row" data-t="cut"><span>Dĺžka rezu</span><b id="vCut">–</b><em>DXF</em></div>
           <div class="row" data-t="pierce"><span>Prepichy</span><b id="vPierce">–</b><em>DXF</em></div>
@@ -434,9 +443,37 @@
         <ul class="legend" id="legend"></ul>
         <p class="demo-note">Ukážkové sadzby: vymyslené čísla, nie ceny žiadnej firmy. Demonštračná kalkulácia, nie záväzná cenová ponuka. U vás počíta s vašimi strojmi a sadzbami.</p>
       </div>
+      <details class="trace" id="traceBox" open>
+        <summary><span>Výpočet riadok po riadku</span><em id="traceQ"></em></summary>
+        <ul class="trace-list" id="trace"></ul>
+        <div class="trace-sum" id="traceSum"></div>
+        <p class="trace-note">Takýto rozpis má kalkulant pri každej ponuke. Žiadne číslo nie je odhad AI, každé sa dá spätne dohľadať.</p>
+      </details>
     </div>
   </div>
   <p class="stage-cap">Ukážka robí len poslednú časť práce: meria DXF a počíta. Celý systém k tomu číta e-mail, Excel, PDF, sken, DWG a STEP a pripraví ponuku na schválenie.</p>
+</div></section>
+
+<!-- KNIŽNICA VÝROBY -->
+<section class="sec" id="kniznica"><div class="wrap">
+  <div class="lib">
+    <div class="card lib-txt">
+      <h2>Počíta s vašimi strojmi, nie s našimi</h2>
+      <p>Ukážka vyššie počítala s vymyslenou knižnicou. U vás ju nahradia vaše stroje, rýchlosti a sadzby. Prenesieme ich z Excelu, ktorý už máte, a každá ďalšia zmena má záznam, kto ju urobil a kedy.</p>
+      <ul class="ticks-l">
+        <li><b>Rez.</b> Rýchlosť podľa materiálu a hrúbky, čas prepichu a príprava stroja.</li>
+        <li><b>Ohyb.</b> Čas podľa dĺžky ohybu, najmenšie rameno a otvor pri ohybe.</li>
+        <li><b>Závity a zváranie.</b> Časy operácií do ponuky aj do ERP.</li>
+        <li><b>Materiál.</b> Cena za kilogram, formáty tabúľ a váš sklad plechov.</li>
+        <li><b>Obchod.</b> Réžia, marža a zaokrúhlenie ceny.</li>
+      </ul>
+      <p class="lib-need"><b>Čo od vás potrebujeme:</b> zoznam strojov, sadzby, súpis plechov a niekoľko nedávnych dopytov.</p>
+    </div>
+    <div class="card dark lib-tab">
+      <div class="lib-top"><h3>Ukážková knižnica</h3><span>vymyslené čísla, nie sadzby žiadnej firmy</span></div>
+      <div id="lib"></div>
+    </div>
+  </div>
 </div></section>
 
 <!-- ČO PREČÍTA -->
@@ -471,6 +508,12 @@
       </ul>
     </div>
   </div>
+  <div class="reqs-row card">
+    <p>Požiadavky, ktoré hľadá v e-maile aj na výkrese</p>
+    <ul class="reqs">
+      <li>atest materiálu</li><li>EN 1090</li><li>NDT a protokoly</li><li>zinkovanie</li><li>RAL a povrch</li><li>ochranná fólia</li><li>odhrotovanie</li><li>rez dusíkom</li><li>materiál od zákazníka</li><li>rámcová objednávka</li><li>balenie a doprava</li><li>zalisované matice</li><li>značenie dielov</li><li>tepelné spracovanie</li>
+    </ul>
+  </div>
 </div></section>
 
 <!-- POSTUP -->
@@ -481,9 +524,9 @@
   </div>
   <ol class="flow">
     <li class="card"><h3>Dopyt príde</h3><p>Prepošlete e-mail na jednu adresu alebo nahráte súbory. Systém dopyt rozdelí na diely.</p><span class="who">systém</span></li>
-    <li class="card man"><h3>Kontrola dielov</h3><p>Technológ porovná údaje s výkresom. Čo sedí, potvrdí jedným tlačidlom.</p><span class="who man">človek</span></li>
+    <li class="card man"><h3>Kontrola dielov</h3><p>Technológ porovná údaje s výkresom. Čo sedí, potvrdí jedným tlačidlom.</p><span class="who man">technológ</span></li>
     <li class="card"><h3>Časy a cena</h3><p>Čas rezu a ohybu podľa vašich strojov, cena podľa vašich sadzieb, pre každé množstvo.</p><span class="who">systém</span></li>
-    <li class="card man"><h3>Schválenie ponuky</h3><p>PDF s vaším logom a podmienkami. Schváli ju obchodník a odíde e-mailom.</p><span class="who man">človek</span></li>
+    <li class="card man"><h3>Schválenie ponuky</h3><p>PDF s vaším logom a podmienkami. Schváli ju obchodník a odíde e-mailom.</p><span class="who man">obchodník</span></li>
     <li class="card"><h3>Export do ERP</h3><p>Potvrdené údaje a časy idú do vášho systému v tvare, aký už používate.</p><span class="who">systém</span></li>
   </ol>
 </div></section>
@@ -662,16 +705,18 @@
 
 <!-- ĎALŠIE SLUŽBY -->
 <section class="sec" id="sluzby"><div class="wrap">
-  <div class="sec-h">
-    <h2>Ďalšie služby Axiony</h2>
-    <p>Nie ste kovovýroba? Pre menšie firmy robíme aj tieto veci.</p>
+  <div class="svc-box card light">
+    <div class="svc-h">
+      <h2>Axiona robí aj toto</h2>
+      <p>Okrem MFGI staviame menším firmám weby, asistentov a automatizácie.</p>
+    </div>
+    <ul class="svc">
+      <li><a href="/ai-chatboty/"><b>AI asistent na web</b><span>Odpovedá zákazníkom nonstop a kontakty zapisuje do tabuľky. Od 29 € mesačne.</span></a></li>
+      <li><a href="/audity/"><b>Audit webu a e&#8209;shopu</b><span>Rýchly audit zadarmo, plný audit za 190 €.</span></a></li>
+      <li><a href="/automatizacie/"><b>Automatizácie</b><span>Dopyty, tabuľky a e-maily, ktoré sa spracujú samy.</span></a></li>
+      <li><a href="/weby/"><b>Weby</b><span>Rýchle stránky, ktoré zbierajú dopyty.</span></a></li>
+    </ul>
   </div>
-  <ul class="svc">
-    <li><a class="card" href="/ai-chatboty/"><b>AI asistent na web</b><span>Odpovedá zákazníkom nonstop a kontakty zapisuje do tabuľky. Od 29 € mesačne.</span></a></li>
-    <li><a class="card" href="/audity/"><b>Audit webu a e-shopu</b><span>Rýchly audit zadarmo, plný audit za 190 €.</span></a></li>
-    <li><a class="card" href="/automatizacie/"><b>Automatizácie</b><span>Dopyty, tabuľky a e-maily, ktoré sa spracujú samy.</span></a></li>
-    <li><a class="card" href="/weby/"><b>Weby</b><span>Rýchle stránky, ktoré zbierajú dopyty.</span></a></li>
-  </ul>
 </div></section>
 
 </main>
@@ -728,8 +773,8 @@
 </div>
 
 <script src="/site.js?v=20261028" defer></script>
-<script src="/mfgi/dxf.js?v=20261129" defer></script>
+<script src="/mfgi/dxf.js?v=20261129c" defer></script>
 <script src="/mfgi/calc.js?v=20261129" defer></script>
-<script src="/mf.js?v=20261129b" defer></script>
+<script src="/mf.js?v=20261129c" defer></script>
 </body>
 </html>

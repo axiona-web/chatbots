@@ -75,13 +75,45 @@
       c.restore();
     }
 
+    /* Rošt rezacieho stola: lamely so zubami, na ktorých tabuľa leží. */
+    function slats(c, zt, k) {
+      var y0 = -SH.d / 2 - 58, y1 = SH.d / 2 + 84, zb = zt - 24, x, y, i, p;
+      function teeth() {
+        c.beginPath();
+        for (y = y0, i = 0; y <= y1; y += 9, i++) { p = pr(x, y, zt - (i % 2 ? 8 : 0)); c[i ? 'lineTo' : 'moveTo'](p[0], p[1]); }
+      }
+      function fade(a) {
+        var p0 = pr(x, y0, zt), p1 = pr(x, y1, zt), g = c.createLinearGradient(p0[0], p0[1], p1[0], p1[1]);
+        g.addColorStop(0, 'rgba(132,158,175,0)'); g.addColorStop(0.2, 'rgba(132,158,175,' + a + ')'); g.addColorStop(0.82, 'rgba(132,158,175,' + a + ')'); g.addColorStop(1, 'rgba(132,158,175,0)');
+        return g;
+      }
+      c.lineJoin = 'round';
+      for (x = -SH.w / 2 - 44; x < SH.w / 2 + 110; x += 58) {
+        teeth(); p = pr(x, y1, zb); c.lineTo(p[0], p[1]); p = pr(x, y0, zb); c.lineTo(p[0], p[1]); c.closePath();
+        c.fillStyle = fade(0.2 * k); c.fill();
+        teeth(); c.strokeStyle = fade(0.5 * k); c.lineWidth = 1; c.stroke();
+      }
+    }
+    /* Značenie z hute natlačené v rovine tabule: akosť a formát. */
+    function stamp(c) {
+      if (!data.mat) return;
+      var txt = data.mat + '    ' + num(data.t, data.t % 1 ? 1 : 0) + ' × ' + (data.sheet || '1500 × 3000');
+      c.save();
+      c.setTransform(dpr * CA * s, dpr * SA * s * K, -dpr * SA * s, dpr * CA * s * K, dpr * cx, dpr * cy);
+      c.font = '700 15px Onest, system-ui, sans-serif'; c.textBaseline = 'alphabetic';
+      c.fillStyle = 'rgba(14,30,41,.5)';
+      c.fillText(txt, -272, 178); c.fillText(txt, 30, -160);
+      c.restore();
+    }
+
     function paintStatic() {
       var c = bctx; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
       var g = c.createRadialGradient(W * 0.6, H * 0.25, 0, W * 0.6, H * 0.25, Math.max(W, H) * 0.8);
       g.addColorStop(0, 'rgba(130,170,198,.26)'); g.addColorStop(0.5, 'rgba(60,96,122,.10)'); g.addColorStop(1, 'rgba(0,0,0,0)');
       c.fillStyle = g; c.fillRect(0, 0, W, H);
       var top = corners(0), bot = corners(-SH.t);
-      c.save(); c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 46; c.shadowOffsetY = 30 * s; c.fillStyle = 'rgba(0,0,0,.55)'; poly(c, corners(-SH.t - 2)); c.fill(); c.restore();
+      c.save(); c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 40; c.shadowOffsetY = 22 * s; c.fillStyle = 'rgba(0,0,0,.55)'; poly(c, corners(-SH.t - 2)); c.fill(); c.restore();
+      slats(c, -SH.t - 1, 1);
       c.fillStyle = '#56646E'; poly(c, [top[3], top[2], bot[2], bot[3]]); c.fill();
       c.fillStyle = '#75838D'; poly(c, [top[2], top[1], bot[1], bot[2]]); c.fill();
       var lg = c.createLinearGradient(top[0][0], top[0][1], top[2][0], top[2][1]);
@@ -100,12 +132,14 @@
       c.fillStyle = hg; c.fillRect(0, 0, W, H);
       c.restore();
       c.strokeStyle = 'rgba(255,255,255,.6)'; c.lineWidth = 1; c.beginPath(); c.moveTo(top[3][0], top[3][1]); c.lineTo(top[2][0], top[2][1]); c.lineTo(top[1][0], top[1][1]); c.stroke();
+      stamp(c);
       if (!part) return;
       c.lineJoin = 'round'; c.lineCap = 'round';
       var outer = part.order[part.order.length - 1];
-      // jeden diel je už vybratý (diera so stenou hrúbky plechu), dva sú vyrezané a ležia v tabuli
+      // jeden diel je už vybratý (diera so stenou hrúbky plechu, pod ňou vidno rošt), dva sú vyrezané a ležia v tabuli
       c.save(); pathLoop(c, 0, outer); c.clip(); c.fillStyle = '#74828C'; c.fillRect(0, 0, W, H);
-      c.translate(0, SH.t * s); pathLoop(c, 0, outer); c.fillStyle = '#0A161D'; c.fill(); c.restore();
+      c.translate(0, SH.t * s); pathLoop(c, 0, outer); c.fillStyle = '#0A161D'; c.fill();
+      pathLoop(c, 0, outer); c.clip(); slats(c, -1, 1.5); c.restore();
       pathLoop(c, 0, outer); c.strokeStyle = 'rgba(8,18,25,.7)'; c.lineWidth = 1; c.stroke();
       [1, 2].forEach(function (k) {
         pathLoop(c, k, outer); c.fillStyle = 'rgba(9,20,27,.10)'; c.fill();
@@ -232,20 +266,76 @@
       if (W) { paintStatic(); wake(); }
     }
     function setData(d) {
+      var re = d.mat !== data.mat || d.t !== data.t || d.sheet !== data.sheet;
       data = d;
       if (el.price) el.price.textContent = d.price != null ? num(d.price, 2) + ' €' : '–';
       if (el.qty) el.qty.textContent = num(d.qty);
       if (el.file) el.file.textContent = d.name;
-      if (el.mat) el.mat.textContent = d.mat + ' · ' + num(d.t, d.t % 1 ? 1 : 0) + ' mm';
+      if (el.mat) el.mat.textContent = d.mat + ', ' + num(d.t, d.t % 1 ? 1 : 0) + ' mm';
+      if (re && W) { paintStatic(); if (part && !raf && !REDUCED) draw(0); }
       if (REDUCED && part && W) { T = DUR + 1; draw(0); }
     }
 
     fit();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {      // značenie na tabuli až s načítaným písmom
+      if (W && data.mat) { paintStatic(); if (part && (!raf || REDUCED)) { if (REDUCED) T = DUR + 1; draw(0); } }
+    });
     if ('ResizeObserver' in window) new ResizeObserver(function () { fit(); }).observe(box); else window.addEventListener('resize', fit);
     if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; wake(); }, { threshold: 0.05 }).observe(box);
     else { visible = true; }
     document.addEventListener('visibilitychange', wake);
     return { setPart: setPart, setData: setData };
+  }
+
+  /* ------------------------------------------------------------------ ukážková knižnica výroby
+     Tabuľky sa skladajú z tých istých čísel, s ktorými počíta ukážka (Calc.DEMO_RATES), takže sa nemôžu rozísť. */
+  var LIB = null;
+  function library() {
+    var box = $('#lib');
+    if (!box || !window.Calc) return null;
+    var R = window.Calc.DEMO_RATES, G = { steel: 'Oceľ', stainless_steel: 'Nerez', aluminium: 'Hliník' };
+    function mk(tag, text, cls) { var n = document.createElement(tag); if (text != null) n.textContent = text; if (cls) n.className = cls; return n; }
+    function table(caption, head, rows) {
+      var t = mk('table'), cap = mk('caption', caption), th = mk('thead'), hr = mk('tr'), tb = mk('tbody');
+      head.forEach(function (h, i) { var c = mk('th', h, i ? 'n' : ''); c.scope = 'col'; hr.appendChild(c); });
+      th.appendChild(hr); t.appendChild(cap); t.appendChild(th);
+      rows.forEach(function (r) {
+        var tr = mk('tr');
+        r.cells.forEach(function (c, i) { tr.appendChild(mk('td', c, i ? 'n' : '')); });
+        if (r.key) tr.dataset.key = r.key;
+        if (r.data) for (var k in r.data) tr.dataset[k] = r.data[k];
+        tb.appendChild(tr);
+      });
+      t.appendChild(tb); box.appendChild(t);
+      return t;
+    }
+    function span(a, b) {
+      var lo = Math.abs(a - Math.floor(a) - 0.01) < 0.001 ? 'nad ' + num(Math.floor(a)) + ' do ' : num(a, a % 1 ? 1 : 0) + ' až ';
+      return lo + num(b, b % 1 ? 1 : 0) + ' mm';
+    }
+    var L = R.laser, B = R.bending, Th = R.threading, C = R.coating, S = R.sheet;
+    table('Laser: rýchlosť rezu', ['Materiál', 'Hrúbka', 'Rýchlosť rezu', 'Prepich'], L.speed.map(function (r) {
+      return { cells: [G[r[0]] || r[0], span(r[1], r[2]), num(r[3]) + ' mm/min', num(L.pierce_s[r[0]], L.pierce_s[r[0]] % 1 ? 1 : 0) + ' s'], data: { g: r[0], a: r[1], b: r[2] } };
+    }));
+    table('Operácie a sadzby', ['Operácia', 'Sadzba', 'Príprava', 'Čas'], [
+      { key: 'laser', cells: ['Rezanie laserom', num(L.rate) + ' €/h', num(L.setup_min) + ' min', 'podľa tabuľky'] },
+      { key: 'bend', cells: ['Ohraňovanie', num(B.rate) + ' €/h', num(B.setup_min) + ' min', num(B.per_bend_s) + ' s na ohyb'] },
+      { key: 'thread', cells: ['Závity', num(Th.rate) + ' €/h', num(Th.setup_min) + ' min', num(Th.per_piece_s) + ' s na kus'] },
+      { key: 'coat', cells: ['Prášková farba', num(C.per_m2) + ' €/m²', 'žiadna', 'najmenej ' + num(C.min_charge) + ' €'] }
+    ]);
+    var lo = R.materials.reduce(function (a, m) { return m.price < a.price ? m : a; }), hi = R.materials.reduce(function (a, m) { return m.price > a.price ? m : a; });
+    box.appendChild(mk('p', 'Tabuľa ' + num(S.x) + ' × ' + num(S.y) + ' mm, okraj ' + num(S.margin) + ' mm, medzera medzi dielmi ' + num(S.gap) + ' mm. Materiál od ' + num(lo.price, 2) + ' €/kg (' + lo.id + ') po ' + num(hi.price, 2) + ' €/kg (' + hi.id + '). Réžia ' + num(R.overhead_pct) + ' %, marža ' + num(R.markup_pct) + ' %, cena zaokrúhlená na ' + num(R.rounding, 2) + ' €.', 'lib-foot'));
+    box.appendChild(mk('p', 'Riadky, s ktorými práve počíta ukážka', 'lib-key'));
+    return {
+      mark: function (group, t, bends, coat) {
+        $$('tr', box).forEach(function (tr) {
+          var d = tr.dataset, on = false;
+          if (d.g) on = d.g === group && t >= Number(d.a) && t <= Number(d.b);
+          else if (d.key) on = d.key === 'laser' || (d.key === 'bend' && bends) || (d.key === 'coat' && coat);
+          tr.classList.toggle('use', on);
+        });
+      }
+    };
   }
 
   /* ------------------------------------------------------------------ živá ukážka */
@@ -282,12 +372,43 @@
       for (var i = 0; i < lp.pts.length; i++) d += (i ? 'L' : 'M') + r2(lp.pts[i][0] * s) + ' ' + r2((bh - lp.pts[i][1]) * s);
       return d + 'Z';
     }
+    /* Kruhové otvory: obrys, ktorého body ležia na kružnici. Vracia stredy a polomery v mm. */
+    function rounds(info) {
+      var out = [];
+      info.loops.forEach(function (lp) {
+        if (lp.outer) return;
+        var p = lp.pts, n = p.length, i, cx = 0, cy = 0, r = 0, dev = 0;
+        if (n > 3 && Math.abs(p[n - 1][0] - p[0][0]) < 1e-6 && Math.abs(p[n - 1][1] - p[0][1]) < 1e-6) n--;
+        if (n < 8) return;
+        for (i = 0; i < n; i++) { cx += p[i][0]; cy += p[i][1]; }
+        cx /= n; cy /= n;
+        for (i = 0; i < n; i++) r += Math.hypot(p[i][0] - cx, p[i][1] - cy);
+        r /= n;
+        for (i = 0; i < n; i++) dev = Math.max(dev, Math.abs(Math.hypot(p[i][0] - cx, p[i][1] - cy) - r));
+        if (r > 0.2 && dev <= Math.max(0.02, r * 0.01)) out.push({ x: cx, y: cy, r: r });
+      });
+      return out;
+    }
+    function holeGroups(list) {
+      var m = {};
+      list.forEach(function (c) { var k = String(Math.round(c.r * 20) / 10); (m[k] = m[k] || []).push(c); });
+      return Object.keys(m).map(function (k) {
+        var a = m[k].slice().sort(function (p, q) { return (q.x - p.x) || (q.y - p.y); }), d = Number(k);
+        return { d: d, n: a.length, c: a[0], label: (a.length > 1 ? a.length + '× ' : '') + '⌀' + num(d, d % 1 ? 1 : 0) };
+      }).sort(function (a, b) { return a.d - b.d; });
+    }
+
     function drawPart() {
       var info = S.info, bw = info.bbox[2], bh = info.bbox[3];
-      var s = Math.min(470 / bw, 270 / bh), W = bw * s, H = bh * s, L = 50, T = 42;
+      // výkres sa kreslí v skutočných pixeloch (1 jednotka = 1 px), aby kóty ostali čitateľné aj na telefóne
+      var cw = Math.max(240, Math.min(620, (el.part.parentNode.clientWidth || 506) - 28)), L = 46, T = 40;
+      var calls = cw < 400 ? [] : S.groups.slice().sort(function (a, b) { return b.n - a.n; }).slice(0, 4), RM = calls.length ? 78 : 12;
+      var s = Math.min((cw - L - RM) / bw, 262 / bh), W = bw * s, H = bh * s;
       var root = el.part;
+      S.cw = cw;
       while (root.firstChild) root.removeChild(root.firstChild);
-      root.setAttribute('viewBox', '0 0 ' + r2(W + L + 14) + ' ' + r2(H + T + 12));
+      root.setAttribute('viewBox', '0 0 ' + r2(W + L + RM) + ' ' + r2(H + T + 12));
+      root.style.maxWidth = Math.ceil(W + L + RM) + 'px';
       var g = svg('g', { transform: 'translate(' + L + ' ' + T + ')' }, root);
       var order = info.loops.slice(1).concat([info.loops[0]]);      // najprv vnútorné obrysy, vonkajší nakoniec
       var all = info.loops.map(function (lp) { return loopPath(lp, s, bh); });
@@ -302,6 +423,41 @@
       svg('path', { d: 'M-6 0H-26M-6 ' + r2(H) + 'H-26M-19 0V' + r2(H) }, dim);
       svg('path', { 'class': 'arr', d: 'M-19 0l-3 8h6zM-19 ' + r2(H) + 'l-3 -8h6z' }, dim);
       svg('text', { x: -25, y: r2(H / 2), transform: 'rotate(-90 -25 ' + r2(H / 2) + ')' }, dim).textContent = num(bh, bh % 1 ? 1 : 0);
+
+      // ohybové čiary z vrstvy ohybov
+      if (info.bendLines && info.bendLines.length) {
+        var bd = '';
+        info.bendLines.forEach(function (ln) {
+          for (var i = 0; i < ln.length; i++) bd += (i ? 'L' : 'M') + r2(ln[i][0] * s) + ' ' + r2((bh - ln[i][1]) * s);
+        });
+        svg('path', { 'class': 'p-bend', d: bd }, g);
+      }
+
+      // osi kruhových otvorov a odkazy s priemerom, ako na výkrese
+      if (S.rounds.length) {
+        var ad = '';
+        S.rounds.forEach(function (c) {
+          var X = c.x * s, Y = (bh - c.y) * s, e = c.r * s + 5;
+          ad += 'M' + r2(X - e) + ' ' + r2(Y) + 'H' + r2(X + e) + 'M' + r2(X) + ' ' + r2(Y - e) + 'V' + r2(Y + e);
+        });
+        svg('path', { 'class': 'p-axis', d: ad }, g);
+        var call = svg('g', { 'class': 'dim call' }, g), prevY = -1e9;
+        calls.map(function (gr) { return { gr: gr, X: gr.c.x * s, Y: (bh - gr.c.y) * s, R: gr.c.r * s }; })
+          .sort(function (a, b) { return a.Y - b.Y; })
+          .forEach(function (o) {
+            var ly = Math.max(14, Math.min(H - 2, o.Y - 14));
+            if (ly < prevY + 21) ly = prevY + 21;
+            prevY = ly;
+            var ax = W + 14, dx = ax - o.X, dy = ly - o.Y, len = Math.hypot(dx, dy) || 1, ux = dx / len, uy = dy / len;
+            var sx = o.X + ux * o.R, sy = o.Y + uy * o.R, nx = -uy, ny = ux;
+            var t = svg('text', { x: r2(ax + 3), y: r2(ly - 4) }, call), tw = 0;
+            t.textContent = o.gr.label;
+            try { tw = t.getComputedTextLength(); } catch (e) {}
+            if (!tw) tw = o.gr.label.length * 7.4;
+            svg('path', { d: 'M' + r2(sx) + ' ' + r2(sy) + 'L' + r2(ax) + ' ' + r2(ly) + 'H' + r2(ax + 6 + tw) }, call);
+            svg('path', { 'class': 'arr', d: 'M' + r2(sx) + ' ' + r2(sy) + 'L' + r2(sx + ux * 8 + nx * 2.6) + ' ' + r2(sy + uy * 8 + ny * 2.6) + 'L' + r2(sx + ux * 8 - nx * 2.6) + ' ' + r2(sy + uy * 8 - ny * 2.6) + 'Z' }, call);
+          });
+      }
 
       // dráha rezu
       var starts = order.map(function (lp) { return [lp.pts[0][0] * s, (bh - lp.pts[0][1]) * s]; });
@@ -426,12 +582,39 @@
         var b = document.createElement('b'); b.textContent = num(p.v, 2) + ' €';
         li.appendChild(a); li.appendChild(b); el.legend.appendChild(li);
       });
+      drawTrace(r);
+    }
+
+    /* --- výpočet riadok po riadku: tie isté riadky a vzorce, z ktorých vznikla cena ---- */
+    var GCLS = { 'Materiál': 'g0', 'Výroba': 'g1', 'Povrch': 'g2', 'Ostatné': 'g3' };
+    function nice(t) {
+      return String(t).replace(/\s—\s/g, ': ').replace(/^Ohýbanie/, 'Ohraňovanie').replace(/(\d+) ohybov/, function (m, n) { return n + ' ' + plural(Number(n), 'ohyb', 'ohyby', 'ohybov'); });
+    }
+    function drawTrace(r) {
+      var list = $('#trace'), sum = $('#traceSum'), q = $('#traceQ');
+      if (!list || !sum) return;
+      list.innerHTML = ''; sum.innerHTML = '';
+      if (q) q.textContent = 'dávka ' + num(r.quantity) + ' ks';
+      r.lines.forEach(function (l) {
+        var li = document.createElement('li'); li.className = GCLS[l.group] || 'g3';
+        var a = document.createElement('span'), n = document.createElement('b'), f = document.createElement('small'), v = document.createElement('b');
+        n.textContent = nice(l.label); f.textContent = nice(l.formula); v.textContent = num(l.perBatch, 2) + ' €';
+        a.appendChild(n); a.appendChild(f); li.appendChild(a); li.appendChild(v); list.appendChild(li);
+      });
+      [['Náklady na dávku ' + num(r.quantity) + ' ks', num(r.costBatch, 2) + ' €'],
+       ['Náklad na kus', num(r.costPiece, 2) + ' €'],
+       ['Cena za kus s maržou ' + num(R.markup_pct) + ' %, zaokrúhlená na ' + num(R.rounding, 2) + ' €', num(r.price, 2) + ' €']].forEach(function (x) {
+        var d = document.createElement('p'), a = document.createElement('span'), b = document.createElement('b');
+        a.textContent = x[0]; b.textContent = x[1]; d.appendChild(a); d.appendChild(b); sum.appendChild(d);
+      });
     }
 
     /* --- prepočet ------------------------------------------------------ */
     function fail(list) {
       el.err.hidden = false; el.err.textContent = list.join(' ');
       ['mass', 'time'].forEach(function (k) { el[k].textContent = '–'; });
+      tb('tbMass', '–');
+      ['trace', 'traceSum'].forEach(function (id) { var n = $('#' + id); if (n) n.innerHTML = ''; });
       el.steps.innerHTML = ''; el.split.innerHTML = ''; el.legend.innerHTML = ''; el.dfm.innerHTML = '';
       el.sheetTxt.textContent = ''; while (el.sheet.firstChild) el.sheet.removeChild(el.sheet.firstChild);
       S.secs = 0; el.cutInfo.textContent = ''; clock(0);
@@ -445,6 +628,8 @@
       el.cut.textContent = num(info.cut_length) + ' mm';
       el.pierce.textContent = num(info.pierces);
       el.coatTxt.textContent = el.coat.checked ? (S.sample ? 'RAL 9005' : 'áno') : 'nie';
+      var sw = $('#coatSw'); if (sw) sw.hidden = !(el.coat.checked && S.sample);
+      tb('tbMat', el.mat.value); tb('tbThk', num(Number(String(el.thk.value).replace(',', '.')) || 0, 1).replace(/,0$/, '') + ' mm');
       var res = window.Calc.calcItem(item, q, R, { useNesting: true });
       if (res.errors.length) { fail(res.errors); return; }
       el.err.hidden = true;
@@ -452,18 +637,24 @@
       var p = res.part, pierceS = R.laser.pierce_s[p.mat.group], lm = p.cut / p.speed + p.pierces * pierceS / 60;
       S.secs = lm * 60; S.speed = p.speed; S.pierceS = pierceS;
       el.mass.textContent = num(p.mass, 2) + ' kg';
+      tb('tbMass', num(p.mass, 2) + ' kg');
+      if (LIB) LIB.mark(p.mat.group, p.t, p.bends > 0, !!item.coating);
       el.time.textContent = num(lm, 2) + ' min';
       el.cutInfo.textContent = num(p.cut) + ' mm pri ' + num(p.speed) + ' mm/min a ' + num(p.pierces) + ' ' + plural(p.pierces, 'prepich', 'prepichy', 'prepichov');
       if (!S.raf) clock(S.played ? S.secs : 0);
       el.dfm.innerHTML = '';
-      S.notes.concat(window.Calc.dfm(item, p, info, R).map(function (x) { return { ok: x.ok, text: x.text }; })).forEach(function (x) {
+      S.notes.concat(window.Calc.dfm(item, p, info, R).map(function (x) {
+        return { ok: x.ok, text: x.text.replace(/(\d+) ohyb\(y\)/, function (m, n) { return n + ' ' + plural(Number(n), 'ohyb', 'ohyby', 'ohybov'); }) };
+      })).forEach(function (x) {
         var li = document.createElement('li'); if (!x.ok) li.className = 'bad'; li.textContent = x.text; el.dfm.appendChild(li);
       });
       if (S.sel >= res.results.length) S.sel = 0;
       drawPrice();
       drawSheet(p, res.results[S.sel].quantity);
-      if (SC) SC.setData({ cut: p.cut, secs: S.secs, price: res.results[0].price, qty: res.results[0].quantity, name: el.fileName.textContent, mat: p.mat.id, t: p.t });
+      if (SC) SC.setData({ cut: p.cut, secs: S.secs, price: res.results[0].price, qty: res.results[0].quantity, name: el.fileName.textContent, mat: p.mat.id, t: p.t,
+                           sheet: p.nesting.sheet.y + ' × ' + p.nesting.sheet.x });
     }
+    function tb(id, text) { var n = $('#' + id); if (n) n.textContent = text; }
 
     /* --- načítanie výkresu --------------------------------------------- */
     function load(text, name, sample) {
@@ -475,6 +666,10 @@
         return false;
       }
       S.info = info; S.sample = !!sample; S.sel = 0; S.played = false;
+      S.rounds = rounds(info); S.groups = holeGroups(S.rounds);
+      var other = Math.max(0, (info.holes || 0) - S.rounds.length), hl = S.groups.map(function (x) { return x.label; });
+      if (other) hl.push(other + ' ' + plural(other, 'tvarový', 'tvarové', 'tvarových'));
+      tb('tbName', String(name).replace(/\.dxf$/i, '')); tb('tbHoles', hl.length ? hl.join(', ') : 'žiadne');
       S.notes = (info.warnings || []).map(function (w) { return { ok: true, text: w }; });
       if (info.multi) S.notes.unshift({ ok: true, text: 'V súbore je ' + info.total + ' dielov, počítame najväčší z nich.' });
       el.bend.value = info.bends || 0;
@@ -519,6 +714,13 @@
     el.bend.addEventListener('input', edited('sBend'));
     el.cutBtn.addEventListener('click', function () { playCut(); track('demo_cut_replay'); });
     $('#replay').addEventListener('click', function () { if (S.sample) intro(); else playCut(); track('demo_replay'); });
+    if ('ResizeObserver' in window) new ResizeObserver(function () {      // iná šírka okna: výkres sa prekreslí v novej mierke
+      if (!S.info) return;
+      var cw = Math.max(240, Math.min(620, (el.part.parentNode.clientWidth || 506) - 28));
+      if (Math.abs(cw - (S.cw || 0)) < 8) return;
+      cancelAnimationFrame(S.raf); S.raf = 0; S.token = (S.token || 0) + 1;
+      drawPart(); resetCut(); clock(S.played ? S.secs : 0);
+    }).observe(el.drop);
 
     $$('.row', st).forEach(function (row) {
       var t = row.dataset.t;
@@ -641,6 +843,8 @@
   /* ------------------------------------------------------------------ drobnosti */
   function misc() {
     $$('[data-cta]').forEach(function (a) { a.addEventListener('click', function () { track('cta_click', { cta: a.dataset.cta }); }); });
+    var tr = $('#traceBox');                                   // na úzkej obrazovke je rozpis zbalený, aby ukážka nebola príliš dlhá
+    if (tr && window.matchMedia && matchMedia('(max-width:720px)').matches) tr.open = false;
     var bar = $('#mcta'), cta = $('.hero .cta'), ask = $('#dopyt');
     if (bar && cta && ask && 'IntersectionObserver' in window) {
       var seen = { cta: true, ask: false };
@@ -670,6 +874,6 @@
     });
   }
 
-  function init() { SC = scene(); stage(); roi(); form(); misc(); typo(); }
+  function init() { SC = scene(); LIB = library(); stage(); roi(); form(); misc(); typo(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

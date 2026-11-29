@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461320.843009259
+2461374.5806944445
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461320.843009259
+2461374.5806944445
   9
 $TDUUPDATE
  40
@@ -549,7 +549,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-3D
+41
   9
 $SURFTAB1
  70
@@ -933,7 +933,7 @@ $FINGERPRINTGUID
   9
 $VERSIONGUID
   2
-{100C33B0-A886-4B68-9691-183798E948C1}
+{533CD128-13E7-4E3D-80F5-DB34D35941F2}
   9
 $EXTNAMES
 290
@@ -1469,7 +1469,7 @@ LTYPE
 100
 AcDbSymbolTable
  70
-3
+4
   0
 LTYPE
   5
@@ -1537,6 +1537,36 @@ Continuous
  40
 0.0
   0
+LTYPE
+  5
+3D
+330
+2
+100
+AcDbSymbolTableRecord
+100
+AcDbLinetypeTableRecord
+  2
+DASHED
+ 70
+0
+  3
+Dashed __ __ __
+ 72
+65
+ 73
+2
+ 40
+6.0
+ 49
+4.0
+ 74
+0
+ 49
+-2.0
+ 74
+0
+  0
 ENDTAB
   0
 TABLE
@@ -1549,7 +1579,7 @@ LAYER
 100
 AcDbSymbolTable
  70
-2
+3
   0
 LAYER
   5
@@ -1594,6 +1624,30 @@ Defpoints
 Continuous
 290
 0
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+3E
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+OHYB
+ 70
+0
+ 62
+3
+  6
+DASHED
 370
 -3
 390
@@ -2302,6 +2356,54 @@ AcDbText
 UKAZKA - KONZOLA
 100
 AcDbText
+  0
+LINE
+  5
+3F
+330
+17
+100
+AcDbEntity
+  8
+OHYB
+100
+AcDbLine
+ 10
+45.0
+ 20
+0.0
+ 30
+0.0
+ 11
+45.0
+ 21
+140.0
+ 31
+0.0
+  0
+LINE
+  5
+40
+330
+17
+100
+AcDbEntity
+  8
+OHYB
+100
+AcDbLine
+ 10
+195.0
+ 20
+0.0
+ 30
+0.0
+ 11
+195.0
+ 21
+140.0
+ 31
+0.0
   0
 ENDSEC
   0
@@ -3317,7 +3419,7 @@ DictionaryVariables
 280
 0
   1
-1.4.4 @ 2026-10-06T18:13:56.492887+00:00
+1.4.5 @ 2026-11-29T12:56:12.330394+00:00
   0
 ENDSEC
   0

@@ -298,9 +298,15 @@
     const T = (p) => [p[0] * scale, p[1] * scale];
     T.s = scale;
     let segs = [], bends = 0;
+    const bendSegs = [];   // web: geometria ohybových čiar len na vykreslenie vo výkrese, výpočet sa nemení
     for (const [e, tr] of walk(D.entities, D.blocks, T)) {
       const layer = str(e.codes, 8, "0");
-      if (BEND.test(layer) && ["LINE", "LWPOLYLINE", "POLYLINE"].includes(e.type)) { bends++; continue; }
+      if (BEND.test(layer) && ["LINE", "LWPOLYLINE", "POLYLINE"].includes(e.type)) {
+        bends++;
+        const b = segment(e, tr);
+        if (b && b.pts.length >= 2 && b.pts.every((p) => Number.isFinite(p[0]) && Number.isFinite(p[1]))) bendSegs.push(b.pts);
+        continue;
+      }
       if (NON_CUT.test(layer)) continue;
       const s = segment(e, tr);
       if (s && s.pts.length >= 2 && s.pts.every((p) => Number.isFinite(p[0]) && Number.isFinite(p[1]))) segs.push(s);
@@ -328,7 +334,11 @@
       return { ok: false, error: "DXF obsahuje rám alebo pohľady (obrys vnútri otvoru) — nahraj DXF len s dielmi, bez rámu výkresu.", warnings, loops: closed };
     }
     const parts = top.map((outer) => partOf(outer, closed.filter((l) => l.depth === 1 && inside(l, outer))));
-    if (parts.length === 1) return { ok: true, warnings, unit: unit || "mm", ...parts[0], bends, parts: [{ ...parts[0], bends, count: 1 }] };
+    if (parts.length === 1) {
+      const [ox, oy] = top[0].bbox;
+      const bendLines = bendSegs.map((pts) => pts.map((p) => [p[0] - ox, p[1] - oy]));
+      return { ok: true, warnings, unit: unit || "mm", ...parts[0], bends, bendLines, parts: [{ ...parts[0], bends, count: 1 }] };
+    }
     // viac dielov (napr. rozloženie na tabuľu): rovnaké diely spolu, poradie od najväčšieho
     const groups = new Map();
     for (const p of parts) {
