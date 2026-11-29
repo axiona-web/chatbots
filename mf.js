@@ -14,7 +14,7 @@
   var NS = 'http://www.w3.org/2000/svg';
 
   function track(name, params) { try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch (e) {} }
-  function num(v, d) { return Number(v).toLocaleString('sk-SK', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  function num(v, d) { return Number(v).toLocaleString(LOCALE, { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
   function svg(tag, attrs, parent) {
     var n = document.createElementNS(NS, tag);
     for (var k in attrs) n.setAttribute(k, attrs[k]);
@@ -23,6 +23,135 @@
   }
   function r2(x) { return Math.round(x * 100) / 100; }
   function plural(n, one, few, many) { return n === 1 ? one : (n >= 2 && n <= 4 ? few : many); }
+
+  /* ------------------------------------------------------------------ jazyk stránky (sk, en, de) */
+  var LANG = (document.documentElement.lang || 'sk').slice(0, 2);
+  if (!{ sk: 1, en: 1, de: 1 }[LANG]) LANG = 'sk';
+  var LOCALE = { sk: 'sk-SK', en: 'en-GB', de: 'de-DE' }[LANG];
+  var I = {
+    sk: {
+      pcs: 'ks', sample: 'konzola.dxf', chipMail: 'e-mail', chipSet: 'zadané', cutAgain: 'Prehrať rez znova', cutStart: 'Spustiť rez', cutRun: 'Reže…',
+      noFit: function (x, y) { return 'Diel sa na tabuľu ' + x + ' × ' + y + ' mm nezmestí.'; },
+      sheetTxt: function (x, y, u) { return ' na tabuľu ' + x + ' × ' + y + ' mm, využitie ' + u + ' %. '; },
+      job: function (q, n) { return 'Zákazka ' + q + ' ks: ' + n + ' ' + plural(Number(String(n).replace(/\D/g, '')), 'tabuľa', 'tabule', 'tabúľ') + '.'; },
+      stepAt: function (q) { return 'pri ' + q + ' ks'; }, total: 'spolu ',
+      groups: { 'Materiál': 'Materiál', 'Výroba': 'Výroba', 'Povrch': 'Povrch', 'Ostatné': 'Ostatné' }, margin: 'Marža',
+      batch: function (q) { return 'dávka ' + q + ' ks'; }, sumBatch: function (q) { return 'Náklady na dávku ' + q + ' ks'; }, sumPiece: 'Náklad na kus',
+      sumPrice: function (m, r) { return 'Cena za kus s maržou ' + m + ' %, zaokrúhlená na ' + r; },
+      yes: 'áno', no: 'nie',
+      cutInfo: function (c, v, n) { return c + ' mm pri ' + v + ' mm/min a ' + n + ' ' + plural(n, 'prepich', 'prepichy', 'prepichov'); },
+      multi: function (n) { return 'V súbore je ' + n + ' dielov, počítame najväčší z nich.'; },
+      fromSample: ' z ukážkového dopytu', own: ', váš výkres ostáva vo vašom prehliadači',
+      helpSample: 'Hodnoty z e-mailu môžete prepísať. Všetko sa prepočíta.', helpOwn: 'Materiál, hrúbku a množstvá zadajte tu. Všetko sa prepočíta.',
+      shaped: function (n) { return n + ' ' + plural(n, 'tvarový', 'tvarové', 'tvarových'); }, none: 'žiadne',
+      errRead: 'Súbor sa nepodarilo prečítať ako DXF.', errNoOutline: 'V súbore sme nenašli obrys na rezanie.',
+      errOnlyDxf: 'Ukážka číta len súbory DXF. PDF, sken, DWG a STEP číta celý systém.', errBig: 'Súbor je väčší ako 6 MB. Skúste DXF len s jedným dielom.',
+      errOpen: 'Súbor sa nepodarilo otvoriť.', errSample: 'Ukážkový výkres sa nenačítal. Nahrajte vlastný DXF.',
+      over5: 'viac ako 5 rokov', under1: 'menej ako mesiac', months: function (x) { return x + ' mes.'; }, never: 'nevráti sa',
+      noteOk: function (net) { return 'Po odpočítaní poplatku ostáva ' + net + ' mesačne. Do výpočtu nevstupujú zákazky, ktoré získate rýchlejšou odpoveďou.'; },
+      noteNo: 'Pri týchto číslach úspora nepokryje mesačný poplatok. V takom prípade vám MFGI neodporúčame.',
+      interest: function (p) { return 'Záujem o balík ' + p + '.'; }, interestRe: /^Záujem o balík [^.]*\./, fill: function (l) { return 'Doplňte prosím: ' + l + '.'; }, sending: 'Odosielam…',
+      fail: function (m) { return 'Nepodarilo sa odoslať. Skúste to znova alebo napíšte na ' + m + '.'; },
+      mats: { steel: 'Oceľ', stainless_steel: 'Nerez', aluminium: 'Hliník' }, cap1: 'Laser: rýchlosť rezu', head1: ['Materiál', 'Hrúbka', 'Rýchlosť rezu', 'Prepich'],
+      cap2: 'Operácie a sadzby', head2: ['Operácia', 'Sadzba', 'Príprava', 'Čas'], ops: ['Rezanie laserom', 'Ohraňovanie', 'Závity', 'Prášková farba'],
+      byTable: 'podľa tabuľky', perBend: ' s na ohyb', perPiece: ' s na kus', noSetup: 'žiadna', atLeast: function (x) { return 'najmenej ' + x; },
+      over: function (a, b) { return 'nad ' + a + ' do ' + b + ' mm'; }, range: function (a, b) { return a + ' až ' + b + ' mm'; },
+      foot: function (x, y, m, g, lo, loId, hi, hiId, o, mk, r) { return 'Tabuľa ' + x + ' × ' + y + ' mm, okraj ' + m + ' mm, medzera medzi dielmi ' + g + ' mm. Materiál od ' + lo + '/kg (' + loId + ') po ' + hi + '/kg (' + hiId + '). Réžia ' + o + ' %, marža ' + mk + ' %, cena zaokrúhlená na ' + r + '.'; },
+      key: 'Riadky, s ktorými práve počíta ukážka', calc: null
+    },
+    en: {
+      names: { 'meno a priezvisko': 'full name', 'názov firmy': 'company name', 'platný e-mail': 'a valid e-mail', 'platné telefónne číslo': 'a valid phone number' },
+      pcs: 'pcs', sample: 'bracket.dxf', chipMail: 'e-mail', chipSet: 'entered', cutAgain: 'Replay the cut', cutStart: 'Start the cut', cutRun: 'Cutting…',
+      noFit: function (x, y) { return 'The part does not fit a ' + x + ' × ' + y + ' mm sheet.'; },
+      sheetTxt: function (x, y, u) { return ' per ' + x + ' × ' + y + ' mm sheet, utilisation ' + u + ' %. '; },
+      job: function (q, n) { return 'Order of ' + q + ' pcs: ' + n + (String(n) === '1' ? ' sheet.' : ' sheets.'); },
+      stepAt: function (q) { return 'at ' + q + ' pcs'; }, total: 'total ',
+      groups: { 'Materiál': 'Material', 'Výroba': 'Production', 'Povrch': 'Finish', 'Ostatné': 'Other' }, margin: 'Margin',
+      batch: function (q) { return 'batch of ' + q + ' pcs'; }, sumBatch: function (q) { return 'Cost of a ' + q + '-piece batch'; }, sumPiece: 'Cost per piece',
+      sumPrice: function (m, r) { return 'Price per piece with a ' + m + ' % margin, rounded to ' + r; },
+      yes: 'yes', no: 'no',
+      cutInfo: function (c, v, n) { return c + ' mm at ' + v + ' mm/min and ' + n + (n === 1 ? ' pierce' : ' pierces'); },
+      multi: function (n) { return 'The file holds ' + n + ' parts; we calculate the largest one.'; },
+      fromSample: ' from the sample enquiry', own: ', your drawing stays in your browser',
+      helpSample: 'You can overwrite the values from the e-mail. Everything recalculates.', helpOwn: 'Enter material, thickness and quantities here. Everything recalculates.',
+      shaped: function (n) { return n + ' shaped'; }, none: 'none',
+      errRead: 'The file could not be read as DXF.', errNoOutline: 'We found no cutting outline in the file.',
+      errOnlyDxf: 'The demo reads DXF files only. The full system reads PDF, scans, DWG and STEP.', errBig: 'The file is larger than 6 MB. Try a DXF with a single part.',
+      errOpen: 'The file could not be opened.', errSample: 'The sample drawing did not load. Upload your own DXF.',
+      over5: 'more than 5 years', under1: 'under a month', months: function (x) { return x + ' months'; }, never: 'no payback',
+      noteOk: function (net) { return 'After the fee, ' + net + ' a month remains. Orders you win by answering faster are not included.'; },
+      noteNo: 'With these numbers the saving does not cover the monthly fee. In that case we do not recommend MFGI.',
+      interest: function (p) { return 'Interested in the ' + p + ' package.'; }, interestRe: /^Interested in the [^.]* package\./, fill: function (l) { return 'Please complete: ' + l + '.'; }, sending: 'Sending…',
+      fail: function (m) { return 'Sending failed. Try again or write to ' + m + '.'; },
+      mats: { steel: 'Steel', stainless_steel: 'Stainless', aluminium: 'Aluminium' }, cap1: 'Laser: cutting speed', head1: ['Material', 'Thickness', 'Cutting speed', 'Pierce'],
+      cap2: 'Operations and rates', head2: ['Operation', 'Rate', 'Setup', 'Time'], ops: ['Laser cutting', 'Bending', 'Threads', 'Powder coating'],
+      byTable: 'from the table', perBend: ' s per bend', perPiece: ' s per piece', noSetup: 'none', atLeast: function (x) { return 'at least ' + x; },
+      over: function (a, b) { return 'over ' + a + ' to ' + b + ' mm'; }, range: function (a, b) { return a + ' to ' + b + ' mm'; },
+      foot: function (x, y, m, g, lo, loId, hi, hiId, o, mk, r) { return 'Sheet ' + x + ' × ' + y + ' mm, margin ' + m + ' mm, gap between parts ' + g + ' mm. Material from ' + lo + '/kg (' + loId + ') to ' + hi + '/kg (' + hiId + '). Overhead ' + o + ' %, margin ' + mk + ' %, price rounded to ' + r + '.'; },
+      key: 'Rows the demo is using right now',
+      calc: [[/^Materiál$/, 'Material'], [/^Odpad z tabule$/, 'Sheet scrap'], [/^Laser — príprava$/, 'Laser: setup'], [/^Laser — rezanie$/, 'Laser: cutting'], [/^Ohýbanie — príprava$/, 'Bending: setup'], [/^Ohýbanie$/, 'Bending'],
+        [/^Závity — príprava$/, 'Threads: setup'], [/^Závity$/, 'Threads'], [/^Prášková farba$/, 'Powder coating'], [/^Balenie$/, 'Packaging'], [/^Doprava$/, 'Delivery'], [/^Réžia$/, 'Overhead'],
+        [/materiál × \(1\/využitie − 1\), využitie tabule (\d+) % \((\d+) ks na tabuľu\)/, 'material × (1/utilisation − 1), sheet utilisation $1 % ($2 pcs per sheet)'], [/materiál × \(1\/využitie − 1\), využitie (\d+) %/, 'material × (1/utilisation − 1), utilisation $1 %'],
+        [/(\d+) ohybov/, '$1 bends'], [/\(obe strany\)/, '(both sides)'], [/^za dávku$/, 'per batch'], [/% zo všetkých nákladov/, '% of all costs'], [/ ks\b/g, ' pcs'], [/\/ks\b/g, '/pc'], [/(\d),(\d)/g, '$1.$2'],
+        [/^Laser: (.+) je v rozsahu stroja$/, 'Laser: $1 is within the machine range'], [/^Rozmer (.+) mm sa zmestí na stôl (.+) mm$/, 'Size $1 mm fits the $2 mm table'], [/^Najmenší otvor (.+) mm ≥ hrúbka plechu$/, 'Smallest hole $1 mm ≥ sheet thickness'],
+        [/^Otvor (.+) mm je menší ako hrúbka (.+) mm — .*$/, 'Hole $1 mm is smaller than the $2 mm thickness; the laser may not cut it cleanly (consider drilling)'], [/^Diel je menší ako 10 mm — .*$/, 'The part is smaller than 10 mm and may fall through the slats (micro-joints)'],
+        [/^(\d+) ohyb\(y\) na ohraňovacom lise do (\d+) mm$/, '$1 bend(s) on the press brake, up to $2 mm'], [/^Prášková farba: dĺžka do (\d+) mm$/, 'Powder coating: length up to $1 mm'],
+        [/^Vyber materiál\.$/, 'Choose a material.'], [/^Zadaj hrúbku plechu \(mm\)\.$/, 'Enter the sheet thickness (mm).'], [/^Zadaj rozmery dielu.*$/, 'Enter the part size (length × width in mm).'],
+        [/^Laser nereže (.+) hrúbky (.+) mm \(podľa ukážkových strojov\)\.$/, 'The laser does not cut $1 at $2 mm (according to the sample machines).'], [/^Diel je väčší ako stôl lasera (.+) mm\.$/, 'The part is larger than the $1 mm laser table.'],
+        [/^Ohraňovací lis neohne (.+) mm \/ (.+) mm\.$/, 'The press brake cannot bend $1 mm / $2 mm.'], [/^Diel je dlhší ako lakovňa \((\d+) mm\)\.$/, 'The part is longer than the paint line ($1 mm).'], [/^Diel sa nezmestí na tabuľu\.$/, 'The part does not fit the sheet.'],
+        [/^DXF neuvádza jednotky — počítam v mm\.$/, 'The DXF states no units; calculating in mm.'], [/^(\d+) duplicitných čiar sa počíta raz\.$/, '$1 duplicate lines are counted once.'],
+        [/^V DXF nie je žiadny obrys na rezanie.*$/, 'The DXF holds no cutting outline (only text, dimensions or excluded layers).'], [/^Vnútri dielu je (\d+) voľných čiar \(vrstva (.+?)\).*$/, 'There are $1 loose lines inside the part (layer $2). They may be bends or marking. If they are not cut, move them to a BEND / MARK layer or remove them from the DXF.'],
+        [/^Obrys v DXF nie je uzavretý.*$/, 'The outline in the DXF is not closed (gaps between lines), so the cutting length would be unreliable.'], [/^DXF obsahuje rám alebo pohľady.*$/, 'The DXF holds a frame or views (an outline inside a hole). Upload a DXF with parts only, without the drawing frame.'],
+        [/^V súbore je (\d+) ohybových čiar — .*$/, 'The file holds $1 bend lines; with several parts they are not assigned, add the bend count to the part.']]
+    },
+    de: {
+      names: { 'meno a priezvisko': 'Vor- und Nachname', 'názov firmy': 'Firmenname', 'platný e-mail': 'eine gültige E-Mail-Adresse', 'platné telefónne číslo': 'eine gültige Telefonnummer' },
+      pcs: 'Stk.', sample: 'konsole.dxf', chipMail: 'E-Mail', chipSet: 'eingegeben', cutAgain: 'Schnitt erneut abspielen', cutStart: 'Schnitt starten', cutRun: 'Schneidet…',
+      noFit: function (x, y) { return 'Das Teil passt nicht auf eine Tafel ' + x + ' × ' + y + ' mm.'; },
+      sheetTxt: function (x, y, u) { return ' pro Tafel ' + x + ' × ' + y + ' mm, Ausnutzung ' + u + ' %. '; },
+      job: function (q, n) { return 'Auftrag ' + q + ' Stk.: ' + n + (String(n) === '1' ? ' Tafel.' : ' Tafeln.'); },
+      stepAt: function (q) { return 'bei ' + q + ' Stk.'; }, total: 'gesamt ',
+      groups: { 'Materiál': 'Material', 'Výroba': 'Fertigung', 'Povrch': 'Oberfläche', 'Ostatné': 'Sonstiges' }, margin: 'Marge',
+      batch: function (q) { return 'Los ' + q + ' Stk.'; }, sumBatch: function (q) { return 'Kosten für das Los von ' + q + ' Stk.'; }, sumPiece: 'Kosten pro Stück',
+      sumPrice: function (m, r) { return 'Stückpreis mit ' + m + ' % Marge, gerundet auf ' + r; },
+      yes: 'ja', no: 'nein',
+      cutInfo: function (c, v, n) { return c + ' mm bei ' + v + ' mm/min und ' + n + (n === 1 ? ' Einstich' : ' Einstichen'); },
+      multi: function (n) { return 'Die Datei enthält ' + n + ' Teile, berechnet wird das größte.'; },
+      fromSample: ' aus der Beispielanfrage', own: ', Ihre Zeichnung bleibt in Ihrem Browser',
+      helpSample: 'Die Werte aus der E-Mail können Sie überschreiben. Alles wird neu berechnet.', helpOwn: 'Material, Dicke und Mengen hier eingeben. Alles wird neu berechnet.',
+      shaped: function (n) { return n + (n === 1 ? ' Formloch' : ' Formlöcher'); }, none: 'keine',
+      errRead: 'Die Datei ließ sich nicht als DXF lesen.', errNoOutline: 'In der Datei wurde keine Schneidkontur gefunden.',
+      errOnlyDxf: 'Die Demo liest nur DXF-Dateien. PDF, Scan, DWG und STEP liest das Gesamtsystem.', errBig: 'Die Datei ist größer als 6 MB. Versuchen Sie eine DXF mit nur einem Teil.',
+      errOpen: 'Die Datei ließ sich nicht öffnen.', errSample: 'Die Beispielzeichnung wurde nicht geladen. Laden Sie eine eigene DXF hoch.',
+      over5: 'mehr als 5 Jahre', under1: 'unter einem Monat', months: function (x) { return x + ' Mon.'; }, never: 'rechnet sich nicht',
+      noteOk: function (net) { return 'Nach Abzug der Gebühr bleiben ' + net + ' im Monat. Aufträge, die Sie durch schnellere Antwort gewinnen, sind nicht eingerechnet.'; },
+      noteNo: 'Bei diesen Zahlen deckt die Ersparnis die Monatsgebühr nicht. In diesem Fall empfehlen wir MFGI nicht.',
+      interest: function (p) { return 'Interesse am Paket ' + p + '.'; }, interestRe: /^Interesse am Paket [^.]*\./, fill: function (l) { return 'Bitte ergänzen: ' + l + '.'; }, sending: 'Wird gesendet…',
+      fail: function (m) { return 'Senden fehlgeschlagen. Versuchen Sie es erneut oder schreiben Sie an ' + m + '.'; },
+      mats: { steel: 'Stahl', stainless_steel: 'Edelstahl', aluminium: 'Aluminium' }, cap1: 'Laser: Schneidgeschwindigkeit', head1: ['Material', 'Dicke', 'Geschwindigkeit', 'Einstich'],
+      cap2: 'Arbeitsgänge und Sätze', head2: ['Arbeitsgang', 'Satz', 'Rüsten', 'Zeit'], ops: ['Laserschneiden', 'Abkanten', 'Gewinde', 'Pulverbeschichtung'],
+      byTable: 'laut Tabelle', perBend: ' s pro Biegung', perPiece: ' s pro Stück', noSetup: 'kein', atLeast: function (x) { return 'mindestens ' + x; },
+      over: function (a, b) { return 'über ' + a + ' bis ' + b + ' mm'; }, range: function (a, b) { return a + ' bis ' + b + ' mm'; },
+      foot: function (x, y, m, g, lo, loId, hi, hiId, o, mk, r) { return 'Tafel ' + x + ' × ' + y + ' mm, Rand ' + m + ' mm, Abstand zwischen Teilen ' + g + ' mm. Material von ' + lo + '/kg (' + loId + ') bis ' + hi + '/kg (' + hiId + '). Gemeinkosten ' + o + ' %, Marge ' + mk + ' %, Preis gerundet auf ' + r + '.'; },
+      key: 'Zeilen, mit denen die Demo gerade rechnet',
+      calc: [[/^Materiál$/, 'Material'], [/^Odpad z tabule$/, 'Verschnitt'], [/^Laser — príprava$/, 'Laser: Rüsten'], [/^Laser — rezanie$/, 'Laser: Schneiden'], [/^Ohýbanie — príprava$/, 'Abkanten: Rüsten'], [/^Ohýbanie$/, 'Abkanten'],
+        [/^Závity — príprava$/, 'Gewinde: Rüsten'], [/^Závity$/, 'Gewinde'], [/^Prášková farba$/, 'Pulverbeschichtung'], [/^Balenie$/, 'Verpackung'], [/^Doprava$/, 'Transport'], [/^Réžia$/, 'Gemeinkosten'],
+        [/materiál × \(1\/využitie − 1\), využitie tabule (\d+) % \((\d+) ks na tabuľu\)/, 'Material × (1/Ausnutzung − 1), Tafelausnutzung $1 % ($2 Stk. pro Tafel)'], [/materiál × \(1\/využitie − 1\), využitie (\d+) %/, 'Material × (1/Ausnutzung − 1), Ausnutzung $1 %'],
+        [/(\d+) ohybov/, '$1 Biegungen'], [/\(obe strany\)/, '(beide Seiten)'], [/^za dávku$/, 'pro Los'], [/% zo všetkých nákladov/, '% aller Kosten'], [/ ks\b/g, ' Stk.'], [/\/ks\b/g, '/Stk.'], [/min\. (\d)/, 'mind. $1'],
+        [/^Laser: (.+) je v rozsahu stroja$/, 'Laser: $1 liegt im Bereich der Maschine'], [/^Rozmer (.+) mm sa zmestí na stôl (.+) mm$/, 'Maß $1 mm passt auf den Tisch $2 mm'], [/^Najmenší otvor (.+) mm ≥ hrúbka plechu$/, 'Kleinstes Loch $1 mm ≥ Blechdicke'],
+        [/^Otvor (.+) mm je menší ako hrúbka (.+) mm — .*$/, 'Loch $1 mm ist kleiner als die Dicke $2 mm; der Laser schneidet es womöglich nicht sauber (Bohren erwägen)'], [/^Diel je menší ako 10 mm — .*$/, 'Das Teil ist kleiner als 10 mm und kann durch den Rost fallen (Mikrostege)'],
+        [/^(\d+) ohyb\(y\) na ohraňovacom lise do (\d+) mm$/, '$1 Biegung(en) auf der Abkantpresse, bis $2 mm'], [/^Prášková farba: dĺžka do (\d+) mm$/, 'Pulverbeschichtung: Länge bis $1 mm'],
+        [/^Vyber materiál\.$/, 'Material wählen.'], [/^Zadaj hrúbku plechu \(mm\)\.$/, 'Blechdicke eingeben (mm).'], [/^Zadaj rozmery dielu.*$/, 'Teilemaße eingeben (Länge × Breite in mm).'],
+        [/^Laser nereže (.+) hrúbky (.+) mm \(podľa ukážkových strojov\)\.$/, 'Der Laser schneidet $1 in $2 mm nicht (laut Beispielmaschinen).'], [/^Diel je väčší ako stôl lasera (.+) mm\.$/, 'Das Teil ist größer als der Lasertisch $1 mm.'],
+        [/^Ohraňovací lis neohne (.+) mm \/ (.+) mm\.$/, 'Die Abkantpresse biegt $1 mm / $2 mm nicht.'], [/^Diel je dlhší ako lakovňa \((\d+) mm\)\.$/, 'Das Teil ist länger als die Lackieranlage ($1 mm).'], [/^Diel sa nezmestí na tabuľu\.$/, 'Das Teil passt nicht auf die Tafel.'],
+        [/^DXF neuvádza jednotky — počítam v mm\.$/, 'Die DXF nennt keine Einheiten; gerechnet wird in mm.'], [/^(\d+) duplicitných čiar sa počíta raz\.$/, '$1 doppelte Linien werden einmal gezählt.'],
+        [/^V DXF nie je žiadny obrys na rezanie.*$/, 'Die DXF enthält keine Schneidkontur (nur Text, Maße oder ausgeschlossene Layer).'], [/^Vnútri dielu je (\d+) voľných čiar \(vrstva (.+?)\).*$/, 'Im Teil liegen $1 offene Linien (Layer $2). Es können Biegelinien oder Markierungen sein. Werden sie nicht geschnitten, legen Sie sie auf den Layer BEND / MARK oder entfernen Sie sie.'],
+        [/^Obrys v DXF nie je uzavretý.*$/, 'Die Kontur in der DXF ist nicht geschlossen (Lücken zwischen Linien), die Schnittlänge wäre unzuverlässig.'], [/^DXF obsahuje rám alebo pohľady.*$/, 'Die DXF enthält einen Rahmen oder Ansichten (Kontur in einem Loch). Laden Sie eine DXF nur mit Teilen hoch, ohne Zeichnungsrahmen.'],
+        [/^V súbore je (\d+) ohybových čiar — .*$/, 'Die Datei enthält $1 Biegelinien; bei mehreren Teilen werden sie nicht zugeordnet, ergänzen Sie die Biegezahl beim Teil.']]
+    }
+  }[LANG];
+  function tc(t) { t = String(t); if (!I.calc) return t; for (var i = 0; i < I.calc.length; i++) t = t.replace(I.calc[i][0], I.calc[i][1]); return t; }
+  function eur(v, d) { return LANG === 'en' ? '€' + num(v, d) : num(v, d) + ' €'; }
 
   /* ------------------------------------------------------------------ úvodná scéna: laser reže diel z tabule */
   var SC = null;
@@ -268,7 +397,7 @@
     function setData(d) {
       var re = d.mat !== data.mat || d.t !== data.t || d.sheet !== data.sheet;
       data = d;
-      if (el.price) el.price.textContent = d.price != null ? num(d.price, 2) + ' €' : '–';
+      if (el.price) el.price.textContent = d.price != null ? eur(d.price, 2) : '–';
       if (el.qty) el.qty.textContent = num(d.qty);
       if (el.file) el.file.textContent = d.name;
       if (el.mat) el.mat.textContent = d.mat + ', ' + num(d.t, d.t % 1 ? 1 : 0) + ' mm';
@@ -293,7 +422,7 @@
   function library() {
     var box = $('#lib');
     if (!box || !window.Calc) return null;
-    var R = window.Calc.DEMO_RATES, G = { steel: 'Oceľ', stainless_steel: 'Nerez', aluminium: 'Hliník' };
+    var R = window.Calc.DEMO_RATES, G = I.mats;
     function mk(tag, text, cls) { var n = document.createElement(tag); if (text != null) n.textContent = text; if (cls) n.className = cls; return n; }
     function table(caption, head, rows) {
       var t = mk('table'), cap = mk('caption', caption), th = mk('thead'), hr = mk('tr'), tb = mk('tbody');
@@ -310,22 +439,22 @@
       return t;
     }
     function span(a, b) {
-      var lo = Math.abs(a - Math.floor(a) - 0.01) < 0.001 ? 'nad ' + num(Math.floor(a)) + ' do ' : num(a, a % 1 ? 1 : 0) + ' až ';
-      return lo + num(b, b % 1 ? 1 : 0) + ' mm';
+      var hi = num(b, b % 1 ? 1 : 0);
+      return Math.abs(a - Math.floor(a) - 0.01) < 0.001 ? I.over(num(Math.floor(a)), hi) : I.range(num(a, a % 1 ? 1 : 0), hi);
     }
     var L = R.laser, B = R.bending, Th = R.threading, C = R.coating, S = R.sheet;
-    table('Laser: rýchlosť rezu', ['Materiál', 'Hrúbka', 'Rýchlosť rezu', 'Prepich'], L.speed.map(function (r) {
+    table(I.cap1, I.head1, L.speed.map(function (r) {
       return { cells: [G[r[0]] || r[0], span(r[1], r[2]), num(r[3]) + ' mm/min', num(L.pierce_s[r[0]], L.pierce_s[r[0]] % 1 ? 1 : 0) + ' s'], data: { g: r[0], a: r[1], b: r[2] } };
     }));
-    table('Operácie a sadzby', ['Operácia', 'Sadzba', 'Príprava', 'Čas'], [
-      { key: 'laser', cells: ['Rezanie laserom', num(L.rate) + ' €/h', num(L.setup_min) + ' min', 'podľa tabuľky'] },
-      { key: 'bend', cells: ['Ohraňovanie', num(B.rate) + ' €/h', num(B.setup_min) + ' min', num(B.per_bend_s) + ' s na ohyb'] },
-      { key: 'thread', cells: ['Závity', num(Th.rate) + ' €/h', num(Th.setup_min) + ' min', num(Th.per_piece_s) + ' s na kus'] },
-      { key: 'coat', cells: ['Prášková farba', num(C.per_m2) + ' €/m²', 'žiadna', 'najmenej ' + num(C.min_charge) + ' €'] }
+    table(I.cap2, I.head2, [
+      { key: 'laser', cells: [I.ops[0], eur(L.rate) + '/h', num(L.setup_min) + ' min', I.byTable] },
+      { key: 'bend', cells: [I.ops[1], eur(B.rate) + '/h', num(B.setup_min) + ' min', num(B.per_bend_s) + I.perBend] },
+      { key: 'thread', cells: [I.ops[2], eur(Th.rate) + '/h', num(Th.setup_min) + ' min', num(Th.per_piece_s) + I.perPiece] },
+      { key: 'coat', cells: [I.ops[3], eur(C.per_m2) + '/m²', I.noSetup, I.atLeast(eur(C.min_charge))] }
     ]);
     var lo = R.materials.reduce(function (a, m) { return m.price < a.price ? m : a; }), hi = R.materials.reduce(function (a, m) { return m.price > a.price ? m : a; });
-    box.appendChild(mk('p', 'Tabuľa ' + num(S.x) + ' × ' + num(S.y) + ' mm, okraj ' + num(S.margin) + ' mm, medzera medzi dielmi ' + num(S.gap) + ' mm. Materiál od ' + num(lo.price, 2) + ' €/kg (' + lo.id + ') po ' + num(hi.price, 2) + ' €/kg (' + hi.id + '). Réžia ' + num(R.overhead_pct) + ' %, marža ' + num(R.markup_pct) + ' %, cena zaokrúhlená na ' + num(R.rounding, 2) + ' €.', 'lib-foot'));
-    box.appendChild(mk('p', 'Riadky, s ktorými práve počíta ukážka', 'lib-key'));
+    box.appendChild(mk('p', I.foot(num(S.x), num(S.y), num(S.margin), num(S.gap), eur(lo.price, 2), lo.id, eur(hi.price, 2), hi.id, num(R.overhead_pct), num(R.markup_pct), eur(R.rounding, 2)), 'lib-foot'));
+    box.appendChild(mk('p', I.key, 'lib-key'));
     return {
       mark: function (group, t, bends, coat) {
         $$('tr', box).forEach(function (tr) {
@@ -363,7 +492,7 @@
       e.textContent = text; e.classList.toggle('mailed', !!mailed);
     }
     function chips(fromMail) {
-      ['sMat', 'sThk', 'sQty', 'sCoat'].forEach(function (id) { chip(id, fromMail ? 'e-mail' : 'zadané', fromMail); });
+      ['sMat', 'sThk', 'sQty', 'sCoat'].forEach(function (id) { chip(id, fromMail ? I.chipMail : I.chipSet, fromMail); });
     }
 
     /* --- výkres dielu ------------------------------------------------- */
@@ -482,13 +611,13 @@
       if (S.head) S.head.classList.remove('on');
       if (S.move) S.move.style.opacity = 0;
       el.cutBtn.classList.remove('run');
-      el.cutLbl.textContent = S.played ? 'Prehrať rez znova' : 'Spustiť rez';
+      el.cutLbl.textContent = S.played ? I.cutAgain : I.cutStart;
     }
     function playCut() {
       if (!S.info || !S.secs) return;
       resetCut();
       S.played = true;
-      if (REDUCED) { clock(S.secs); el.cutLbl.textContent = 'Prehrať rez znova'; return; }
+      if (REDUCED) { clock(S.secs); el.cutLbl.textContent = I.cutAgain; return; }
       var pierceS = S.pierceS, total = S.secs, D = Math.max(3200, Math.min(7000, 1600 + S.cutPaths.length * 520));
       var segs = [], t = 0;
       S.cutPaths.forEach(function (c, i) {
@@ -496,7 +625,7 @@
         var d = c.len / S.speed * 60; segs.push({ i: i, kind: 'c', a: t, b: t + d }); t += d;
       });
       var scale = total / t, t0 = null, token = (S.token = (S.token || 0) + 1);
-      el.cutBtn.classList.add('run'); el.cutLbl.textContent = 'Reže…';
+      el.cutBtn.classList.add('run'); el.cutLbl.textContent = I.cutRun;
       S.move.style.opacity = .7; S.head.classList.add('on');
       function frame(now) {
         if (t0 === null) t0 = now;
@@ -516,7 +645,7 @@
         if (k < 1) { S.raf = requestAnimationFrame(frame); return; }
         clock(total);
         S.head.classList.remove('on');
-        el.cutBtn.classList.remove('run'); el.cutLbl.textContent = 'Prehrať rez znova';
+        el.cutBtn.classList.remove('run'); el.cutLbl.textContent = I.cutAgain;
         S.raf = 0;
         S.timers.push(setTimeout(function () { if (S.token === token && !S.raf) { resetCut(); clock(total); } }, 1400));
       }
@@ -529,7 +658,7 @@
       while (root.firstChild) root.removeChild(root.firstChild);
       root.setAttribute('viewBox', '-4 -4 ' + (sh.x + 8) + ' ' + (sh.y + 8));
       svg('rect', { 'class': 's-sheet', x: 0, y: 0, width: sh.x, height: sh.y }, root);
-      if (!n.perSheet) { el.sheetTxt.textContent = 'Diel sa na tabuľu ' + sh.x + ' × ' + sh.y + ' mm nezmestí.'; return; }
+      if (!n.perSheet) { el.sheetTxt.textContent = I.noFit(sh.x, sh.y); return; }
       var bw = info.bbox[2], bh = info.bbox[3], natLong = bw >= bh, longX = !n.rotated, rot = natLong !== longX;
       var a = longX ? part.L : part.W, b = longX ? part.W : part.L;
       var cols = Math.floor((sh.x - 2 * sh.margin + sh.gap) / (a + sh.gap)), rows = Math.floor((sh.y - 2 * sh.margin + sh.gap) / (b + sh.gap));
@@ -547,11 +676,11 @@
       }
       var sheets = Math.ceil(q / n.perSheet);
       el.sheetTxt.innerHTML = '';
-      var b1 = document.createElement('b'); b1.textContent = num(n.perSheet) + ' ks';
+      var b1 = document.createElement('b'); b1.textContent = num(n.perSheet) + ' ' + I.pcs;
       el.sheetTxt.appendChild(b1);
-      el.sheetTxt.appendChild(document.createTextNode(' na tabuľu ' + num(sh.x) + ' × ' + num(sh.y) + ' mm, využitie ' + num(n.utilization * 100) + ' %. '));
+      el.sheetTxt.appendChild(document.createTextNode(I.sheetTxt(num(sh.x), num(sh.y), num(n.utilization * 100))));
       el.sheetTxt.appendChild(document.createElement('i'));
-      el.sheetTxt.appendChild(document.createTextNode('Zákazka ' + num(q) + ' ks: ' + num(sheets) + ' ' + plural(sheets, 'tabuľa', 'tabule', 'tabúľ') + '.'));
+      el.sheetTxt.appendChild(document.createTextNode(I.job(num(q), num(sheets))));
     }
 
     /* --- cena ---------------------------------------------------------- */
@@ -562,16 +691,16 @@
       el.steps.innerHTML = '';
       res.forEach(function (r, i) {
         var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', i === sel ? 'true' : 'false');
-        var s1 = document.createElement('small'); s1.textContent = 'pri ' + num(r.quantity) + ' ks';
-        var s2 = document.createElement('b'); s2.textContent = num(r.price, 2) + ' €';
-        var s3 = document.createElement('span'); s3.textContent = 'spolu ' + num(r.price * r.quantity, 2) + ' €';
+        var s1 = document.createElement('small'); s1.textContent = I.stepAt(num(r.quantity));
+        var s2 = document.createElement('b'); s2.textContent = eur(r.price, 2);
+        var s3 = document.createElement('span'); s3.textContent = I.total + eur(r.price * r.quantity, 2);
         b.appendChild(s1); b.appendChild(s2); b.appendChild(s3);
         b.addEventListener('click', function () { S.sel = i; drawPrice(); drawSheet(S.res.part, r.quantity); track('demo_quantity', { q: r.quantity }); });
         el.steps.appendChild(b);
       });
       var r = res[sel], sums = GROUPS.map(function (g) { return r.lines.filter(function (l) { return l.group === g; }).reduce(function (s, l) { return s + l.perBatch; }, 0) / r.quantity; });
-      var parts = GROUPS.map(function (g, i) { return { name: g, v: sums[i], cls: 'g' + i }; });
-      parts.push({ name: 'Marža', v: Math.max(0, r.price - r.costPiece), cls: 'g4' });
+      var parts = GROUPS.map(function (g, i) { return { name: I.groups[g], v: sums[i], cls: 'g' + i }; });
+      parts.push({ name: I.margin, v: Math.max(0, r.price - r.costPiece), cls: 'g4' });
       var tot = parts.reduce(function (s, p) { return s + p.v; }, 0);
       el.split.innerHTML = ''; el.legend.innerHTML = '';
       parts.forEach(function (p) {
@@ -579,7 +708,7 @@
         var seg = document.createElement('i'); seg.className = p.cls; seg.style.width = (p.v / tot * 100) + '%'; el.split.appendChild(seg);
         var li = document.createElement('li'); li.className = p.cls;
         var a = document.createElement('span'); a.textContent = p.name;
-        var b = document.createElement('b'); b.textContent = num(p.v, 2) + ' €';
+        var b = document.createElement('b'); b.textContent = eur(p.v, 2);
         li.appendChild(a); li.appendChild(b); el.legend.appendChild(li);
       });
       drawTrace(r);
@@ -588,22 +717,23 @@
     /* --- výpočet riadok po riadku: tie isté riadky a vzorce, z ktorých vznikla cena ---- */
     var GCLS = { 'Materiál': 'g0', 'Výroba': 'g1', 'Povrch': 'g2', 'Ostatné': 'g3' };
     function nice(t) {
+      if (LANG !== 'sk') return tc(t);
       return String(t).replace(/\s—\s/g, ': ').replace(/^Ohýbanie/, 'Ohraňovanie').replace(/(\d+) ohybov/, function (m, n) { return n + ' ' + plural(Number(n), 'ohyb', 'ohyby', 'ohybov'); });
     }
     function drawTrace(r) {
       var list = $('#trace'), sum = $('#traceSum'), q = $('#traceQ');
       if (!list || !sum) return;
       list.innerHTML = ''; sum.innerHTML = '';
-      if (q) q.textContent = 'dávka ' + num(r.quantity) + ' ks';
+      if (q) q.textContent = I.batch(num(r.quantity));
       r.lines.forEach(function (l) {
         var li = document.createElement('li'); li.className = GCLS[l.group] || 'g3';
         var a = document.createElement('span'), n = document.createElement('b'), f = document.createElement('small'), v = document.createElement('b');
-        n.textContent = nice(l.label); f.textContent = nice(l.formula); v.textContent = num(l.perBatch, 2) + ' €';
+        n.textContent = nice(l.label); f.textContent = nice(l.formula); v.textContent = eur(l.perBatch, 2);
         a.appendChild(n); a.appendChild(f); li.appendChild(a); li.appendChild(v); list.appendChild(li);
       });
-      [['Náklady na dávku ' + num(r.quantity) + ' ks', num(r.costBatch, 2) + ' €'],
-       ['Náklad na kus', num(r.costPiece, 2) + ' €'],
-       ['Cena za kus s maržou ' + num(R.markup_pct) + ' %, zaokrúhlená na ' + num(R.rounding, 2) + ' €', num(r.price, 2) + ' €']].forEach(function (x) {
+      [[I.sumBatch(num(r.quantity)), eur(r.costBatch, 2)],
+       [I.sumPiece, eur(r.costPiece, 2)],
+       [I.sumPrice(num(R.markup_pct), eur(R.rounding, 2)), eur(r.price, 2)]].forEach(function (x) {
         var d = document.createElement('p'), a = document.createElement('span'), b = document.createElement('b');
         a.textContent = x[0]; b.textContent = x[1]; d.appendChild(a); d.appendChild(b); sum.appendChild(d);
       });
@@ -611,7 +741,7 @@
 
     /* --- prepočet ------------------------------------------------------ */
     function fail(list) {
-      el.err.hidden = false; el.err.textContent = list.join(' ');
+      el.err.hidden = false; el.err.textContent = list.map(tc).join(' ');
       ['mass', 'time'].forEach(function (k) { el[k].textContent = '–'; });
       tb('tbMass', '–');
       ['trace', 'traceSum'].forEach(function (id) { var n = $('#' + id); if (n) n.innerHTML = ''; });
@@ -627,7 +757,7 @@
       el.dim.textContent = num(info.length, info.length % 1 ? 1 : 0) + ' × ' + num(info.width, info.width % 1 ? 1 : 0) + ' mm';
       el.cut.textContent = num(info.cut_length) + ' mm';
       el.pierce.textContent = num(info.pierces);
-      el.coatTxt.textContent = el.coat.checked ? (S.sample ? 'RAL 9005' : 'áno') : 'nie';
+      el.coatTxt.textContent = el.coat.checked ? (S.sample ? 'RAL 9005' : I.yes) : I.no;
       var sw = $('#coatSw'); if (sw) sw.hidden = !(el.coat.checked && S.sample);
       tb('tbMat', el.mat.value); tb('tbThk', num(Number(String(el.thk.value).replace(',', '.')) || 0, 1).replace(/,0$/, '') + ' mm');
       var res = window.Calc.calcItem(item, q, R, { useNesting: true });
@@ -640,11 +770,11 @@
       tb('tbMass', num(p.mass, 2) + ' kg');
       if (LIB) LIB.mark(p.mat.group, p.t, p.bends > 0, !!item.coating);
       el.time.textContent = num(lm, 2) + ' min';
-      el.cutInfo.textContent = num(p.cut) + ' mm pri ' + num(p.speed) + ' mm/min a ' + num(p.pierces) + ' ' + plural(p.pierces, 'prepich', 'prepichy', 'prepichov');
+      el.cutInfo.textContent = I.cutInfo(num(p.cut), num(p.speed), p.pierces);
       if (!S.raf) clock(S.played ? S.secs : 0);
       el.dfm.innerHTML = '';
       S.notes.concat(window.Calc.dfm(item, p, info, R).map(function (x) {
-        return { ok: x.ok, text: x.text.replace(/(\d+) ohyb\(y\)/, function (m, n) { return n + ' ' + plural(Number(n), 'ohyb', 'ohyby', 'ohybov'); }) };
+        return { ok: x.ok, text: LANG !== 'sk' ? tc(x.text) : x.text.replace(/(\d+) ohyb\(y\)/, function (m, n) { return n + ' ' + plural(Number(n), 'ohyb', 'ohyby', 'ohybov'); }) };
       })).forEach(function (x) {
         var li = document.createElement('li'); if (!x.ok) li.className = 'bad'; li.textContent = x.text; el.dfm.appendChild(li);
       });
@@ -659,26 +789,26 @@
     /* --- načítanie výkresu --------------------------------------------- */
     function load(text, name, sample) {
       var info;
-      try { info = window.DXF.analyze(text); } catch (e) { info = { ok: false, error: 'Súbor sa nepodarilo prečítať ako DXF.' }; }
+      try { info = window.DXF.analyze(text); } catch (e) { info = { ok: false, error: I.errRead }; }
       if (!info || !info.ok) {
-        el.err.hidden = false; el.err.textContent = (info && info.error) || 'V súbore sme nenašli obrys na rezanie.';
+        el.err.hidden = false; el.err.textContent = tc((info && info.error) || I.errNoOutline);
         track('demo_dxf_error');
         return false;
       }
       S.info = info; S.sample = !!sample; S.sel = 0; S.played = false;
       S.rounds = rounds(info); S.groups = holeGroups(S.rounds);
       var other = Math.max(0, (info.holes || 0) - S.rounds.length), hl = S.groups.map(function (x) { return x.label; });
-      if (other) hl.push(other + ' ' + plural(other, 'tvarový', 'tvarové', 'tvarových'));
-      tb('tbName', String(name).replace(/\.dxf$/i, '')); tb('tbHoles', hl.length ? hl.join(', ') : 'žiadne');
-      S.notes = (info.warnings || []).map(function (w) { return { ok: true, text: w }; });
-      if (info.multi) S.notes.unshift({ ok: true, text: 'V súbore je ' + info.total + ' dielov, počítame najväčší z nich.' });
+      if (other) hl.push(I.shaped(other));
+      tb('tbName', String(name).replace(/\.dxf$/i, '')); tb('tbHoles', hl.length ? hl.join(', ') : I.none);
+      S.notes = (info.warnings || []).map(function (w) { return { ok: true, text: tc(w) }; });
+      if (info.multi) S.notes.unshift({ ok: true, text: I.multi(info.total) });
       el.bend.value = info.bends || 0;
       chip('sBend', 'DXF', false);
       el.fileName.textContent = name;
-      el.fileNote.textContent = sample ? ' z ukážkového dopytu' : ', váš výkres ostáva vo vašom prehliadači';
+      el.fileNote.textContent = sample ? I.fromSample : I.own;
       el.mail.classList.toggle('own', !sample);
       el.mailOwn.hidden = !!sample;
-      var hp = $('#qtyHelp'); if (hp) hp.textContent = sample ? 'Hodnoty z e-mailu môžete prepísať. Všetko sa prepočíta.' : 'Materiál, hrúbku a množstvá zadajte tu. Všetko sa prepočíta.';
+      var hp = $('#qtyHelp'); if (hp) hp.textContent = sample ? I.helpSample : I.helpOwn;
       chips(!!sample);
       S.timers.forEach(clearTimeout); S.timers = [];
       cancelAnimationFrame(S.raf); S.raf = 0;
@@ -706,7 +836,7 @@
     }
 
     /* --- ovládanie ------------------------------------------------------ */
-    function edited(id) { return function () { if (S.sample || id === 'sBend') chip(id, 'zadané', false); compute(); }; }
+    function edited(id) { return function () { if (S.sample || id === 'sBend') chip(id, I.chipSet, false); compute(); }; }
     el.mat.addEventListener('change', edited('sMat'));
     el.thk.addEventListener('input', edited('sThk'));
     el.qty.addEventListener('input', edited('sQty'));
@@ -737,8 +867,8 @@
 
     function take(file) {
       if (!file) return;
-      if (!/\.dxf$/i.test(file.name)) { el.err.hidden = false; el.err.textContent = 'Ukážka číta len súbory DXF. PDF, sken, DWG a STEP číta celý systém.'; return; }
-      if (file.size > 6 * 1024 * 1024) { el.err.hidden = false; el.err.textContent = 'Súbor je väčší ako 6 MB. Skúste DXF len s jedným dielom.'; return; }
+      if (!/\.dxf$/i.test(file.name)) { el.err.hidden = false; el.err.textContent = I.errOnlyDxf; return; }
+      if (file.size > 6 * 1024 * 1024) { el.err.hidden = false; el.err.textContent = I.errBig; return; }
       var fr = new FileReader();
       fr.onload = function () {
         if (load(String(fr.result), file.name, false)) {
@@ -747,7 +877,7 @@
           el.drop.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'center' });
         }
       };
-      fr.onerror = function () { el.err.hidden = false; el.err.textContent = 'Súbor sa nepodarilo otvoriť.'; };
+      fr.onerror = function () { el.err.hidden = false; el.err.textContent = I.errOpen; };
       fr.readAsText(file);
     }
     function pick() { el.file.value = ''; el.file.click(); }
@@ -761,7 +891,7 @@
 
     /* --- štart: ukážkový výkres ------------------------------------------ */
     function begin(text) {
-      if (!load(text, 'konzola.dxf', true)) return;
+      if (!load(text, I.sample, true)) return;
       if (!('IntersectionObserver' in window)) { intro(); return; }
       var io = new IntersectionObserver(function (en) {
         if (en[0].isIntersecting) { io.disconnect(); intro(); }
@@ -769,8 +899,8 @@
       io.observe(el.mail);            // e-mail je prvé, čo návštevník z ukážky uvidí (na mobile je celá ukážka vyššia než obrazovka)
     }
     if (window.__SAMPLE_DXF) begin(window.__SAMPLE_DXF);
-    else fetch('/mfgi/ukazka-konzola.dxf').then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(begin).catch(function () {
-      el.err.hidden = false; el.err.textContent = 'Ukážkový výkres sa nenačítal. Nahrajte vlastný DXF.';
+    else fetch('/mfgi/ukazka-konzola.dxf?v=20261129c').then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(begin).catch(function () {
+      el.err.hidden = false; el.err.textContent = I.errSample;
     });
   }
 
@@ -782,15 +912,15 @@
     function val(e, lo, hi) { var v = Number(String(e.value).replace(',', '.')); if (!isFinite(v)) v = 0; return Math.max(lo, Math.min(hi, v)); }
     function run() {
       var pk = P[p.value] || P.profi, save = val(d, 0, 500) * (val(m, 0, 240) / 60) * val(r, 0, 200) * 4.3, net = save - pk.fee;
-      $('#rSave').textContent = num(save) + ' €';
-      $('#rFee').textContent = num(pk.fee) + ' €';
+      $('#rSave').textContent = eur(save);
+      $('#rFee').textContent = eur(pk.fee);
       if (net > 0) {
         var back = pk.setup / net;
-        $('#rBack').textContent = back > 60 ? 'viac ako 5 rokov' : (back < 1 ? 'menej ako mesiac' : num(back, 1) + ' mes.');
-        $('#rNote').textContent = 'Po odpočítaní poplatku ostáva ' + num(net) + ' € mesačne. Do výpočtu nevstupujú zákazky, ktoré získate rýchlejšou odpoveďou.';
+        $('#rBack').textContent = back > 60 ? I.over5 : (back < 1 ? I.under1 : I.months(num(back, 1)));
+        $('#rNote').textContent = I.noteOk(eur(net));
       } else {
-        $('#rBack').textContent = 'nevráti sa';
-        $('#rNote').textContent = 'Pri týchto číslach úspora nepokryje mesačný poplatok. V takom prípade vám MFGI neodporúčame.';
+        $('#rBack').textContent = I.never;
+        $('#rNote').textContent = I.noteNo;
       }
     }
     [d, m, r, p].forEach(function (e) {
@@ -805,8 +935,8 @@
     var err = $('#aErr'), btn = $('button[type="submit"]', f), label = btn.textContent, msg = $('#aMsg');
     $$('[data-plan]').forEach(function (a) {
       a.addEventListener('click', function () {
-        var t = 'Záujem o balík ' + a.dataset.plan + '.';
-        if (msg.value.indexOf('Záujem o balík') === 0) msg.value = msg.value.replace(/^Záujem o balík [^.]*\./, t);
+        var t = I.interest(a.dataset.plan);
+        if (I.interestRe.test(msg.value)) msg.value = msg.value.replace(I.interestRe, t);
         else if (!msg.value.trim()) msg.value = t;
         track('plan_interest', { plan: a.dataset.plan });
       });
@@ -820,13 +950,13 @@
       e.preventDefault();
       var d = { meno: $('#aName').value.trim(), firma: $('#aFirm').value.trim(), email: $('#aMail').value.trim(), telefon: $('#aTel').value.trim() };
       var bad = (typeof validateLead === 'function') ? validateLead(d) : [];
-      if (bad.length) { err.hidden = false; err.textContent = 'Doplňte prosím: ' + bad.join(', ') + '.'; return; }
+      if (bad.length) { err.hidden = false; err.textContent = I.fill(bad.map(function (x) { return (I.names && I.names[x]) || x; }).join(', ')); return; }
       err.hidden = true;
       var hp = $('#aHp');
       if ((hp && hp.value.trim()) || !LIVE) { done(); return; }            // robot alebo náhľad: nič sa neodosiela
-      var payload = { zdroj: 'Web – MFGI jeden dopyt', meno: d.meno, firma: d.firma, email: d.email, telefon: d.telefon, web: '',
+      var payload = { zdroj: 'Web' + (LANG === 'sk' ? '' : ' ' + LANG.toUpperCase()) + ' – MFGI jeden dopyt', meno: d.meno, firma: d.firma, email: d.email, telefon: d.telefon, web: '',
                       sprava: 'MFGI, jeden dopyt na skúšku — ' + msg.value.trim(), cas: new Date().toLocaleString('sk-SK') };
-      btn.disabled = true; btn.textContent = 'Odosielam…';
+      btn.disabled = true; btn.textContent = I.sending;
       fetch(SEND_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
         .then(function (r) { return r.json(); })
         .then(function () {
@@ -835,7 +965,7 @@
         })
         .catch(function () {
           btn.disabled = false; btn.textContent = label;
-          err.hidden = false; err.textContent = 'Nepodarilo sa odoslať. Skúste to znova alebo napíšte na ' + MAIL + '.';
+          err.hidden = false; err.textContent = I.fail(MAIL);
         });
     });
   }
@@ -856,6 +986,7 @@
 
   /* Slovenská typografia: jednopísmenové predložky a čísla s jednotkou sa nezalomia na konci riadka. */
   function typo() {
+    if (LANG !== 'sk') return;
     var skip = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, INPUT: 1, SELECT: 1, OPTION: 1, CODE: 1, svg: 1 };
     var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
       acceptNode: function (n) {
