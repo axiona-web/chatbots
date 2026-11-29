@@ -57,7 +57,8 @@
       byTable: 'podľa tabuľky', perBend: ' s na ohyb', perPiece: ' s na kus', noSetup: 'žiadna', atLeast: function (x) { return 'najmenej ' + x; },
       over: function (a, b) { return 'nad ' + a + ' do ' + b + ' mm'; }, range: function (a, b) { return a + ' až ' + b + ' mm'; },
       foot: function (x, y, m, g, lo, loId, hi, hiId, o, mk, r) { return 'Tabuľa ' + x + ' × ' + y + ' mm, okraj ' + m + ' mm, medzera medzi dielmi ' + g + ' mm. Materiál od ' + lo + '/kg (' + loId + ') po ' + hi + '/kg (' + hiId + '). Réžia ' + o + ' %, marža ' + mk + ' %, cena zaokrúhlená na ' + r + '.'; },
-      key: 'Riadky, s ktorými práve počíta ukážka', calc: null
+      key: 'Riadky, s ktorými práve počíta ukážka',
+      calc: [[/^Vyber materiál\.$/, 'Vyberte materiál.'], [/^Zadaj /, 'Zadajte '], [/ — počítam v mm\./, ', počítame v mm.'], [/nahraj DXF/, 'nahrajte DXF'], [/daj ich do vrstvy/, 'dajte ich do vrstvy'], [/odstráň\./, 'odstráňte.'], [/doplň počet/, 'doplňte počet'], [/ — /g, ', '], [/(\d+) ohyb\(y\)/, function (m, n) { return n + ' ' + plural(Number(n), 'ohyb', 'ohyby', 'ohybov'); }]]
     },
     en: {
       names: { 'meno a priezvisko': 'full name', 'názov firmy': 'company name', 'platný e-mail': 'a valid e-mail', 'platné telefónne číslo': 'a valid phone number' },
@@ -774,7 +775,7 @@
       if (!S.raf) clock(S.played ? S.secs : 0);
       el.dfm.innerHTML = '';
       S.notes.concat(window.Calc.dfm(item, p, info, R).map(function (x) {
-        return { ok: x.ok, text: LANG !== 'sk' ? tc(x.text) : x.text.replace(/(\d+) ohyb\(y\)/, function (m, n) { return n + ' ' + plural(Number(n), 'ohyb', 'ohyby', 'ohybov'); }) };
+        return { ok: x.ok, text: tc(x.text) };
       })).forEach(function (x) {
         var li = document.createElement('li'); if (!x.ok) li.className = 'bad'; li.textContent = x.text; el.dfm.appendChild(li);
       });
