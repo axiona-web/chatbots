@@ -67,17 +67,9 @@ html .form-label{color:var(--text)}
 html .promo-bar{position:static;background:var(--navy);color:#F2F5F7;font-family:inherit;font-size:14px;font-weight:500}
 html .promo-bar b,html .promo-bar .pb-cta{color:#F2B544}
 html nav{position:sticky;top:0 !important;height:76px;padding:0 max(24px,calc((100% - 1240px) / 2));gap:22px;justify-content:flex-start;background:color-mix(in srgb,var(--dark) 88%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:0}
-html .logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none;color:var(--text)}
-html .logo svg{width:44px;height:35px;flex:none;overflow:visible}
-html .logo .wm{font-weight:500;font-size:22px;letter-spacing:-.02em;color:var(--accent-text)}
-html .logo .wm b{font-weight:800;color:var(--text)}
-html .logo .mk-l line{stroke:var(--text);stroke-width:2.2;opacity:.25}
-html .logo .mk-a{stroke:var(--accent);stroke-width:3.4}
-html .logo .mk-o{fill:none;stroke:var(--text);stroke-width:3.2}
-html .logo .mk-o.dim{opacity:.35}
-html .logo .mk-f{fill:var(--text)}
-html .logo .mk-r{fill:none;stroke:var(--accent);stroke-width:3.8;stroke-linecap:round;stroke-linejoin:round}
-html .logo .mk-g{fill:var(--accent)}
+/* logo: pôvodné, štýl je v /logo.css (nemeniť); tu len farba pozadia pod logom */
+html nav .ax-logo{--logo-bg:var(--dark)}
+html footer .ax-logo{--logo-bg:var(--navy)}
 html .nav-links{margin-left:auto;gap:22px}
 html .nav-links a{font-size:15px;font-weight:600;color:var(--text);padding:6px 0;border-bottom:2px solid transparent}
 html .nav-links a:hover,html .nav-links a[aria-current]{border-bottom-color:var(--accent);color:var(--text)}
@@ -111,9 +103,12 @@ html .nav-toggle{width:44px;height:44px;padding:0;border-radius:50%;background:v
 }
 @media (max-width:720px){
   html nav{height:66px;padding:0 14px}
-  html .logo svg{width:38px;height:30px}
-  html .logo .wm{font-size:20px}
   html nav .lang-switch{display:none}
+}
+/* úzky mobil: tlačidlo „Späť“ len ako šípka, aby sa vedľa loga zmestil aj prepínač režimu (text ostáva pre čítačky) */
+@media (max-width:480px){
+  html nav .nav-back{position:relative;font-size:0;width:42px;height:42px;padding:0;display:inline-block;overflow:hidden}
+  html nav .nav-back::before{content:"";position:absolute;inset:0;margin:auto;width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19 12H5M11 6l-6 6 6 6' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19 12H5M11 6l-6 6 6 6' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
 }
 
 /* Úvod podstránky: tmavá zaoblená karta ako na úvodnej stránke */
@@ -183,10 +178,6 @@ html .form-success{border-radius:16px;font-size:16px}
 html footer{--text:#F2F5F7;--muted:#A9B8C2;--muted2:#A9B8C2;--accent-text:#F2B544;--border2:rgba(255,255,255,.13);margin-top:clamp(40px,5vw,72px);background:var(--navy);color:var(--text);border-top:0;padding:clamp(40px,5vw,64px) 24px 40px}
 html .footer-inner{max-width:1240px}
 html footer .logo{margin-bottom:14px}
-html footer .logo .wm{color:#F2B544}
-html footer .logo .wm b{color:#fff}
-html footer .logo .mk-l line,html footer .logo .mk-o{stroke:#fff}
-html footer .logo .mk-f{fill:#fff}
 html .footer-brand .fb-desc{font-size:15px;line-height:1.55;max-width:38ch}
 html .footer-col-title{font-size:14.5px;font-weight:700;color:var(--text);margin-bottom:12px}
 html .footer-links{gap:9px}

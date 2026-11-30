@@ -1,0 +1,40 @@
+/* ==========================================================================================================
+   LOGO AXIONA GROUP — PÔVODNÉ LOGO. NEMENIŤ.
+   Majiteľ ho používa všade (30. 11. 2026: „chcem pôvodné, používam ho všade a už nikdy ho nemeň“).
+   Nemení sa tvar značky, písmo, farby ani pomery, ani pri zmene vzhľadu webu. Toto je jediný zdroj štýlu loga.
+
+   Značka: sieť bodov so šípkou (SVG viewBox 0 0 196 123). Nápis: „Axiona“ Playfair Display 400,
+   pod ním „GROUP“ DM Sans 500 s rozostupom .55em. Pomery a farby sú prevzaté z pôvodného webu (theme.css, 10/2026).
+   Svetlá verzia: zlatá #a27c48, zlatý text #7d5d32, nápis #16161b.
+   Tmavá verzia (= logo-web.png, logo-square.png): zlatá #c8a97e, nápis #f0ece4.
+   Výška loga je --h; šírka vychádza z pomeru 406 × 123 ako pri logo-web.png.
+   --logo-bg = farba pozadia pod logom (výplň krúžkov), nastavuje ju stránka podľa miesta.
+   Písma: SIL Open Font License, /fonts/OFL-PlayfairDisplay.txt a /fonts/OFL-DMSans.txt.
+   ========================================================================================================== */
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:400;font-display:block;src:url(/fonts/playfair-display-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:500;font-display:block;src:url(/fonts/dmsans-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+.ax-logo{
+  --h:50px;
+  --lg-accent:#a27c48; --lg-accent-text:#7d5d32; --lg-text:#16161b;
+  display:inline-flex;align-items:center;gap:calc(var(--h) * 13 / 123);
+  height:var(--h);width:calc(var(--h) * 406 / 123);flex:none;
+  text-decoration:none;color:var(--lg-text)
+}
+:root[data-theme="dark"] .ax-logo,.ax-logo.ax-logo--dark{--lg-accent:#c8a97e;--lg-accent-text:#c8a97e;--lg-text:#f0ece4}
+.ax-logo svg{display:block;height:var(--h);width:auto;flex:none;overflow:visible}
+.ax-logo .ax-wm{display:block;margin-top:calc(var(--h) * .09);white-space:nowrap}
+.ax-logo .w{display:block;font-family:"Playfair Display",serif;font-weight:400;font-style:normal;font-size:calc(var(--h) * .44);line-height:1;letter-spacing:normal;color:var(--lg-text)}
+.ax-logo .g{display:block;font-family:"DM Sans",sans-serif;font-weight:500;font-size:calc(var(--h) * .15);line-height:1.2;letter-spacing:.55em;text-transform:none;color:var(--lg-accent-text);margin-top:calc(var(--h) * .07)}
+.ax-logo .mk-l line{stroke:var(--lg-accent);stroke-opacity:.55;stroke-width:1.6}
+.ax-logo .mk-a{stroke:var(--lg-accent);stroke-width:2}
+.ax-logo .mk-o{fill:var(--logo-bg,#fff);stroke:var(--lg-text);stroke-opacity:.75;stroke-width:2}
+.ax-logo .mk-o.dim{stroke-opacity:.38}
+.ax-logo .mk-o.go{stroke:var(--lg-accent);stroke-opacity:1;stroke-width:2.2}
+.ax-logo .mk-f{fill:var(--lg-accent)}
+.ax-logo .mk-r{fill:none;stroke:var(--lg-accent);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ax-logo:focus-visible{outline-offset:6px}
+
+/* veľkosti podľa miesta na stránke */
+footer .ax-logo{--h:48px}
+@media (max-width:520px){header .ax-logo,nav .ax-logo{--h:42px}}
