@@ -1,0 +1,135 @@
+# Axiona Group
+
+> Axiona Group s. r. o. je slovenská firma, ktorá stavia AI a automatizačné riešenia pre malé a stredné firmy. Hlavný produkt je MFGI: systém pre kovovýroby, ktorý z e-mailu s výkresmi pripraví cenovú ponuku podľa sadzieb firmy, a kalkulant ju len skontroluje a schváli. Ceny sú verejné a konečné, Axiona nie je platiteľom DPH.
+
+Axiona robí aj AI asistentov na web, automatizácie, weby, dáta a reporty a audity webov a e-shopov. Pôsobí najmä na východnom Slovensku, služby dodáva na diaľku po celom Slovensku. Web je v slovenčine, angličtine a nemčine.
+
+Nepredávame vývoj e-shopov, aplikácie na mieru ani integrácie ERP na mieru.
+
+## MFGI: cenová ponuka pre kovovýroby
+
+- [MFGI – z e-mailu s výkresmi hotová cenová ponuka](https://axiona-group.sk/): ukážka, postup, cenník, návratnosť a časté otázky
+- [Ukážka na vlastnom DXF výkrese](https://axiona-group.sk/#ukazka): výpočet beží v prehliadači, súbor sa nikam neodosiela
+
+Čo robí:
+- Prečíta dopyt tak, ako príde: e-mail (.eml, Outlook .msg), Excel so zoznamom položiek, PDF aj sken, DXF, DWG a STEP.
+- Zmeria dĺžku rezu, prepichy a ohyby a spočíta čas rezu a ohybu podľa strojov firmy a cenu podľa jej sadzieb, pre každé množstvo.
+- Pri každom údaji ukáže, odkiaľ je (e-mail, výkres, DXF). Keď si podklady odporujú, ukáže obe hodnoty a rozhodne technológ.
+- Pripraví PDF ponuku s logom a podmienkami firmy a export do ERP v tvare, aký už firma používa.
+
+Päť pravidiel:
+- Cenu nepočíta AI. AI číta dokumenty, cenu počíta pevný výpočet zo sadzieb firmy.
+- Bez schválenia človekom zákazníkovi nič neodíde.
+- Chýbajúci údaj je označený, nie odhadnutý.
+- MFGI nenahrádza ERP ani program na rezanie.
+- Údaje ostávajú u firmy alebo na serveri v EÚ, pred prvým dopytom sa podpisuje NDA.
+
+Pre koho je: zákazková výroba z plechu (hlavne laser a ohraňovanie), dopyty chodia e-mailom s výkresmi a každý je iný, ponuky robí jeden či dvaja ľudia. Rúry, profily a zvarence sa nasadzujú ako druhý krok.
+Pre koho nie je: hlavne CNC obrábanie, dlhé série pre pár stálych odberateľov, alebo ak firma chce cenu bez kontroly človeka.
+
+Cenník MFGI (konečné ceny, bez viazanosti):
+- Pilot: 990 € jednorazovo, 2 týždne, do 10 dopytov firmy, porovnanie s cenou jej kalkulanta. Celá suma sa započíta do nasadenia.
+- Štart (dielňa s jedným kalkulantom): 4 900 € nasadenie + 349 € mesačne, 1 používateľ, podpora do 2 pracovných dní.
+- Profi (dielňa s obchodom a technológom): 9 490 € nasadenie + 699 € mesačne, do 5 používateľov, export v tvare ERP, zaškolenie 2 × 2 hodiny, podpora do 1 pracovného dňa.
+- Nasadenie do 1 týždňa od dodania podkladov (zoznam strojov, sadzby, súpis plechov, niekoľko nedávnych dopytov). Platba 60 % pri podpise, 40 % pri spustení.
+
+## AI asistent (chatbot) na web
+
+- [AI chatboty pre firmy](https://axiona-group.sk/ai-chatboty/): ukážky pre realitku, finančného poradcu a zákaznícku podporu
+
+Čo robí: odpovedá návštevníkom webu 24/7, kvalifikuje záujemcu (napr. typ záujmu, rozpočet, horizont), v chate si vypýta meno a e-mail a kontakt hneď pošle firme do e-mailu, Google Sheets alebo CRM. Záujemca dostane potvrdenie e-mailom.
+
+- Odpovedá len z podkladov firmy (web, cenník, FAQ), aby si odpovede nevymýšľal. Keď odpoveď nevie, ponúkne zanechať kontakt.
+- Na web sa pridá jedným skriptom, bez redizajnu a bez zásahu do webu. Funguje aj na mobile.
+- Na začatie stačí odkaz na web, krátky popis služieb, 5–10 častých otázok zákazníkov a e-mail na kontakty.
+- Prepojenie s CRM (napr. Pipedrive, HubSpot) je voliteľné. Bez CRM funguje s e-mailom a Google Sheets.
+- Prvé kolo úprav je v cene, ďalšie zmeny (nové FAQ, cenník, úprava scenára) do 24 hodín.
+- Vhodné pre: realitné kancelárie, finančných sprostredkovateľov, služby a lokálne firmy, menšie e-shopy.
+- Nevhodné, ak: treba systém na mieru so špecifickou logikou, denne stovky technických otázok bez dátovej bázy, alebo firma nechce aktualizovať podklady.
+
+Cenník (zriadenie jednorazovo + mesačný paušál, bez viazanosti):
+- Základ: 90 € + 29 €/mes. Chatbot na časté otázky 24/7, kontaktný formulár v chate, kontakty do e-mailu. Nasadenie do 48 hodín.
+- Štandard: 190 € + 69 €/mes. Všetko zo Základu, chatbot naučený na ponuky a služby firmy, záznam dopytov do tabuľky. Nasadenie 3–7 dní.
+- Profi: 290 € + 129 €/mes. Všetko zo Štandardu, prepojenie s CRM, automatické follow-upy a pripomienky, týždenný report. Nasadenie 3–7 dní.
+- Na mieru: chatbot, kvalifikácia, rezervácie, CRM a reporting v jednom riešení, cena individuálne.
+
+## Audit webu a e-shopu
+
+- [Audit webu a e-shopu](https://axiona-group.sk/audity/)
+- [Rýchla kontrola obalových povinností (obaly-check)](https://axiona-group.sk/obaly-check/)
+
+Pohľad na web očami zákazníka aj Googlu. Robí sa z verejne dostupných údajov, bez prístupov a hesiel. Google Analytics je možné sprístupniť voliteľne.
+
+Čo kontrolujeme: rýchlosť a Core Web Vitals na mobile aj počítači, SEO základ (titulky, popisy, nadpisy, indexácia, sitemap), Google profil firmy (úplnosť, kategórie, fotky, recenzie), dôveryhodnosť (HTTPS, kontakty, referencie, obchodné podmienky, GDPR a cookies), konverzie (výzvy k akcii, formuláre, cesta k objednávke) a pri e-shopoch povinnosti k obalom (EPR).
+
+Cenník (jednorazovo):
+- Rýchly audit: zadarmo. Jednostranové zhrnutie: rýchlosť načítania na mobile, 3 najväčšie problémy a čo riešiť ako prvé. E-mailom do 48 hodín.
+- Audit webu / e-shopu: 190 €. Rýchlosť a Core Web Vitals, SEO a indexácia, Google profil, dôveryhodnosť a konverzie, 10 odporúčaní zoradených podľa dopadu. PDF do 5 pracovných dní.
+- Audit e-shopu + obaly/EPR: 290 €. Všetko z auditu, povinnosti k obalom na Slovensku, registrácie v krajinách, kam e-shop predáva, čo treba nahlásiť a dokedy, postup krok za krokom.
+
+Opravy môže firma urobiť sama, so svojím dodávateľom alebo s nami za fixnú cenu. Audit je odborné posúdenie webu, nie právne poradenstvo.
+
+## Automatizácie procesov
+
+- [Automatizácia firemných procesov](https://axiona-group.sk/automatizacie/)
+
+Čo automatizujeme: odpovede záujemcom, prepisovanie dát z e-mailu do tabuliek a CRM, follow-upy, pripomienky neuhradených faktúr, reporty a notifikácie. Stavia sa na platformách ako Make.com, bez programovania na strane klienta a bez inštalácie. Prepája Gmail, Google Sheets, Google Kalendár, CRM (Pipedrive, HubSpot), fakturačné nástroje, formuláre a ďalšie.
+
+Postup: 20-minútová konzultácia, návrh s odhadom ušetreného času a fixnou cenou, nastavenie a test na reálnych dátach, spustenie. Úspora typicky 2 až 10 hodín týždenne podľa procesu. Prístupy sa udeľujú cez oficiálne rozhrania nástrojov a dajú sa kedykoľvek odvolať, dáta ostávajú v účtoch klienta.
+
+Cenník (zriadenie + mesačný paušál, orientačne, fixná cena v ponuke):
+- Jednoduchá automatizácia: od 290 € + od 39 €/mes. Jeden proces (napr. leady z formulára do tabuľky + notifikácia + follow-up), prepojenie 2–3 nástrojov, návod. Dodanie do 5 pracovných dní.
+- Balík procesov: od 690 € + od 49 €/mes. 3–5 automatizovaných procesov, prepojenie všetkých nástrojov, automatické reporty, priebežné úpravy, prioritná podpora.
+
+## Tvorba webov
+
+- [Tvorba webov a landing pages](https://axiona-group.sk/weby/)
+
+V cene je dizajn na mieru (bez šablón), texty napíšeme za klienta, zobrazenie na mobile, SEO základ, formulár na dopyty s notifikáciou na e-mail, GDPR, cookie lišta a právne stránky. Klient dodá popis firmy a služieb, logo a kontakty. Web aj prístupy sú po odovzdaní klienta. Doménu si hradí klient (cca 15 €/rok).
+
+Cenník (zriadenie + 19 €/mes. za hosting, aktualizácie a drobné zmeny, orientačne):
+- Landing page: od 490 €. Jednostránkový web na jednu službu a zber dopytov, SEO základ a Google Analytics. Dodanie do 5 pracovných dní.
+- Firemný web: od 890 €. 4–8 podstránok, štruktúra pre viac služieb, napojenie na sociálne siete. Dodanie do 10 pracovných dní.
+- Web + AI chatbot: od 990 € + paušál chatbota podľa balíka (od 29 €/mes.). Chatbot integrovaný do webu, leady do e-mailu alebo CRM, kvalifikácia záujemcov.
+
+## Dáta a reporty
+
+- [Dashboardy a reporty z firemných dát](https://axiona-group.sk/data-reporty/)
+
+Z dát, ktoré firma už má (Excel, Google Sheets, e-shop, fakturačný či účtovný systém), postavíme prehľadný dashboard: tržby, náklady, objednávky, trendy, porovnania s minulým obdobím a upozornenia na odchýlky. Aktualizuje sa sám, je chránený prístupom a dostupný aj z mobilu. Stačí prístup na čítanie alebo pravidelný export.
+
+Cenník (orientačne, fixná cena v ponuke):
+- Firemný dashboard: od 390 € + od 39 €/mes. Napojenie na 2–3 zdroje, kľúčové metriky a trendy, automatická aktualizácia, zaškolenie. Prvý dashboard typicky do 7 pracovných dní.
+- Mesačný reporting: od 99 €/mes. Report na e-mail so zrozumiteľným komentárom, porovnanie s minulými obdobiami, upozornenia na odchýlky, konzultácia k výsledkom.
+- Analýza na mieru: od 490 € jednorazovo. Hĺbková analýza konkrétnej otázky (ziskovosť, zákazníci, cenotvorba) z historických dát, odporúčania a prezentácia.
+
+## Ponuka pre členov Realitnej únie SR
+
+- [Ponuka pre členov Realitnej únie SR](https://axiona-group.sk/reality/)
+
+Automatizácia procesov realitných kancelárií: spracovanie nových dopytov a pridelenie maklérovi, prepojenie formulárov, CRM a e-mailov, follow-up, texty inzerátov a príspevkov s pomocou AI (finálnu podobu schvaľuje maklér), interné notifikácie a reporting.
+
+Pre členov únie: bezplatná 30-minútová konzultácia, základná analýza jedného vybraného procesu s písomným zhrnutím a 15 % zľava na zriadenie prvej implementácie (raz na kanceláriu, neplatí na mesačný paušál, audit ani licencie tretích strán). Zľava sa sčítava s uvítacím kreditom 100 €, napr. zriadenie balíka Profi 290 € vyjde na 146,50 € + 129 €/mes.
+
+## Platobné podmienky pre služby s paušálom
+
+- Zriadenie sa platí jednorazovo pred spustením, paušál mesačne vopred.
+- Bez viazanosti, službu je možné zrušiť ku koncu zaplateného mesiaca.
+- Paušál zahŕňa prevádzku, náklady na AI a hosting, podporu a drobné úpravy.
+- Ročný paušál zaplatený vopred = 2 mesiace zadarmo.
+- Uvítací kredit 100 € pre nových klientov pri zriadení od 290 € (Profi, automatizácie, weby, reporty), pri objednávke do 31. 12. 2026.
+- Ceny sú konečné, Axiona nie je platiteľom DPH.
+
+## Firma a kontakt
+
+- Axiona Group s. r. o., Za Kaštieľom 1308/2, 053 11 Smižany, Slovensko
+- IČO 55 815 600, DIČ 2122102708, nie je platiteľom DPH
+- Zapísaná v Obchodnom registri Mestského súdu Košice, oddiel Sro, vložka č. 57994/V
+- E-mail: office@axiona-group.sk
+- Telefón: 0902 087 495
+- [Web](https://axiona-group.sk/) · [English](https://axiona-group.sk/en/) · [Deutsch](https://axiona-group.sk/de/)
+
+## Optional
+
+- [Ochrana osobných údajov](https://axiona-group.sk/privacy.html)
+- [Obchodné podmienky](https://axiona-group.sk/terms.html)
