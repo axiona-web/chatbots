@@ -931,6 +931,15 @@
   }
 
   /* ------------------------------------------------------------------ formulár */
+  /* E-mail (send.php) aj tabuľka (Make) naraz. send.php vracia HTTP 200 aj pri zlyhaní e-mailu, preto rozhoduje ok:true v odpovedi. */
+  function send(payload) {
+    function post(url, needsOk) {
+      return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+        .then(function (r) { return !r.ok ? false : needsOk ? r.json().then(function (d) { return !!(d && d.ok === true); }) : true; })
+        .catch(function () { return false; });
+    }
+    return Promise.all([post(SEND_URL, true), HOOK ? post(HOOK, false) : false]).then(function (res) { return res[0] || res[1]; });
+  }
   function form() {
     var f = $('#askForm'); if (!f) return;
     var err = $('#aErr'), btn = $('button[type="submit"]', f), label = btn.textContent, msg = $('#aMsg');
@@ -958,16 +967,11 @@
       var payload = { zdroj: 'Web' + (LANG === 'sk' ? '' : ' ' + LANG.toUpperCase()) + ' – MFGI jeden dopyt', meno: d.meno, firma: d.firma, email: d.email, telefon: d.telefon, web: '',
                       sprava: 'MFGI, jeden dopyt na skúšku — ' + msg.value.trim(), cas: new Date().toLocaleString('sk-SK') };
       btn.disabled = true; btn.textContent = I.sending;
-      fetch(SEND_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
-        .then(function (r) { return r.json(); })
-        .then(function () {
-          done();
-          if (HOOK) fetch(HOOK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }).catch(function () {});
-        })
-        .catch(function () {
-          btn.disabled = false; btn.textContent = label;
-          err.hidden = false; err.textContent = I.fail(MAIL);
-        });
+      send(payload).then(function (ok) {                                   // úspech, len ak dopyt prijal e-mail alebo tabuľka
+        if (ok) { done(); return; }
+        btn.disabled = false; btn.textContent = label;
+        err.hidden = false; err.textContent = I.fail(MAIL);
+      });
     });
   }
 
