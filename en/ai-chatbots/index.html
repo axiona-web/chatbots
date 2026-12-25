@@ -1446,22 +1446,31 @@ function submitForm(){
     sprava: document.getElementById('f-msg').value.trim(),
     cas: new Date().toLocaleString('sk-SK')
   };
-  fetch('https://api.axiona-group.sk/send.php', {
-    method: 'POST',
-    headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify(payload)
-  })
-  .then(function(r){ return r.json(); })
-  .then(function(){
-    document.getElementById('contact-form').style.display = 'none';
-    document.getElementById('form-success').style.display = 'block';
-    fetch(WEBHOOK, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)}).catch(function(){});
-  })
-  .catch(function(){
-    btn.disabled = false;
-    btn.textContent = 'Send enquiry';
-    alert('Something went wrong. Please try again or email us at office@axiona-group.sk');
+  sendLead(payload).then(function(ok){
+    if(ok){
+      trackLead(payload.zdroj);
+      document.getElementById('contact-form').style.display = 'none';
+      document.getElementById('form-success').style.display = 'block';
+    } else {
+      btn.disabled = false;
+      btn.textContent = 'Send enquiry';
+      alert('Something went wrong. Please try again or email us at office@axiona-group.sk');
+    }
   });
+}
+
+// ODOSLANIE DOPYTU — rovnaké ako v /site.js: úspech len ak aspoň jedna cesta (e-mail, tabuľka) dopyt naozaj prijala
+function sendLead(payload){
+  function post(url, needsOk){
+    return fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)})
+      .then(function(r){ return !r.ok ? false : needsOk ? r.json().then(function(d){ return !!(d && d.ok === true); }) : true; })
+      .catch(function(){ return false; });
+  }
+  return Promise.all([post('https://api.axiona-group.sk/send.php', true), post(WEBHOOK, false)])
+    .then(function(res){ return res[0] || res[1]; });
+}
+function trackLead(source){
+  try{ if(typeof window.gtag === 'function') window.gtag('event', 'generate_lead', {lead_source: source}); }catch(e){}
 }
 
 // CHATBOTS
@@ -1568,10 +1577,14 @@ function sendLeadCard(){
     sprava:'Chatbot: ' + convo, cas:new Date().toLocaleString('sk-SK')
   };
   leadSent = true;
-  fetch('https://api.axiona-group.sk/send.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).catch(function(){});
-  fetch(WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).catch(function(){});
-  card.sent = true;
-  renderMessages(false);
+  sendLead(payload).then(function(ok){
+    if(ok){ card.sent = true; trackLead(payload.zdroj); }
+    else {
+      if(messages.indexOf(card) !== -1) leadSent = false; // rovnaký rozhovor: dá sa skúsiť znova
+      alert('Something went wrong. Please try again or email us at office@axiona-group.sk');
+    }
+    renderMessages(loading);
+  });
 }
 // Odpoveď bota: základné formátovanie z Markdownu (**tučné**, *kurzíva*, odrážky) po escapovaní HTML
 function mdLite(s){

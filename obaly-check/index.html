@@ -456,17 +456,20 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px}
     msg.textContent = "Odosielam…";
 
     // e-mailová notifikácia (rovnako ako formuláre na webe)
-    fetch("https://api.axiona-group.sk/send.php", {
+    var mail = fetch("https://api.axiona-group.sk/send.php", {
       method: "POST", headers: {"Content-Type":"application/json"},
-      body: JSON.stringify({meno: payload.meno, firma: payload.firma, email: payload.email, telefon: payload.telefon,
+      body: JSON.stringify({zdroj: payload.zdroj, meno: payload.meno, firma: payload.firma, email: payload.email, telefon: payload.telefon,
         web: payload.web, sprava: "obaly-check — " + payload.sprava, cas: payload.cas})
-    }).catch(function(){});
-    fetch(FORM_ENDPOINT, {
+    }).then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){ return !!(d && d.ok === true); }).catch(function(){ return false; });
+    var table = fetch(FORM_ENDPOINT, {
       method: "POST",
       headers: {"Content-Type":"application/json"},
       body: JSON.stringify(payload)
-    }).then(function(r){
-      if(!r.ok) throw new Error("HTTP " + r.status);
+    }).then(function(r){ return r.ok; }).catch(function(){ return false; });
+    // úspech, ak dopyt prijala aspoň jedna cesta
+    Promise.all([mail, table]).then(function(res){
+      if(!res[0] && !res[1]) throw new Error("Dopyt neprijala žiadna cesta");
       msg.className = "msg ok";
       msg.textContent = "Hotovo. Rozpis vám príde na " + em + ".";
       send.textContent = "Odoslané";

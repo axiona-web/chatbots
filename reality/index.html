@@ -658,7 +658,8 @@ nav{top:38px !important}.hero{padding-top:160px !important}
 
     function post(url){
       return fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)})
-        .then(function(r){ return r.ok; })
+        // send.php vracia HTTP 200 aj pri zlyhaní e-mailu — rozhoduje ok:true v odpovedi
+        .then(function(r){ return !r.ok ? false : url === SEND_URL ? r.json().then(function(d){ return !!(d && d.ok === true); }) : true; })
         .catch(function(){ return false; });
     }
     // e-mail (send.php) aj tabuľka (Make) paralelne — dopyt sa nestratí, ak jedna cesta zlyhá

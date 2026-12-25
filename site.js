@@ -109,22 +109,33 @@ function submitForm(){
     sprava: (document.title.split('|')[0].trim()) + ' — ' + (msgEl ? msgEl.value.trim() : ''),
     cas: new Date().toLocaleString('sk-SK')
   };
-  fetch('https://api.axiona-group.sk/send.php', {
-    method: 'POST',
-    headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify(payload)
-  })
-  .then(function(r){ return r.json(); })
-  .then(function(){
-    document.getElementById('contact-form').style.display = 'none';
-    document.getElementById('form-success').style.display = 'block';
-    fetch(WEBHOOK, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)}).catch(function(){});
-  })
-  .catch(function(){
-    btn.disabled = false;
-    btn.textContent = btnText;
-    alert(T.error + EMAIL);
+  sendLead(payload).then(function(ok){
+    if(ok){
+      trackLead(payload.zdroj);
+      document.getElementById('contact-form').style.display = 'none';
+      document.getElementById('form-success').style.display = 'block';
+    } else {
+      btn.disabled = false;
+      btn.textContent = btnText;
+      alert(T.error + EMAIL);
+    }
   });
+}
+
+// ODOSLANIE DOPYTU — e-mail (send.php) aj tabuľka (Make) naraz; úspech len ak aspoň jedna cesta dopyt naozaj prijala.
+// send.php vracia HTTP 200 aj pri zlyhaní e-mailu, preto rozhoduje ok:true v odpovedi.
+function sendLead(payload){
+  function post(url, needsOk){
+    return fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)})
+      .then(function(r){ return !r.ok ? false : needsOk ? r.json().then(function(d){ return !!(d && d.ok === true); }) : true; })
+      .catch(function(){ return false; });
+  }
+  return Promise.all([post('https://api.axiona-group.sk/send.php', true), post(WEBHOOK, false)])
+    .then(function(res){ return res[0] || res[1]; });
+}
+// Meranie dopytu v GA (bez osobných údajov; bez súhlasu s cookies sa nič neodošle)
+function trackLead(source){
+  try{ if(typeof window.gtag === 'function') window.gtag('event', 'generate_lead', {lead_source: source}); }catch(e){}
 }
 
 // COOKIES
