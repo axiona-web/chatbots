@@ -139,7 +139,7 @@
           "name": "Odpovedá chatbot len z našich dát?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Áno. Chatbot nastavujeme podľa vašich podkladov — web, služby, FAQ, cenník. Nevymýšľa si odpovede."
+            "text": "Áno. Chatbot nastavujeme podľa vašich podkladov — web, služby, FAQ, cenník. Je nastavený tak, aby si odpovede nevymýšľal."
           }
         }
       ]
@@ -580,7 +580,7 @@ footer{border-top:1px solid var(--border2);padding:40px 48px}
 <link rel="stylesheet" href="/theme.css?v=6">
 <link rel="preload" href="/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/onest-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/skin.css?v=20261231b">
+<link rel="stylesheet" href="/skin.css?v=20261231c">
 <link rel="stylesheet" href="/hlavicka.css?v=1">
 <link rel="stylesheet" href="/logo.css?v=1">
 <script src="/theme.js?v=2" defer></script>
@@ -605,7 +605,7 @@ footer{border-top:1px solid var(--border2);padding:40px 48px}
       <a href="/reality/">Pre realitné kancelárie</a>
       <a href="/mfgi/">Pre kovovýroby (MFGI)</a>
     </div></details>
-    <a href="/ukazky-prace/">Ukážky práce</a>
+    <a href="/ukazky-prace/">Referencie</a>
     <a href="/#ako-pracujeme">Ako pracujeme</a>
     <a href="/#o-firme">O firme</a>
   </div>
@@ -622,49 +622,103 @@ footer{border-top:1px solid var(--border2);padding:40px 48px}
       <button class="btn-ghost" onclick="scroll2('demo')">Pozrieť ukážku</button>
     </div>
     <div class="hero-trust-bar">
-      <div class="trust-item"><span class="trust-check">✓</span>Nasadenie od 48 hodín</div>
+      <div class="trust-item"><span class="trust-check">✓</span>Základ do 48 hodín</div>
       <div class="trust-item"><span class="trust-check">✓</span>Bez zásahu do webu</div>
-      <div class="trust-item"><span class="trust-check">✓</span>Leady do e-mailu v reálnom čase</div>
+      <div class="trust-item"><span class="trust-check">✓</span>Kontakty rovno do e-mailu</div>
       <div class="trust-item"><span class="trust-check">✓</span>Funguje 24/7 bez obsluhy</div>
     </div>
   </div>
 </section>
-<!-- PROBLEM SECTION -->
-<section class="problem-section">
+<!-- DEMO -->
+<section id="demo">
   <div class="container">
-    <div class="section-label">Realita</div>
-    <h2 class="section-title">Prečo vám dnes unikajú dopyty</h2>
-    <div class="problem-grid">
-      <div class="problem-card">
-        <div class="problem-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 14.500A8.500 8.500 0 0 1 9.500 3.500a8.500 8.500 0 1 0 11 11z"/></svg></div>
-        <div class="problem-title">Návštevník príde mimo pracovnej doby</div>
-        <div class="problem-desc">Väčšina ľudí si hľadá informácie večer a cez víkend. Vy vtedy nie ste online.</div>
+    <div class="section-label">Živá ukážka</div>
+    <div class="section-title">Vyskúšajte to sami</div>
+    <p class="section-sub">Vyberte príklad a chatujte s botom. Každý bot má vlastný charakter nastavený podľa segmentu.</p>
+    <div class="demo-grid">
+      <div class="use-cases">
+        <div class="use-case active" onclick="switchBot(0)">
+          <div class="uc-dot"></div>
+          <div><div class="uc-title">Realitná kancelária</div><div class="uc-desc">Otázky o nehnuteľnostiach, záujem o obhliadku, zber kontaktu.</div></div>
+        </div>
+        <div class="use-case" onclick="switchBot(1)">
+          <div class="uc-dot"></div>
+          <div><div class="uc-title">Finančný poradca</div><div class="uc-desc">Hypotéky, sporenie, poistenie — kvalifikácia záujemcu.</div></div>
+        </div>
+        <div class="use-case" onclick="switchBot(2)">
+          <div class="uc-dot"></div>
+          <div><div class="uc-title">Zákaznícka podpora</div><div class="uc-desc">Objednávky, otázky o produktoch, reklamácie.</div></div>
+        </div>
+        <div style="margin-top:8px;padding:16px 18px;border:1px solid var(--border2);border-radius:10px;background:rgba(var(--ink-rgb),.02)">
+          <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px">Čo sa stane po zadaní kontaktu</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="font-size:12.5px;color:var(--muted2);display:flex;gap:8px;align-items:flex-start"><span style="color:var(--accent-text,var(--accent));flex-shrink:0">→</span> Kontakt záujemcu sa automaticky uloží do vašej evidencie</div>
+            <div style="font-size:12.5px;color:var(--muted2);display:flex;gap:8px;align-items:flex-start"><span style="color:var(--accent-text,var(--accent));flex-shrink:0">→</span> Záujemca dostane potvrdenie e-mailom do pár sekúnd</div>
+            <div style="font-size:12.5px;color:var(--muted2);display:flex;gap:8px;align-items:flex-start"><span style="color:var(--accent-text,var(--accent));flex-shrink:0">→</span> Vy dostanete upozornenie — aj keď ste mimo kancelárie</div>
+            <div style="font-size:12.5px;color:var(--muted2);display:flex;gap:8px;align-items:flex-start"><span style="color:var(--accent-text,var(--accent));flex-shrink:0">→</span> Celý proces prebehne automaticky bez vášho zásahu</div>
+          </div>
+        </div>
       </div>
-      <div class="problem-card">
-        <div class="problem-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5"/></svg></div>
-        <div class="problem-title">Nikto nereaguje</div>
-        <div class="problem-desc">Záujemca napíše a čaká na odpoveď. Žiadna odpoveď = strata záujmu.</div>
-      </div>
-      <div class="problem-card">
-        <div class="problem-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="12" height="16" rx="2"/><path d="M9 5V3.5h6V5M9.5 11h5M9.5 15h5"/></svg></div>
-        <div class="problem-title">Formulár nechce vyplniť</div>
-        <div class="problem-desc">Dlhý kontaktný formulár odradí. Zákazník chce rýchlu odpoveď, nie administratívu.</div>
-      </div>
-      <div class="problem-card">
-        <div class="problem-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 21V4h11v17M4 21h16M14 12.5v.5"/></svg></div>
-        <div class="problem-title">Odíde ku konkurencii</div>
-        <div class="problem-desc">Kto odpovie ako prvý, ten získa zákazníka. Konkurencia spí? Váš bot nie.</div>
+      <div class="chat-preview">
+        <div class="chat-topbar">
+          <div class="chat-avatar" id="chat-avatar">🏠</div>
+          <div>
+            <div class="chat-bot-name" id="chat-bot-name">Realitný asistent</div>
+            <div class="chat-status">AI asistent</div>
+          </div>
+          <div class="chat-live-dot"></div>
+        </div>
+        <div class="chat-messages" id="chat-messages"></div>
+        <div class="chat-inputbar">
+          <input class="chat-input" id="chat-input" maxlength="2000" placeholder="Napíšte otázku..." onkeydown="if(event.key==='Enter'){event.preventDefault();chatSend()}"/>
+          <button class="chat-send" id="chat-send" onclick="chatSend()">↑</button>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
+<!-- REFERENCIE -->
+
+<section class="animated-demo-section">
+  <div class="container">
+    <div class="section-label">Ukážka v akcii</div>
+    <div class="section-title">Takto to funguje v praxi</div>
+    <p class="section-sub">Záujemca zadá kontakt v chate — celý zvyšok prebehne automaticky bez vášho zásahu.</p>
+    <div class="demo-flow-outer">
+      <div>
+        <div class="demo-flow-label">Konverzácia</div>
+        <div class="animated-chat-wrap">
+          <div class="animated-chat-top">
+            <div class="act-avatar">🏠</div>
+            <div><div class="act-name">Realitný asistent</div><div class="act-status">AI asistent</div></div>
+            <div class="act-dot"></div>
+          </div>
+          <div class="animated-chat-msgs" id="anim-chat"></div>
+        </div>
+      </div>
+      <div>
+        <div class="demo-flow-label">Automatizácia</div>
+        <div class="flow-steps">
+          <div class="flow-step" id="fs1"><div class="fs-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l2.500-8h11L20 13v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM4 13h4.500l1 2h5l1-2H20"/></svg></div><div><div class="fs-title">Kontakt zachytený</div><div class="fs-sub">Údaje sa uložia do evidencie</div></div><div class="fs-dot" id="fd1"></div></div>
+          <div class="flow-line" id="fl1"></div>
+          <div class="flow-step" id="fs2"><div class="fs-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7.5l9 6 9-6"/></svg></div><div><div class="fs-title">Záujemca dostane e-mail</div><div class="fs-sub">Automatické potvrdenie do sekúnd</div></div><div class="fs-dot" id="fd2"></div></div>
+          <div class="flow-line" id="fl2"></div>
+          <div class="flow-step" id="fs3"><div class="fs-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.500 2h-15zM10 20.500h4"/></svg></div><div><div class="fs-title">Vy dostanete upozornenie</div><div class="fs-sub">Aj keď ste mimo kancelárie</div></div><div class="fs-dot" id="fd3"></div></div>
+          <div class="flow-line" id="fl3"></div>
+          <div class="flow-step" id="fs4"><div class="fs-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M8 12.300l2.800 2.800L16 9.500"/></svg></div><div><div class="fs-title">Hotovo — bez vášho zásahu</div><div class="fs-sub">Celý proces trval pár sekúnd</div></div><div class="fs-dot" id="fd4"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="demo-restart-note">Ukážka sa automaticky opakuje v slučke</div>
+  </div>
+</section>
 <!-- PROOF SECTION - Email + Sheets output -->
 <section class="proof-section" id="ukazka-vystupu">
   <div class="container">
     <div class="section-label">Dôkaz</div>
     <h2 class="section-title">Čo presne dostanete po zachytení leadu</h2>
-    <p class="section-sub">Toto nie je marketing — toto je výstup, ktorý príde na váš e-mail a uloží sa do tabuľky po každej konverzácii.</p>
+    <p class="section-sub">Takto vyzerá výstup, ktorý vám po rozhovore príde do e-mailu a uloží sa do tabuľky. Údaje sú vymyslené.</p>
     <div class="proof-grid">
       <div class="proof-item">
         <div class="proof-item-header">E-mailová notifikácia príde okamžite</div>
@@ -722,136 +776,6 @@ footer{border-top:1px solid var(--border2);padding:40px 48px}
     </div>
   </div>
 </section>
-
-<!-- CASE STUDIES -->
-<section class="case-studies-section" id="case-studies">
-  <div class="container">
-    <div class="section-label">Príklady nasadenia</div>
-    <h2 class="section-title">Kde AI chatbot pomôže</h2>
-    <p class="section-sub">Modelové situácie, ktoré ukazujú, ako môže chatbot pomôcť. Nejde o konkrétnych klientov.</p>
-    <div class="case-studies-grid">
-      <div class="case-card">
-        <div class="case-segment-badge">Realitná kancelária</div>
-        <div class="case-problem">
-          <strong>Situácia</strong>
-          Záujemcovia o byty chodia na web večer a cez víkend, keď makléri nie sú k dispozícii. Dopyty z webu sa strácajú.
-        </div>
-        <div class="case-solution">
-          <strong>Riešenie</strong>
-          Chatbot odpovedá na otázky o nehnuteľnostiach, pýta sa na typ záujmu, rozpočet a horizont. Kontakt príde maklérom e-mailom.
-        </div>
-        <div class="case-result">
-          <div class="case-result-label">Čo to prinesie</div>
-          <div class="case-result-text">Dopyty mimo pracovnej doby sa zachytia. Makléri majú ráno pripravené kontakty s prehľadom záujmu.</div>
-        </div>
-      </div>
-      <div class="case-card">
-        <div class="case-segment-badge">Finančný poradca</div>
-        <div class="case-problem">
-          <strong>Situácia</strong>
-          Prvé hovory s klientmi trvajú dlho, lebo poradca zisťuje základné informácie, ktoré mohol klient zadať vopred.
-        </div>
-        <div class="case-solution">
-          <strong>Riešenie</strong>
-          Chatbot s kvalifikáciou — pred hovorom sa záujemcu opýta na typ produktu, horizont a aktuálne zmluvy. Poradca dostane štruktúrovaný sumár.
-        </div>
-        <div class="case-result">
-          <div class="case-result-label">Čo to prinesie</div>
-          <div class="case-result-text">Poradca ide na hovor pripravený. Prvé stretnutie je kratšie a produktívnejšie — záujemca to ocení tiež.</div>
-        </div>
-      </div>
-      <div class="case-card">
-        <div class="case-segment-badge">Lokálna firma / servis</div>
-        <div class="case-problem">
-          <strong>Situácia</strong>
-          Zákazníci sa pýtajú na ceny, dostupnosť a termíny telefonicky aj cez web. Odpovedanie zaberá čas, ktorý chýba na prácu.
-        </div>
-        <div class="case-solution">
-          <strong>Riešenie</strong>
-          Chatbot s FAQ — odpovedá na bežné otázky, zbiera kontakt záujemcu a posiela notifikáciu. Rezervácia termínu cez odkaz na kalendár.
-        </div>
-        <div class="case-result">
-          <div class="case-result-label">Čo to prinesie</div>
-          <div class="case-result-text">Menej prerušení počas práce. Zákazníci dostanú odpoveď ihneď — aj keď je majiteľ v teréne.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- COMPARISON TABLE -->
-<section class="comparison-section">
-  <div class="container">
-    <div class="section-label">Porovnanie</div>
-    <h2 class="section-title">AI chatbot, formulár a live chat v porovnaní</h2>
-    <table class="comparison-table">
-      <tr>
-        <th>Riešenie</th>
-        <th>Dostupnosť</th>
-        <th>Kvalifikácia leadu</th>
-        <th>Náročnosť obsluhy</th>
-        <th>Výsledok</th>
-      </tr>
-      <tr>
-        <td><strong>Kontaktný formulár</strong></td>
-        <td>24/7</td>
-        <td class="bad">✕ Žiadna</td>
-        <td class="good">✓ Nízka</td>
-        <td class="bad">Nízka konverzia, zákazník odíde</td>
-      </tr>
-      <tr>
-        <td><strong>Live chat</strong></td>
-        <td class="bad">✕ Len v pracovnom čase</td>
-        <td class="good">✓ Áno</td>
-        <td class="bad">Vysoká — treba operátora</td>
-        <td class="bad">Mimo pracovnej doby nefunguje</td>
-      </tr>
-      <tr>
-        <td><strong>Telefón</strong></td>
-        <td class="bad">✕ Len keď zdvíhate</td>
-        <td class="good">✓ Áno</td>
-        <td class="bad">Vysoká — zaberá čas</td>
-        <td class="bad">Zmeškaný hovor = stratený lead</td>
-      </tr>
-      <tr class="axiona-row">
-        <td><strong>Axiona chatbot</strong></td>
-        <td class="good">✓ 24/7 bez obsluhy</td>
-        <td class="good">✓ Automaticky</td>
-        <td class="good">✓ Nulová po nasadení</td>
-        <td class="good">Kontakt v e-maile do 30 sekúnd</td>
-      </tr>
-    </table>
-  </div>
-</section>
-
-<!-- WHAT WE NEED FROM CLIENT -->
-<section class="need-section" id="co-potrebujeme">
-  <div class="container">
-    <div class="section-label">Ako začať</div>
-    <h2 class="section-title">Čo od vás potrebujeme na začatie</h2>
-    <p class="section-sub">Nič komplikované. Zvyšok riešime my.</p>
-    <div class="need-grid">
-      <div class="need-card">
-        <div class="need-num">1</div>
-        <div class="need-text"><strong>Link na váš web</strong>Pozrieme sa, čo predávate a ako funguje váš biznis.</div>
-      </div>
-      <div class="need-card">
-        <div class="need-num">2</div>
-        <div class="need-text"><strong>Popis služieb</strong>Stačí krátky text alebo odkaz na existujúcu stránku s popisom.</div>
-      </div>
-      <div class="need-card">
-        <div class="need-num">3</div>
-        <div class="need-text"><strong>5–10 bežných otázok</strong>Čo sa zákazníci pýtajú najčastejšie. Aj neformálne, aj v jednej vete.</div>
-      </div>
-      <div class="need-card">
-        <div class="need-num">4</div>
-        <div class="need-text"><strong>E-mail na kontakty</strong>Kam má chatbot posielať zachytené kontakty.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
 
 <!-- PRE KOHO -->
 <section id="pre-koho" style="padding-top:60px">
@@ -962,126 +886,6 @@ footer{border-top:1px solid var(--border2);padding:40px 48px}
   </div>
 </section>
 
-<!-- DEMO -->
-<section id="demo">
-  <div class="container">
-    <div class="section-label">Živá ukážka</div>
-    <div class="section-title">Vyskúšajte to sami</div>
-    <p class="section-sub">Vyberte príklad a chatujte s botom. Každý bot má vlastný charakter nastavený podľa segmentu.</p>
-    <div class="demo-grid">
-      <div class="use-cases">
-        <div class="use-case active" onclick="switchBot(0)">
-          <div class="uc-dot"></div>
-          <div><div class="uc-title">Realitná kancelária</div><div class="uc-desc">Otázky o nehnuteľnostiach, záujem o obhliadku, zber kontaktu.</div></div>
-        </div>
-        <div class="use-case" onclick="switchBot(1)">
-          <div class="uc-dot"></div>
-          <div><div class="uc-title">Finančný poradca</div><div class="uc-desc">Hypotéky, sporenie, poistenie — kvalifikácia záujemcu.</div></div>
-        </div>
-        <div class="use-case" onclick="switchBot(2)">
-          <div class="uc-dot"></div>
-          <div><div class="uc-title">Zákaznícka podpora</div><div class="uc-desc">Objednávky, otázky o produktoch, reklamácie.</div></div>
-        </div>
-        <div style="margin-top:8px;padding:16px 18px;border:1px solid var(--border2);border-radius:10px;background:rgba(var(--ink-rgb),.02)">
-          <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px">Čo sa stane po zadaní kontaktu</div>
-          <div style="display:flex;flex-direction:column;gap:8px">
-            <div style="font-size:12.5px;color:var(--muted2);display:flex;gap:8px;align-items:flex-start"><span style="color:var(--accent-text,var(--accent));flex-shrink:0">→</span> Kontakt záujemcu sa automaticky uloží do vašej evidencie</div>
-            <div style="font-size:12.5px;color:var(--muted2);display:flex;gap:8px;align-items:flex-start"><span style="color:var(--accent-text,var(--accent));flex-shrink:0">→</span> Záujemca dostane potvrdenie e-mailom do pár sekúnd</div>
-            <div style="font-size:12.5px;color:var(--muted2);display:flex;gap:8px;align-items:flex-start"><span style="color:var(--accent-text,var(--accent));flex-shrink:0">→</span> Vy dostanete upozornenie — aj keď ste mimo kancelárie</div>
-            <div style="font-size:12.5px;color:var(--muted2);display:flex;gap:8px;align-items:flex-start"><span style="color:var(--accent-text,var(--accent));flex-shrink:0">→</span> Celý proces prebehne automaticky bez vášho zásahu</div>
-          </div>
-        </div>
-      </div>
-      <div class="chat-preview">
-        <div class="chat-topbar">
-          <div class="chat-avatar" id="chat-avatar">🏠</div>
-          <div>
-            <div class="chat-bot-name" id="chat-bot-name">Realitný asistent</div>
-            <div class="chat-status">AI asistent</div>
-          </div>
-          <div class="chat-live-dot"></div>
-        </div>
-        <div class="chat-messages" id="chat-messages"></div>
-        <div class="chat-inputbar">
-          <input class="chat-input" id="chat-input" maxlength="2000" placeholder="Napíšte otázku..." onkeydown="if(event.key==='Enter'){event.preventDefault();chatSend()}"/>
-          <button class="chat-send" id="chat-send" onclick="chatSend()">↑</button>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- REFERENCIE -->
-
-<section class="animated-demo-section">
-  <div class="container">
-    <div class="section-label">Ukážka v akcii</div>
-    <div class="section-title">Takto to funguje v praxi</div>
-    <p class="section-sub">Záujemca zadá kontakt v chate — celý zvyšok prebehne automaticky bez vášho zásahu.</p>
-    <div class="demo-flow-outer">
-      <div>
-        <div class="demo-flow-label">Konverzácia</div>
-        <div class="animated-chat-wrap">
-          <div class="animated-chat-top">
-            <div class="act-avatar">🏠</div>
-            <div><div class="act-name">Realitný asistent</div><div class="act-status">AI asistent</div></div>
-            <div class="act-dot"></div>
-          </div>
-          <div class="animated-chat-msgs" id="anim-chat"></div>
-        </div>
-      </div>
-      <div>
-        <div class="demo-flow-label">Automatizácia</div>
-        <div class="flow-steps">
-          <div class="flow-step" id="fs1"><div class="fs-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l2.500-8h11L20 13v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM4 13h4.500l1 2h5l1-2H20"/></svg></div><div><div class="fs-title">Kontakt zachytený</div><div class="fs-sub">Údaje sa uložia do evidencie</div></div><div class="fs-dot" id="fd1"></div></div>
-          <div class="flow-line" id="fl1"></div>
-          <div class="flow-step" id="fs2"><div class="fs-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7.5l9 6 9-6"/></svg></div><div><div class="fs-title">Záujemca dostane e-mail</div><div class="fs-sub">Automatické potvrdenie do sekúnd</div></div><div class="fs-dot" id="fd2"></div></div>
-          <div class="flow-line" id="fl2"></div>
-          <div class="flow-step" id="fs3"><div class="fs-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.500 2h-15zM10 20.500h4"/></svg></div><div><div class="fs-title">Vy dostanete upozornenie</div><div class="fs-sub">Aj keď ste mimo kancelárie</div></div><div class="fs-dot" id="fd3"></div></div>
-          <div class="flow-line" id="fl3"></div>
-          <div class="flow-step" id="fs4"><div class="fs-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M8 12.300l2.800 2.800L16 9.500"/></svg></div><div><div class="fs-title">Hotovo — bez vášho zásahu</div><div class="fs-sub">Celý proces trval pár sekúnd</div></div><div class="fs-dot" id="fd4"></div></div>
-        </div>
-      </div>
-    </div>
-    <div class="demo-restart-note">Ukážka sa automaticky opakuje v slučke</div>
-  </div>
-</section>
-<section id="referencie">
-  <div class="container">
-    <div class="section-label">Výsledky</div>
-    <h2 class="section-title">Čo môžete po nasadení čakať</h2>
-    <p class="section-sub" style="font-size:13px;color:var(--muted);margin-top:8px">Modelové príklady, nie výsledky konkrétnych klientov. Skutočný prínos závisí od odvetvia, návštevnosti webu a kvality podkladov.</p>
-    <div class="ref-grid">
-      <div class="ref-card">
-        <div class="ref-segment">Realitná kancelária</div>
-        <div class="ref-headline">Dopyty aj mimo pracovnej doby</div>
-        <div class="ref-text">Chatbot zachytáva záujemcov aj večer a cez víkend. Kontakty chodia priamo na e-mail makléra, ktorý nemusí byť online.</div>
-      </div>
-      <div class="ref-card">
-        <div class="ref-segment">Finančné poradenstvo</div>
-        <div class="ref-headline">Kvalifikovanejší prvý kontakt</div>
-        <div class="ref-text">Bot zistí základné informácie o záujemcovi pred prvým hovorom — typ produktu, horizont, aktuálne zmluvy. Poradca ide na hovor pripravený.</div>
-      </div>
-    </div>
-    <div class="case-study">
-      <div class="cs-label">Ilustračný scenár — E-shop</div>
-      <div class="cs-grid">
-        <div>
-          <div class="cs-block-title">Typická situácia pred nasadením</div>
-          <div class="cs-block-text">E-shop stráca záujemcov mimo pracovného času. Opakujúce sa otázky o dostupnosti a doprave zahlcujú podporu.</div>
-        </div>
-        <div>
-          <div class="cs-block-title">Čo sa implementuje</div>
-          <div class="cs-block-text">Chatbot s odpoveďami na časté otázky, zber kontaktov a automatické e-mailové notifikácie pre zákazníka aj tím.</div>
-        </div>
-        <div>
-          <div class="cs-block-title">Možný prínos</div> <div class="cs-block-text">Viac zachytených dopytov mimo pracovného času a menej opakovaných otázok na podporu.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- CENNIK -->
 <section id="cennik">
   <div class="container">
@@ -1146,6 +950,7 @@ footer{border-top:1px solid var(--border2);padding:40px 48px}
         <li><span>Bez viazanosti — službu zrušíte kedykoľvek ku koncu zaplateného mesiaca. Pri neuhradení sa služba pozastaví.</span></li>
         <li><span>Paušál zahŕňa prevádzku, náklady na AI a hosting, podporu a drobné úpravy — žiadne skryté poplatky.</span></li>
         <li><span>Ročný paušál zaplatený vopred = 2 mesiace zadarmo.</span></li>
+        <li><span>Platí suma z ponuky, bez doplatkov. Prvých 30 dní po spustení opravujeme chyby zadarmo.</span></li>
       </ul>
       <div class="pr-note">Nie sme platiteľom DPH — uvedené ceny sú konečné.</div>
     </div>
@@ -1154,18 +959,7 @@ footer{border-top:1px solid var(--border2);padding:40px 48px}
       <a class="btn-ghost" href="#kontakt">Pozrieť ukážku chatbota</a>
     </div>
     <div class="pricing-footnote">Ukážku chatbota pripravujeme individuálne na požiadanie — na vašom webe a vašich otázkach.</div>
-    <div class="pricing-footnote" style="margin-top:8px;color:var(--accent-text,var(--accent))">Čas nasadenia: Základ od 48 hodín — Štandard a Profi 3–7 dní podľa rozsahu.</div>
-  </div>
-</section>
-
-<!-- FAQ -->
-
-<!-- INLINE CTA - second touchpoint -->
-<section style="padding:60px 0;background:rgba(var(--gold-rgb),.04);border-top:1px solid var(--border2);border-bottom:1px solid var(--border2)">
-  <div class="container" style="text-align:center">
-    <div style="font-size:22px;font-weight:500;color:var(--text);margin-bottom:10px">Pošlite web — pripravíme vám návrh do 24 hodín</div>
-    <div style="font-size:14px;color:var(--muted2);margin-bottom:28px">Bez záväzku. Stačí základný kontakt a link na web.</div>
-    <button class="btn-primary" onclick="scroll2('kontakt')" style="font-size:15px;padding:14px 32px">Nezáväzná konzultácia</button>
+    <div class="pricing-footnote" style="margin-top:8px;color:var(--accent-text,var(--accent))">Čas nasadenia: Základ do 48 hodín — Štandard a Profi 3–7 dní podľa rozsahu.</div>
   </div>
 </section>
 
@@ -1182,7 +976,7 @@ footer{border-top:1px solid var(--border2);padding:40px 48px}
       <details class="faq-item" name="faq"><summary class="faq-q"><span>Odpovedá chatbot len z našich dát?</span><span class="faq-arrow" aria-hidden="true">+</span></summary><div class="faq-a">Áno. Chatbot nastavujeme podľa vašich podkladov — web, služby, FAQ, cenník. Je nastavený tak, aby si odpovede nevymýšľal a nečerpal z iných zdrojov.</div></details>
       <details class="faq-item" name="faq"><summary class="faq-q"><span>Čo sa stane, ak chatbot nevie odpovedať?</span><span class="faq-arrow" aria-hidden="true">+</span></summary><div class="faq-a">Bot slušne informuje zákazníka a ponúkne mu možnosť zanechať kontakt alebo napísať priamo na e-mail.</div></details>
       <details class="faq-item" name="faq"><summary class="faq-q"><span>Môžem chatbota prepojiť so svojím CRM?</span><span class="faq-arrow" aria-hidden="true">+</span></summary><div class="faq-a">Áno. Podporujeme integráciu s Pipedrive, HubSpot, Google Sheets a ďalšími nástrojmi. Prepojenie s CRM je voliteľný doplnok.</div></details>
-      <details class="faq-item" name="faq"><summary class="faq-q"><span>Čo ak budem chcieť zmeny po nasadení?</span><span class="faq-arrow" aria-hidden="true">+</span></summary><div class="faq-a">Prvé kolo úprav je zahrnuté v cene. Ďalšie zmeny — nové FAQ, zmena cenníka, úprava flow — riešime do 24 hodín.</div></details>
+      <details class="faq-item" name="faq"><summary class="faq-q"><span>Čo ak budem chcieť zmeny po nasadení?</span><span class="faq-arrow" aria-hidden="true">+</span></summary><div class="faq-a">Prvé kolo úprav je zahrnuté v cene. Ďalšie zmeny — nové FAQ, zmena cenníka, úprava flow — riešime do jedného pracovného dňa.</div></details>
       <details class="faq-item" name="faq"><summary class="faq-q"><span>Funguje chatbot aj na mobile?</span><span class="faq-arrow" aria-hidden="true">+</span></summary><div class="faq-a">Áno. Chatbot je plne responzívny a funguje na všetkých zariadeniach — počítač, tablet aj mobilný telefón.</div></details>
       <details class="faq-item" name="faq"><summary class="faq-q"><span>Ako chatbot zbiera kontakty zákazníkov?</span><span class="faq-arrow" aria-hidden="true">+</span></summary><div class="faq-a">Počas konverzácie sa prirodzene opýta na meno a e-mail zákazníka. Kontakt potom automaticky odošle na váš e-mail a uloží do Google Sheets alebo CRM.</div></details>
       <details class="faq-item" name="faq"><summary class="faq-q"><span>Je chatbot v súlade s GDPR?</span><span class="faq-arrow" aria-hidden="true">+</span></summary><div class="faq-a">Áno. Chatbot spracúva len dáta, ktoré zákazník dobrovoľne poskytne. Vaša stránka obsahuje súhlas so spracovaním osobných údajov v kontaktnom formulári.</div></details>
@@ -1196,7 +990,7 @@ footer{border-top:1px solid var(--border2);padding:40px 48px}
     <div class="contact-grid">
       <div class="contact-left">
         <div class="cl-title">Získajte návrh riešenia pre váš biznis</div>
-        <div class="cl-desc">Pošlite web a základný popis biznisu — do 24 hodín pripravíme konkrétny návrh, ako by chatbot fungoval u vás. Bez záväzku, bez demo hovoru navyše.</div>
+        <div class="cl-desc">Pošlite web a základný popis biznisu — do jedného pracovného dňa sa ozveme a pripravíme návrh, ako by chatbot fungoval u vás. Bez záväzku.</div>
         <div class="contact-meta">
           <div class="cm-item">E-mail: <a id="contact-email-link" href="mailto:office@axiona-group.sk">office@axiona-group.sk</a></div>
           <div class="cm-item">Telefón: <a href="tel:+421902087495">0902 087 495</a></div>
@@ -1239,7 +1033,7 @@ footer{border-top:1px solid var(--border2);padding:40px 48px}
           <div class="form-consent">Odoslaním formulára súhlasíte so spracovaním osobných údajov za účelom kontaktovania. <a href="/privacy.html" target="_blank">Ochrana osobných údajov.</a></div>
           <button class="form-submit" onclick="submitForm()">Poslať dopyt</button>
         </div>
-        <div class="form-success" id="form-success">Ďakujeme! Ozveme sa vám do 24 hodín.</div>
+        <div class="form-success" id="form-success">Ďakujeme! Ozveme sa vám do jedného pracovného dňa.</div>
       </div>
     </div>
   </div>
@@ -1488,7 +1282,7 @@ function detectLead(userText, reply){
   messages.push({role:'card', email: emailMatch ? emailMatch[0] : '', telefon: phoneMatch ? phoneMatch[0] : ''});
 }
 function leadCardHtml(m){
-  if(m.sent) return '<div class="cm bot"><div class="cm-bubble">✓ Kontakt odoslaný. Ozveme sa vám do 24 hodín.</div></div>';
+  if(m.sent) return '<div class="cm bot"><div class="cm-bubble">✓ Kontakt odoslaný. Ozveme sa vám do jedného pracovného dňa.</div></div>';
   var f = function(id,ph,type,val){ return '<input class="form-input" style="margin:0 0 8px;width:100%;box-sizing:border-box" id="'+id+'" type="'+type+'" placeholder="'+ph+'" value="'+esc(val||'')+'">'; };
   return '<div class="cm bot"><div class="cm-bubble" style="width:100%">Nechajte nám kontakt a ozveme sa vám:<div style="margin-top:10px">' +
     f('lc-name','Meno a priezvisko *','text',m.meno) + f('lc-company','Firma *','text',m.firma) +
@@ -1587,7 +1381,7 @@ var animMsgs = [
   {role:'user', text:'Áno, mám záujem'},
   {role:'bot', text:'Skvelé! Zanechajte prosím vaše kontaktné údaje:\nMeno: [vaše meno]\nEmail: [váš email]'},
   {role:'user', text:'Jana Kováčová, jana.kovacova@gmail.com'},
-  {role:'bot', text:'Ďakujeme Jana! Ozveme sa vám do 24 hodín. Potvrdenie sme vám poslali na email.'},
+  {role:'bot', text:'Ďakujeme Jana! Ozveme sa vám do jedného pracovného dňa. Potvrdenie sme vám poslali na email.'},
 ];
 var animIdx = 0;
 function animReset(){

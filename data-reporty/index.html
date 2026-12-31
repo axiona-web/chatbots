@@ -48,7 +48,7 @@
     {
       "@type": "FAQPage",
       "@id": "https://axiona-group.sk/data-reporty/#faq",
-      "mainEntity": [{"@type": "Question", "name": "Aké dáta potrebujete odo mňa?", "acceptedAnswer": {"@type": "Answer", "text": "Čokoľvek máte — Excel, Google Sheets, exporty z e-shopu, fakturačného či účtovného systému. Stačí prístup na čítanie alebo pravidelný export."}}, {"@type": "Question", "name": "Máme len tabuľky v Exceli, stačí to?", "acceptedAnswer": {"@type": "Answer", "text": "Áno. Väčšina firiem začína práve s tabuľkami. Dashboard vieme postaviť aj nad nimi."}}, {"@type": "Question", "name": "Ako často sa dáta aktualizujú?", "acceptedAnswer": {"@type": "Answer", "text": "Podľa zdroja — typicky denne alebo v reálnom čase. Pri ručných exportoch po každom nahratí."}}, {"@type": "Question", "name": "Uvidí moje dáta niekto iný?", "acceptedAnswer": {"@type": "Answer", "text": "Nie. Dáta ostávajú vo vašich účtoch, dashboard je chránený prístupom len pre vás a ľudí, ktorých určíte."}}, {"@type": "Question", "name": "Nerozumiem grafom a číslam, pomôžete?", "acceptedAnswer": {"@type": "Answer", "text": "Áno — dashboard staviame tak, aby bol zrozumiteľný bez analytického vzdelania, a pri reportingu dostávate aj slovný komentár."}}]
+      "mainEntity": [{"@type": "Question", "name": "Aké dáta potrebujete odo mňa?", "acceptedAnswer": {"@type": "Answer", "text": "Čokoľvek máte — Excel, Google Sheets, exporty z e-shopu, fakturačného či účtovného systému. Stačí prístup na čítanie alebo pravidelný export."}}, {"@type": "Question", "name": "Máme len tabuľky v Exceli, stačí to?", "acceptedAnswer": {"@type": "Answer", "text": "Áno. Dashboard vieme postaviť aj nad tabuľkami."}}, {"@type": "Question", "name": "Ako často sa dáta aktualizujú?", "acceptedAnswer": {"@type": "Answer", "text": "Podľa zdroja, napríklad raz denne. Pri ručných exportoch po každom nahratí."}}, {"@type": "Question", "name": "Uvidí moje dáta niekto iný?", "acceptedAnswer": {"@type": "Answer", "text": "Nie. Dáta ostávajú vo vašich účtoch, dashboard je chránený prístupom len pre vás a ľudí, ktorých určíte."}}, {"@type": "Question", "name": "Nerozumiem grafom a číslam, pomôžete?", "acceptedAnswer": {"@type": "Answer", "text": "Áno — dashboard staviame tak, aby bol zrozumiteľný bez analytického vzdelania, a pri reportingu dostávate aj slovný komentár."}}]
     }
   ]
 }
@@ -59,7 +59,7 @@
 <link rel="stylesheet" href="/theme.css?v=6">
 <link rel="preload" href="/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/onest-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/skin.css?v=20261231b">
+<link rel="stylesheet" href="/skin.css?v=20261231c">
 <link rel="stylesheet" href="/hlavicka.css?v=1">
 <link rel="stylesheet" href="/logo.css?v=1">
 <script src="/theme.js?v=2" defer></script>
@@ -80,7 +80,7 @@
       <a href="/reality/">Pre realitné kancelárie</a>
       <a href="/mfgi/">Pre kovovýroby (MFGI)</a>
     </div></details>
-    <a href="/ukazky-prace/">Ukážky práce</a>
+    <a href="/ukazky-prace/">Referencie</a>
     <a href="/#ako-pracujeme">Ako pracujeme</a>
     <a href="/#o-firme">O firme</a>
   </div>
@@ -97,7 +97,7 @@
       <button class="btn-ghost" onclick="scroll2('cennik')">Pozrieť ceny</button>
     </div>
     <div class="hero-trust-bar">
-      <div class="trust-item"><span class="trust-check">✓</span>Prvý dashboard do 7 dní</div>
+      <div class="trust-item"><span class="trust-check">✓</span>Termín a cena vopred v ponuke</div>
       <div class="trust-item"><span class="trust-check">✓</span>Funguje s Excelom aj systémami</div>
       <div class="trust-item"><span class="trust-check">✓</span>Automatická aktualizácia dát</div>
       <div class="trust-item"><span class="trust-check">✓</span>Zrozumiteľné aj bez analytika</div>
@@ -108,7 +108,7 @@
 <section class="problem-section">
   <div class="container">
     <div class="section-label">Realita</div>
-    <h2 class="section-title">Prečo firmy strácajú peniaze bez prehľadu o dátach</h2>
+    <h2 class="section-title">Čo sa deje, keď čísla nie sú na jednom mieste</h2>
     <div class="problem-grid">
       <div class="problem-card"><div class="problem-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.500h6l2 2h10V19H3zM3 7.500V5h5l1.500 2.500"/></svg></div><div class="problem-title">Dáta roztrúsené všade</div><div class="problem-desc">Tržby v účtovníctve, objednávky v e-shope, náklady v Exceli. Celkový obraz neexistuje.</div></div>
       <div class="problem-card"><div class="problem-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.4-1 1-1 1.700M12 17v.5"/></svg></div><div class="problem-title">Rozhodovanie po pamäti</div><div class="problem-desc">Ktorá služba najviac zarába? Ktorý mesiac bol najslabší a prečo? Odpoveď je „myslím, že...".</div></div>
@@ -143,7 +143,7 @@
       <div class="need-card"><div class="need-num">3</div><div class="need-text"><strong>Postavíme dashboard</strong>Prepojíme zdroje, pripravíme vizualizácie, otestujeme čísla.</div></div>
       <div class="need-card"><div class="need-num">4</div><div class="need-text"><strong>Používate a rozhodujete</strong>Dashboard sa aktualizuje sám. Vy máte prehľad kedykoľvek.</div></div>
     </div>
-    <p class="steps-note">Prvý dashboard dodávame typicky do 7 pracovných dní.</p>
+    <p class="steps-note">Dashboard z dvoch až troch zdrojov plánujeme na 7 pracovných dní, presný termín nájdete v ponuke.</p>
   </div>
 </section>
 
@@ -203,6 +203,7 @@
         <li><span>Bez viazanosti — službu zrušíte kedykoľvek ku koncu zaplateného mesiaca. Pri neuhradení sa služba pozastaví.</span></li>
         <li><span>Paušál zahŕňa prevádzku, náklady na AI a hosting, podporu a drobné úpravy — žiadne skryté poplatky.</span></li>
         <li><span>Ročný paušál zaplatený vopred = 2 mesiace zadarmo.</span></li>
+        <li><span>Platí suma z ponuky, bez doplatkov. Prvých 30 dní po spustení opravujeme chyby zadarmo.</span></li>
       </ul>
       <div class="pr-note">Nie sme platiteľom DPH — uvedené ceny sú konečné.</div>
     </div>
@@ -216,8 +217,8 @@
     <h2 class="section-title">Časté otázky</h2>
     <div class="faq-list" id="faq-list">
       <details class="faq-item" name="faq"><summary class="faq-q"><span>Aké dáta potrebujete odo mňa?</span><span class="faq-arrow" aria-hidden="true">+</span></summary><div class="faq-a">Čokoľvek máte — Excel, Google Sheets, exporty z e-shopu, fakturačného či účtovného systému. Stačí prístup na čítanie alebo pravidelný export.</div></details>
-      <details class="faq-item" name="faq"><summary class="faq-q"><span>Máme len tabuľky v Exceli, stačí to?</span><span class="faq-arrow" aria-hidden="true">+</span></summary><div class="faq-a">Áno. Väčšina firiem začína práve s tabuľkami. Dashboard vieme postaviť aj nad nimi.</div></details>
-      <details class="faq-item" name="faq"><summary class="faq-q"><span>Ako často sa dáta aktualizujú?</span><span class="faq-arrow" aria-hidden="true">+</span></summary><div class="faq-a">Podľa zdroja — typicky denne alebo v reálnom čase. Pri ručných exportoch po každom nahratí.</div></details>
+      <details class="faq-item" name="faq"><summary class="faq-q"><span>Máme len tabuľky v Exceli, stačí to?</span><span class="faq-arrow" aria-hidden="true">+</span></summary><div class="faq-a">Áno. Dashboard vieme postaviť aj nad tabuľkami.</div></details>
+      <details class="faq-item" name="faq"><summary class="faq-q"><span>Ako často sa dáta aktualizujú?</span><span class="faq-arrow" aria-hidden="true">+</span></summary><div class="faq-a">Podľa zdroja, napríklad raz denne. Pri ručných exportoch po každom nahratí.</div></details>
       <details class="faq-item" name="faq"><summary class="faq-q"><span>Uvidí moje dáta niekto iný?</span><span class="faq-arrow" aria-hidden="true">+</span></summary><div class="faq-a">Nie. Dáta ostávajú vo vašich účtoch, dashboard je chránený prístupom len pre vás a ľudí, ktorých určíte.</div></details>
       <details class="faq-item" name="faq"><summary class="faq-q"><span>Nerozumiem grafom a číslam, pomôžete?</span><span class="faq-arrow" aria-hidden="true">+</span></summary><div class="faq-a">Áno — dashboard staviame tak, aby bol zrozumiteľný bez analytického vzdelania, a pri reportingu dostávate aj slovný komentár.</div></details>
     </div>
@@ -229,7 +230,7 @@
     <div class="contact-grid">
       <div class="contact-left">
         <div class="cl-title">Získajte prehľad o číslach vašej firmy</div>
-        <div class="cl-desc">Napíšte nám, aké dáta máte a čo by ste chceli sledovať — do 24 hodín navrhneme dashboard s fixnou cenou. Bez záväzku.</div>
+        <div class="cl-desc">Napíšte nám, aké dáta máte a čo by ste chceli sledovať — do jedného pracovného dňa sa ozveme a navrhneme dashboard s pevnou cenou. Bez záväzku.</div>
         <div class="contact-meta">
           <div class="cm-item">E-mail: <a id="contact-email-link" href="mailto:office@axiona-group.sk">office@axiona-group.sk</a></div>
           <div class="cm-item">Telefón: <a href="tel:+421902087495">0902 087 495</a></div>
@@ -254,7 +255,7 @@
           <div class="form-consent">Odoslaním formulára súhlasíte so spracovaním osobných údajov za účelom kontaktovania. <a href="/privacy.html" target="_blank">Ochrana osobných údajov.</a></div>
           <button class="form-submit" onclick="submitForm()">Poslať dopyt</button>
         </div>
-        <div class="form-success" id="form-success">Ďakujeme! Ozveme sa vám do 24 hodín.</div>
+        <div class="form-success" id="form-success">Ďakujeme! Ozveme sa vám do jedného pracovného dňa.</div>
       </div>
     </div>
   </div>

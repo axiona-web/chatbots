@@ -165,7 +165,7 @@
 <link rel="preload" href="/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/onest-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/mf.css?v=20261130a">
-<link rel="stylesheet" href="/firma.css?v=20261231c">
+<link rel="stylesheet" href="/firma.css?v=20261231d">
 <link rel="stylesheet" href="/hlavicka.css?v=1">
 <link rel="stylesheet" href="/logo.css?v=1">
 <!-- Google Analytics: načíta sa až po súhlase s analytickými cookies (bez súhlasu žiadny request na Google) -->
@@ -234,6 +234,7 @@
     <li>Price calculated by <span>a fixed formula, not AI</span></li>
     <li>Approved by <span>your estimator</span></li>
   </ul>
+  <p class="resu resu-w card" data-pilot><b>90%</b><span>less time spent preparing a quote in a pilot at a Slovak metal fabricator. A pilot on your own enquiries will show how much you would save.</span></p>
 </div></section>
 
 <!-- ČO VÁS BRZDÍ -->
@@ -397,9 +398,29 @@
 <!-- ROZPOR -->
 <section class="sec" id="rozpor"><div class="wrap">
   <div class="clash">
-    <figure class="shot card">
-      <img src="/img/mfgi-rozpor.webp" width="999" height="583" loading="lazy" alt="Part-review screen: thickness 5 mm according to the PDF drawing and 6 mm according to the DXF; the system asks for a decision.">
-      <figcaption>A real part-review screen, on an invented enquiry.</figcaption>
+    <figure class="shot card konf">
+      <div class="konf-in" role="img" aria-label="Illustration: the drawing says 5 mm thickness, the DXF says 6 mm. The system shows both values and leaves the decision to the production engineer.">
+        <svg viewBox="0 0 360 300" aria-hidden="true">
+          <rect class="k-pap" x="4" y="4" width="352" height="292" rx="6"/>
+          <path class="k-cut" d="M60 70h190v34h34v72h-34v34H60z"/>
+          <path class="k-bend" d="M96 70v140M214 70v140"/>
+          <circle class="k-cut" cx="78" cy="96" r="7"/><circle class="k-cut" cx="78" cy="184" r="7"/><circle class="k-cut" cx="155" cy="140" r="21"/><circle class="k-cut" cx="262" cy="140" r="7"/>
+          <path class="k-dim" d="M60 62V40M284 98V40M60 46h224M52 70H30M52 210H30M36 70v140"/>
+          <text x="172" y="38" text-anchor="middle">320</text><text x="24" y="144" text-anchor="middle" transform="rotate(-90 24 144)">200</text>
+          <path class="k-dim" d="M176 232h176M176 253h176M176 274h176M176 232v60M264 232v60"/>
+          <text x="184" y="247">Part</text><text x="272" y="247">Bracket</text><text x="184" y="268">Material</text><text x="272" y="268">S235JR</text>
+          <rect class="k-mark" x="265" y="275" width="86" height="20"/><text x="184" y="289">Thickness</text><text x="272" y="289">5 mm</text>
+        </svg>
+        <div class="konf-r">
+          <p class="konf-h"><b>Bracket, 50, 100 and 200 pcs</b><span>bracket.pdf</span></p>
+          <div class="konf-q">
+            <p>Decision needed</p><b>Thickness: the documents disagree</b>
+            <ul><li><b>5 mm</b><span>from the drawing bracket.pdf</span></li><li><b>6 mm</b><span>from the file bracket.dxf</span></li></ul>
+          </div>
+          <ul class="konf-ok"><li><span>Material</span><b>S235JR</b></li><li><span>Finish</span><b>RAL 9005</b></li><li><span>Quantity</span><b>3 price breaks</b></li></ul>
+        </div>
+      </div>
+      <figcaption>Illustration based on the part-review screen; the part is made up.</figcaption>
     </figure>
     <div class="card dark clash-txt">
       <h2>When the documents disagree, it does not guess. It asks.</h2>
@@ -485,7 +506,7 @@
     <ul class="svc">
       <li><a href="/en/software-development/"><b>Custom software</b><span>Internal applications, document reading and system integrations.</span><em>fixed price based on a proposal</em></a></li>
       <li><a href="/en/automation/"><b>Automation</b><span>Enquiries, spreadsheets and e-mails that process themselves.</span><em>from €290</em></a></li>
-      <li><a href="/en/our-work/"><b>Our work</b><span>What we have built and what you can try right away.</span><em>no registration</em></a></li>
+      <li><a href="/en/our-work/"><b>Our work and demos</b><span>What we have built and what you can try right away.</span><em>no registration</em></a></li>
     </ul>
   </div>
 </div></section>
@@ -635,7 +656,7 @@
         <li><a href="/en/software-development/">Custom software</a></li>
         <li><a href="/en/automation/">Automation</a></li>
         <li><a href="/en/ai-chatbots/">AI assistant for your website</a></li>
-        <li><a href="/en/our-work/">Our work</a></li>
+        <li><a href="/en/our-work/">Our work and demos</a></li>
       </ul>
     </div>
     <div>
@@ -673,9 +694,9 @@
   </div>
 </div>
 
-<script src="/site.js?v=20261231c" defer></script>
+<script src="/site.js?v=20261231d" defer></script>
 <script src="/mfgi/dxf.js?v=20261129f" defer></script>
 <script src="/mfgi/calc.js?v=20261129f" defer></script>
-<script src="/mf.js?v=20261231c" defer></script>
+<script src="/mf.js?v=20261231d" defer></script>
 </body>
 </html>

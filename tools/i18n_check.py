@@ -20,7 +20,7 @@ SITE = "https://axiona-group.sk"
 LANGS = ("sk", "en", "de")
 LOCALE = {"sk": "sk_SK", "en": "en_GB", "de": "de_DE"}
 # slová so slovenskou diakritikou, ktoré sú v EN/DE správne (vlastné mená, adresa, IČO/DIČ)
-ALLOW = {"IČO", "DIČ", "Kaštieľom", "Smižany", "Smižanoch", "Košice", "Spišská", "Nová", "Ves", "Prešov", "Realitná", "únia"}
+ALLOW = {"IČO", "DIČ", "Kaštieľom", "Smižany", "Smižanoch", "Košice", "Spišská", "Nová", "Ves", "Prešov", "Realitná", "únia", "František", "Nálepka"}
 SK_ONLY = re.compile(r"\b\w*[čťľďňôŕĺžšýáíéúČŤĽĎŇŽŠÝÁÍÉÚ]\w*\b")
 # cesty, ktoré nie sú stránky (súbory, externé časti) — odkaz na ne z EN/DE je v poriadku
 ASSET = re.compile(r"\.(png|jpe?g|svg|webp|gif|ico|css|js|pdf|xml|txt|woff2?|mp4)$|^/fonts/", re.I)

@@ -4,9 +4,26 @@
 
 Pôsobí najmä v Košickom a Prešovskom kraji, služby dodáva na diaľku po celom Slovensku. Hlavná činnosť podľa registra: počítačové programovanie (SK NACE 62.10).
 
+Hlavná ponuka: softvér na mieru, automatizácie a softvér MFGI pre kovovýroby.
+
+Sľuby zákazníkom:
+- Odpoveď do 1 pracovného dňa.
+- Pevná cena bez doplatkov: platí suma z písomného návrhu, práca navyše sa oceňuje vopred.
+- Softvér na mieru sa platí po etapách, vždy až po odovzdaní etapy.
+- Prvých 30 dní po spustení opravujeme chyby zadarmo.
+- Rozbor pred softvérom na mieru je zadarmo a nezáväzný.
+
 - [Úvod: digitálny partner a vývoj softvéru](https://axiona-group.sk/)
-- [Ukážky práce](https://axiona-group.sk/ukazky-prace/): CRM na dopyty, MFGI, AI asistent na web a obaly-check, všetko na vyskúšanie
+- [Referencie a ukážky](https://axiona-group.sk/ukazky-prace/): projekty z praxe, k tomu CRM na dopyty, AI asistent na web a obaly-check na vyskúšanie
 - [Ukážka CRM na dopyty a zákazky](https://axiona-group.sk/ukazky-prace/crm/): fázy od dopytu po objednávku, úlohy na dnes, automatické pripomienky; vymyslené údaje
+
+## Projekty z praxe (zverejnené so súhlasom)
+
+- Pilotná prevádzka MFGI v slovenskej kovovýrobe (firma neuvedená menom): v pilote sa príprava cenovej ponuky skrátila o 90 %. Je to výsledok jedného pilotu, nie prísľub pre každú firmu.
+- [Poistka pod Lupou](https://poistkapodlupou.sk/): vlastný projekt, web o poistení, kde AI prečíta nahranú poistnú zmluvu, s porovnaním zmlúv a kalkulačkami.
+- [František Nálepka, domáci majster](https://axiona-web.github.io/ferkonalepka/): jednostránkový web pre živnostníka.
+
+Prax, z ktorej firma vychádza: päť rokov strojárskej konštrukcie a vývoja strojov (2014 až 2019), financie a reality, od roku 2025 vlastné aplikácie a menšie projekty v oblasti AI.
 
 ## Vývoj softvéru na mieru
 
@@ -18,7 +35,7 @@ Pôsobí najmä v Košickom a Prešovskom kraji, služby dodáva na diaľku po c
 - Prepojenia systémov: ERP, CRM, fakturácia, tabuľky a web, cez rozhranie programu alebo súbor na import.
 - Nástroje na web: kalkulačky, konfigurátory a dopytové formuláre.
 
-Postup: rozbor práce, písomný návrh s etapami, termínom a pevnou cenou, prvá verzia na vlastných údajoch klienta, nasadenie a zaškolenie, mesačná podpora bez viazanosti. Cena podľa rozsahu, dohodnutá vopred.
+Postup: rozbor zadarmo, písomný návrh s etapami, termínom a pevnou cenou, prvá verzia na vlastných údajoch klienta, nasadenie a zaškolenie, 30 dní opráv zadarmo, potom mesačná podpora bez viazanosti. Platí sa po odovzdaní každej etapy.
 Nevyvíjame náhradu celého ERP ani účtovníctva.
 
 ## MFGI: cenová ponuka pre kovovýroby
@@ -58,7 +75,7 @@ Cenník MFGI (konečné ceny, bez viazanosti):
 - Na web sa pridá jedným skriptom, bez redizajnu a bez zásahu do webu. Funguje aj na mobile.
 - Na začatie stačí odkaz na web, krátky popis služieb, 5–10 častých otázok zákazníkov a e-mail na kontakty.
 - Prepojenie s CRM (napr. Pipedrive, HubSpot) je voliteľné. Bez CRM funguje s e-mailom a Google Sheets.
-- Prvé kolo úprav je v cene, ďalšie zmeny (nové FAQ, cenník, úprava scenára) do 24 hodín.
+- Prvé kolo úprav je v cene, ďalšie zmeny (nové FAQ, cenník, úprava scenára) do 1 pracovného dňa.
 - Vhodné pre: realitné kancelárie, finančných sprostredkovateľov, služby a lokálne firmy, menšie e-shopy.
 - Nevhodné, ak: treba celý systém so špecifickou logikou (na to je vývoj softvéru na mieru), denne stovky technických otázok bez dátovej bázy, alebo firma nechce aktualizovať podklady.
 
@@ -90,7 +107,7 @@ Opravy môže firma urobiť sama, so svojím dodávateľom alebo s nami za fixn�
 
 Čo automatizujeme: odpovede záujemcom, prepisovanie dát z e-mailu do tabuliek a CRM, follow-upy, pripomienky neuhradených faktúr, reporty a notifikácie. Stavia sa na platformách ako Make.com, bez programovania na strane klienta a bez inštalácie. Prepája Gmail, Google Sheets, Google Kalendár, CRM (Pipedrive, HubSpot), fakturačné nástroje, formuláre a ďalšie.
 
-Postup: 20-minútová konzultácia, návrh s odhadom ušetreného času a fixnou cenou, nastavenie a test na reálnych dátach, spustenie. Úspora typicky 2 až 10 hodín týždenne podľa procesu. Prístupy sa udeľujú cez oficiálne rozhrania nástrojov a dajú sa kedykoľvek odvolať, dáta ostávajú v účtoch klienta.
+Postup: 20-minútová konzultácia, návrh s odhadom ušetreného času a fixnou cenou, nastavenie a test na reálnych dátach, spustenie. Odhad úspory sa počíta pre konkrétny proces, vopred sa číslo nesľubuje. Prístupy sa udeľujú cez oficiálne rozhrania nástrojov a dajú sa kedykoľvek odvolať, dáta ostávajú v účtoch klienta.
 
 Cenník (zriadenie + mesačný paušál, orientačne, fixná cena v ponuke):
 - Jednoduchá automatizácia: od 290 € + od 39 €/mes. Jeden proces (napr. leady z formulára do tabuľky + notifikácia + follow-up), prepojenie 2–3 nástrojov, návod. Dodanie do 5 pracovných dní.
@@ -114,7 +131,7 @@ Cenník (zriadenie + 19 €/mes. za hosting, aktualizácie a drobné zmeny, orie
 Z dát, ktoré firma už má (Excel, Google Sheets, e-shop, fakturačný či účtovný systém), postavíme prehľadný dashboard: tržby, náklady, objednávky, trendy, porovnania s minulým obdobím a upozornenia na odchýlky. Aktualizuje sa sám, je chránený prístupom a dostupný aj z mobilu. Stačí prístup na čítanie alebo pravidelný export.
 
 Cenník (orientačne, fixná cena v ponuke):
-- Firemný dashboard: od 390 € + od 39 €/mes. Napojenie na 2–3 zdroje, kľúčové metriky a trendy, automatická aktualizácia, zaškolenie. Prvý dashboard typicky do 7 pracovných dní.
+- Firemný dashboard: od 390 € + od 39 €/mes. Napojenie na 2–3 zdroje, kľúčové metriky a trendy, automatická aktualizácia, zaškolenie. Plánovaný termín 7 pracovných dní, presný je v ponuke.
 - Mesačný reporting: od 99 €/mes. Report na e-mail so zrozumiteľným komentárom, porovnanie s minulými obdobiami, upozornenia na odchýlky, konzultácia k výsledkom.
 - Analýza na mieru: od 490 € jednorazovo. Hĺbková analýza konkrétnej otázky (ziskovosť, zákazníci, cenotvorba) z historických dát, odporúčania a prezentácia.
 
@@ -128,7 +145,7 @@ Pre členov únie: bezplatná 30-minútová konzultácia, základná analýza je
 
 ## Platobné podmienky pre služby s paušálom
 
-- Zriadenie sa platí jednorazovo pred spustením, paušál mesačne vopred.
+- Zriadenie sa platí jednorazovo pred spustením, paušál mesačne vopred. Softvér na mieru sa platí po etapách až po odovzdaní.
 - Bez viazanosti, službu je možné zrušiť ku koncu zaplateného mesiaca.
 - Paušál zahŕňa prevádzku, náklady na AI a hosting, podporu a drobné úpravy.
 - Ročný paušál zaplatený vopred = 2 mesiace zadarmo.

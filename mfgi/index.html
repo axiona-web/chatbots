@@ -165,7 +165,7 @@
 <link rel="preload" href="/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/onest-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/mf.css?v=20261130a">
-<link rel="stylesheet" href="/firma.css?v=20261231c">
+<link rel="stylesheet" href="/firma.css?v=20261231d">
 <link rel="stylesheet" href="/hlavicka.css?v=1">
 <link rel="stylesheet" href="/logo.css?v=1">
 <!-- Google Analytics: načíta sa až po súhlase s analytickými cookies (bez súhlasu žiadny request na Google) -->
@@ -191,7 +191,7 @@
       <a href="/reality/">Pre realitné kancelárie</a>
       <a href="/mfgi/" aria-current="page">Pre kovovýroby (MFGI)</a>
     </div></details>
-    <a href="/ukazky-prace/">Ukážky práce</a>
+    <a href="/ukazky-prace/">Referencie</a>
     <a href="/#ako-pracujeme">Ako pracujeme</a>
     <a href="/#o-firme">O firme</a>
   </div>
@@ -235,6 +235,7 @@
     <li>Cenu počíta <span>pevný výpočet, nie AI</span></li>
     <li>Schvaľuje <span>váš kalkulant</span></li>
   </ul>
+  <p class="resu resu-w card" data-pilot><b>o 90 %</b><span>menej času na prípravu ponuky v pilotnej prevádzke u slovenskej kovovýroby. Koľko ušetríte vy, ukáže pilot na vašich dopytoch.</span></p>
 </div></section>
 
 <!-- ČO VÁS BRZDÍ -->
@@ -398,9 +399,29 @@
 <!-- ROZPOR -->
 <section class="sec" id="rozpor"><div class="wrap">
   <div class="clash">
-    <figure class="shot card">
-      <img src="/img/mfgi-rozpor.webp" width="999" height="583" loading="lazy" alt="Obrazovka kontroly dielu: hrúbka 5 mm podľa PDF výkresu a 6 mm podľa DXF, systém žiada rozhodnutie.">
-      <figcaption>Skutočná obrazovka kontroly dielu, na vymyslenom dopyte.</figcaption>
+    <figure class="shot card konf">
+      <div class="konf-in" role="img" aria-label="Ilustrácia: na výkrese je hrúbka 5 mm, v DXF 6 mm. Systém ukáže obe hodnoty a rozhodnutie nechá na technológovi.">
+        <svg viewBox="0 0 360 300" aria-hidden="true">
+          <rect class="k-pap" x="4" y="4" width="352" height="292" rx="6"/>
+          <path class="k-cut" d="M60 70h190v34h34v72h-34v34H60z"/>
+          <path class="k-bend" d="M96 70v140M214 70v140"/>
+          <circle class="k-cut" cx="78" cy="96" r="7"/><circle class="k-cut" cx="78" cy="184" r="7"/><circle class="k-cut" cx="155" cy="140" r="21"/><circle class="k-cut" cx="262" cy="140" r="7"/>
+          <path class="k-dim" d="M60 62V40M284 98V40M60 46h224M52 70H30M52 210H30M36 70v140"/>
+          <text x="172" y="38" text-anchor="middle">320</text><text x="24" y="144" text-anchor="middle" transform="rotate(-90 24 144)">200</text>
+          <path class="k-dim" d="M176 232h176M176 253h176M176 274h176M176 232v60M264 232v60"/>
+          <text x="184" y="247">Diel</text><text x="272" y="247">Konzola</text><text x="184" y="268">Materiál</text><text x="272" y="268">S235JR</text>
+          <rect class="k-mark" x="265" y="275" width="86" height="20"/><text x="184" y="289">Hrúbka</text><text x="272" y="289">5 mm</text>
+        </svg>
+        <div class="konf-r">
+          <p class="konf-h"><b>Konzola, 50, 100 a 200 ks</b><span>konzola.pdf</span></p>
+          <div class="konf-q">
+            <p>Treba rozhodnúť</p><b>Hrúbka: podklady si odporujú</b>
+            <ul><li><b>5 mm</b><span>z výkresu konzola.pdf</span></li><li><b>6 mm</b><span>zo súboru konzola.dxf</span></li></ul>
+          </div>
+          <ul class="konf-ok"><li><span>Materiál</span><b>S235JR</b></li><li><span>Povrch</span><b>RAL 9005</b></li><li><span>Množstvo</span><b>3 cenové stupne</b></li></ul>
+        </div>
+      </div>
+      <figcaption>Ilustrácia podľa obrazovky kontroly dielu, diel je vymyslený.</figcaption>
     </figure>
     <div class="card dark clash-txt">
       <h2>Keď si podklady odporujú, neháda. Opýta sa.</h2>
@@ -486,7 +507,7 @@
     <ul class="svc">
       <li><a href="/vyvoj-softveru/"><b>Softvér na mieru</b><span>Interné aplikácie, čítanie dokumentov a prepojenia systémov.</span><em>pevná cena podľa návrhu</em></a></li>
       <li><a href="/automatizacie/"><b>Automatizácie</b><span>Dopyty, tabuľky a e-maily, ktoré sa spracujú samy.</span><em>od 290 €</em></a></li>
-      <li><a href="/ukazky-prace/"><b>Ukážky práce</b><span>Čo sme postavili a čo si môžete hneď vyskúšať.</span><em>bez registrácie</em></a></li>
+      <li><a href="/ukazky-prace/"><b>Referencie a ukážky</b><span>Čo sme postavili a čo si môžete hneď vyskúšať.</span><em>bez registrácie</em></a></li>
     </ul>
   </div>
 </div></section>
@@ -636,7 +657,7 @@
         <li><a href="/vyvoj-softveru/">Softvér na mieru</a></li>
         <li><a href="/automatizacie/">Automatizácie</a></li>
         <li><a href="/ai-chatboty/">AI asistent na web</a></li>
-        <li><a href="/ukazky-prace/">Ukážky práce</a></li>
+        <li><a href="/ukazky-prace/">Referencie a ukážky</a></li>
       </ul>
     </div>
     <div>
@@ -675,9 +696,9 @@
   </div>
 </div>
 
-<script src="/site.js?v=20261231c" defer></script>
+<script src="/site.js?v=20261231d" defer></script>
 <script src="/mfgi/dxf.js?v=20261129f" defer></script>
 <script src="/mfgi/calc.js?v=20261129f" defer></script>
-<script src="/mf.js?v=20261231c" defer></script>
+<script src="/mf.js?v=20261231d" defer></script>
 </body>
 </html>

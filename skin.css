@@ -247,3 +247,15 @@ html .highlight-box{border-radius:16px;background:var(--dark3);border-color:tran
 
 /* tablet: štyri kroky po dvoch, aby slová nevyčnievali cez okraj */
 @media (min-width:721px) and (max-width:900px){html .need-grid{grid-template-columns:repeat(2,minmax(0,1fr))}html .contact-grid{grid-template-columns:minmax(0,1fr);gap:36px}}
+
+/* Weby, ktoré už bežia (stránka Weby) */
+.refs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:26px}
+html .refs .ref-link{display:block;padding:0;overflow:hidden;text-decoration:none;color:var(--text);transition:transform .15s,border-color .15s}
+html .refs .ref-link:hover{transform:translateY(-2px)}
+.ref-link img{display:block;width:100%;height:auto;aspect-ratio:1200/760;object-fit:cover;border-bottom:1px solid var(--border)}
+.ref-link>span{display:block;padding:18px 22px 22px;font-size:15.5px;line-height:1.5;color:var(--muted)}
+.ref-link em{display:block;font-style:normal;font-size:13.5px;font-weight:650;color:var(--accent-text,var(--accent));margin-bottom:6px}
+.ref-link b{display:block;font-size:19px;font-weight:700;color:var(--text);margin-bottom:4px}
+@media (max-width:760px){.refs{grid-template-columns:minmax(0,1fr)}}
+
+html .not-for a{color:var(--accent-text,var(--accent));font-weight:650}

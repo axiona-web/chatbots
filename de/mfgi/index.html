@@ -165,7 +165,7 @@
 <link rel="preload" href="/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/onest-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/mf.css?v=20261130a">
-<link rel="stylesheet" href="/firma.css?v=20261231c">
+<link rel="stylesheet" href="/firma.css?v=20261231d">
 <link rel="stylesheet" href="/hlavicka.css?v=1">
 <link rel="stylesheet" href="/logo.css?v=1">
 <!-- Google Analytics: načíta sa až po súhlase s analytickými cookies (bez súhlasu žiadny request na Google) -->
@@ -190,7 +190,7 @@
       <a href="/de/website-audit/">Audit für Website und Onlineshop</a>
       <a href="/de/mfgi/" aria-current="page">Für Blechbearbeiter (MFGI)</a>
     </div></details>
-    <a href="/de/arbeitsproben/">Arbeitsproben</a>
+    <a href="/de/arbeitsproben/">Referenzen</a>
     <a href="/de/#ako-pracujeme">So arbeiten wir</a>
     <a href="/de/#o-firme">Über uns</a>
   </div>
@@ -234,6 +234,7 @@
     <li>Den Preis rechnet <span>eine feste Formel, keine KI</span></li>
     <li>Freigabe durch <span>Ihren Kalkulator</span></li>
   </ul>
+  <p class="resu resu-w card" data-pilot><b>90 %</b><span>weniger Zeit für die Angebotserstellung im Pilotbetrieb bei einem slowakischen Blechbearbeiter. Wie viel Sie sparen, zeigt ein Pilot mit Ihren eigenen Anfragen.</span></p>
 </div></section>
 
 <!-- ČO VÁS BRZDÍ -->
@@ -397,9 +398,29 @@
 <!-- ROZPOR -->
 <section class="sec" id="rozpor"><div class="wrap">
   <div class="clash">
-    <figure class="shot card">
-      <img src="/img/mfgi-rozpor.webp" width="999" height="583" loading="lazy" alt="Bildschirm der Teileprüfung: Dicke 5 mm laut PDF-Zeichnung und 6 mm laut DXF, das System verlangt eine Entscheidung.">
-      <figcaption>Echter Bildschirm der Teileprüfung, an einer erfundenen Anfrage.</figcaption>
+    <figure class="shot card konf">
+      <div class="konf-in" role="img" aria-label="Illustration: Laut Zeichnung beträgt die Dicke 5 mm, laut DXF 6 mm. Das System zeigt beide Werte und überlässt die Entscheidung der Arbeitsvorbereitung.">
+        <svg viewBox="0 0 360 300" aria-hidden="true">
+          <rect class="k-pap" x="4" y="4" width="352" height="292" rx="6"/>
+          <path class="k-cut" d="M60 70h190v34h34v72h-34v34H60z"/>
+          <path class="k-bend" d="M96 70v140M214 70v140"/>
+          <circle class="k-cut" cx="78" cy="96" r="7"/><circle class="k-cut" cx="78" cy="184" r="7"/><circle class="k-cut" cx="155" cy="140" r="21"/><circle class="k-cut" cx="262" cy="140" r="7"/>
+          <path class="k-dim" d="M60 62V40M284 98V40M60 46h224M52 70H30M52 210H30M36 70v140"/>
+          <text x="172" y="38" text-anchor="middle">320</text><text x="24" y="144" text-anchor="middle" transform="rotate(-90 24 144)">200</text>
+          <path class="k-dim" d="M176 232h176M176 253h176M176 274h176M176 232v60M264 232v60"/>
+          <text x="184" y="247">Teil</text><text x="272" y="247">Konsole</text><text x="184" y="268">Material</text><text x="272" y="268">S235JR</text>
+          <rect class="k-mark" x="265" y="275" width="86" height="20"/><text x="184" y="289">Dicke</text><text x="272" y="289">5 mm</text>
+        </svg>
+        <div class="konf-r">
+          <p class="konf-h"><b>Konsole, 50, 100 und 200 Stück</b><span>konsole.pdf</span></p>
+          <div class="konf-q">
+            <p>Entscheidung nötig</p><b>Dicke: Die Unterlagen widersprechen sich</b>
+            <ul><li><b>5 mm</b><span>aus der Zeichnung konsole.pdf</span></li><li><b>6 mm</b><span>aus der Datei konsole.dxf</span></li></ul>
+          </div>
+          <ul class="konf-ok"><li><span>Material</span><b>S235JR</b></li><li><span>Oberfläche</span><b>RAL 9005</b></li><li><span>Menge</span><b>3 Preisstaffeln</b></li></ul>
+        </div>
+      </div>
+      <figcaption>Illustration nach dem Bildschirm der Teileprüfung, das Teil ist erfunden.</figcaption>
     </figure>
     <div class="card dark clash-txt">
       <h2>Widersprechen sich die Unterlagen, rät es nicht. Es fragt.</h2>
@@ -485,7 +506,7 @@
     <ul class="svc">
       <li><a href="/de/softwareentwicklung/"><b>Individuelle Software</b><span>Interne Anwendungen, Dokumentenerfassung und Systemanbindungen.</span><em>Festpreis laut Angebot</em></a></li>
       <li><a href="/de/automatisierung/"><b>Automatisierung</b><span>Anfragen, Tabellen und E-Mails, die sich selbst verarbeiten.</span><em>ab 290 €</em></a></li>
-      <li><a href="/de/arbeitsproben/"><b>Arbeitsproben</b><span>Was wir gebaut haben und was Sie sofort ausprobieren können.</span><em>ohne Registrierung</em></a></li>
+      <li><a href="/de/arbeitsproben/"><b>Referenzen und Demos</b><span>Was wir gebaut haben und was Sie sofort ausprobieren können.</span><em>ohne Registrierung</em></a></li>
     </ul>
   </div>
 </div></section>
@@ -497,7 +518,7 @@
     <p>Es beginnt mit einer kostenlosen Anfrage. Sie zahlen erst für die Pilotphase mit eigenen Daten, und sein Preis wird bei Bestellung voll auf die Einführung angerechnet.</p>
   </div>
   <ol class="path">
-    <li><b>Eine Anfrage kostenlos</b><span>Sie senden eine echte Anfrage unter NDA und erhalten binnen 2 Werktagen ein fertiges Angebot.</span></li>
+    <li><b>Eine Anfrage kostenlos</b><span>Sie senden eine echte Anfrage unter NDA und erhalten binnen 2 Arbeitstagen ein fertiges Angebot.</span></li>
     <li><b>Demo 30 Minuten</b><span>Online, an Ihrer eigenen Anfrage.</span></li>
     <li><b>Pilot 2 Wochen</b><span>Bis zu 10 Ihrer Anfragen, Vergleich mit dem Preis Ihres Kalkulators.</span></li>
     <li><b>Einführung innerhalb einer Woche</b><span>Ab dem Tag, an dem Sie Maschinenliste, Sätze und Blechlager liefern.</span></li>
@@ -524,7 +545,7 @@
         <li>Fertigungsbibliothek für Schnitt und Biegen</li>
         <li>Angebot als PDF mit Ihrem Logo</li>
         <li>Export nach Excel und PDF</li>
-        <li>Support binnen 2 Werktagen</li>
+        <li>Support binnen 2 Arbeitstagen</li>
       </ul>
       <a class="pill" href="#dopyt" data-plan="Start">Interesse an Start <svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
     </article>
@@ -538,7 +559,7 @@
         <li>Bibliothek für alle Ihre Maschinen</li>
         <li>Export im Format Ihres ERP</li>
         <li>Schulung 2 × 2 Stunden</li>
-        <li>30 Tage erweiterter Support, danach binnen 1 Werktag</li>
+        <li>30 Tage erweiterter Support, danach binnen 1 Arbeitstag</li>
         <li>jeden Monat Genauigkeitsprüfung</li>
       </ul>
       <a class="btn btn-sm" href="#dopyt" data-plan="Profi">Interesse an Profi <svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
@@ -596,9 +617,9 @@
       <p>Am schnellsten erfahren Sie an einer eigenen Anfrage, ob es für Sie Sinn ergibt. Es ist kostenlos und verpflichtet Sie zu nichts.</p>
       <ol class="mini">
         <li>Sie tragen Ihre Kontaktdaten ein.</li>
-        <li>Binnen eines Werktags senden wir ein NDA zur Unterschrift.</li>
+        <li>Binnen eines Arbeitstags senden wir ein NDA zur Unterschrift.</li>
         <li>Sie leiten uns eine Anfrage samt Anhängen weiter.</li>
-        <li>Binnen 2 Werktagen erhalten Sie ein fertiges Angebot und eine Liste, was das System woher gelesen hat.</li>
+        <li>Binnen 2 Arbeitstagen erhalten Sie ein fertiges Angebot und eine Liste, was das System woher gelesen hat.</li>
       </ol>
     </div>
     <div>
@@ -615,7 +636,7 @@
       </form>
       <div class="sent card" id="askSent" hidden tabindex="-1">
         <h3>Danke, wir haben Ihren Kontakt.</h3>
-        <p>Binnen eines Werktags senden wir Ihnen das NDA und die Adresse, an die Sie die Anfrage weiterleiten.</p>
+        <p>Binnen eines Arbeitstags senden wir Ihnen das NDA und die Adresse, an die Sie die Anfrage weiterleiten.</p>
       </div>
     </div>
   </div>
@@ -635,7 +656,7 @@
         <li><a href="/de/softwareentwicklung/">Individuelle Software</a></li>
         <li><a href="/de/automatisierung/">Automatisierung</a></li>
         <li><a href="/de/ki-chatbots/">KI-Assistent für die Website</a></li>
-        <li><a href="/de/arbeitsproben/">Arbeitsproben</a></li>
+        <li><a href="/de/arbeitsproben/">Referenzen und Demos</a></li>
       </ul>
     </div>
     <div>
@@ -674,9 +695,9 @@
   </div>
 </div>
 
-<script src="/site.js?v=20261231c" defer></script>
+<script src="/site.js?v=20261231d" defer></script>
 <script src="/mfgi/dxf.js?v=20261129f" defer></script>
 <script src="/mfgi/calc.js?v=20261129f" defer></script>
-<script src="/mf.js?v=20261231c" defer></script>
+<script src="/mf.js?v=20261231d" defer></script>
 </body>
 </html>

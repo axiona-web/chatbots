@@ -109,14 +109,97 @@
   .about p{font-size:17px}
 }
 
-/* EN/DE: bez realitiek je riešení päť, posledné vyplní riadok */
-.svc-6 li:nth-child(5):last-child{grid-column:span 2}
-@media (max-width:720px){.svc-6 li:nth-child(5):last-child{grid-column:auto}}
 
-/* Nemecké „Softwareentwicklung“ je dlhšie než riadok */
-:lang(de) .hero-firma h1{font-size:clamp(23px,3.9vw,50px)}
-@media (max-width:980px){:lang(de) .hero-firma h1{font-size:clamp(22px,7.2vw,50px)}}
 
 /* Tri karty vedľa seba (stránka CRM) */
 @media (min-width:981px){.kinds-3{grid-template-columns:repeat(3,minmax(0,1fr))}.kinds-3 article{display:block}.kinds-3 h3{margin-top:12px}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ===== Prerábka 2026-12-31: sľuby, tri hlavné ponuky, referencie ===== */
+.prom{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:18px;padding:8px 6px}
+.prom li{padding:18px 22px 20px;border-left:1px solid var(--line)}
+.prom li:first-child{border-left:0}
+.prom b{display:block;font-size:17.5px;font-weight:700;line-height:1.3;letter-spacing:-.012em}
+.prom span{display:block;font-size:15px;line-height:1.5;color:var(--muted);margin-top:6px}
+.offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.offers .sol-c{padding:clamp(22px,2.3vw,32px)}
+.offers .sol-c h3{font-size:clamp(21px,1.9vw,25px)}
+.offers .price{margin-top:auto;padding-bottom:16px;font-size:15.5px;font-weight:650;color:var(--gold)}
+.offers .dark .price{color:var(--amber)}
+.offers .sol-c .btn{margin-top:0}
+.more-h{margin:34px 0 14px}
+.svc-5{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.svc-5:not(:has(li:nth-child(5))){grid-template-columns:repeat(4,minmax(0,1fr))}
+.proofs{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr) minmax(0,1fr);gap:18px}
+.pilot{padding:clamp(24px,2.5vw,34px);display:flex;flex-direction:column}
+.pilot .kicker{color:var(--navy-muted)}
+.pilot .big{font-size:clamp(58px,6.4vw,88px);font-weight:750;line-height:1;letter-spacing:-.045em;color:var(--amber);margin:14px 0 8px;white-space:nowrap}
+.pilot h3{font-size:clamp(20px,1.8vw,24px)}
+.pilot p{color:var(--navy-muted);font-size:16px;margin-top:12px}
+.pilot .note{font-size:14.5px}
+.pilot .kicker,.pilot .big{margin-top:0}
+.pilot .big{margin-top:14px}
+.pilot .btn{align-self:flex-start;margin-top:22px}
+.work-t em{display:block;font-style:normal;font-size:13.5px;font-weight:650;color:var(--gold);margin-bottom:6px}
+.works-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.exp{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:0}
+.exp li{padding:14px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:4px 18px}
+.exp b{font-size:16.5px;font-weight:700}
+.exp span{font-size:16px;line-height:1.5;color:var(--muted)}
+.proj-t h3{font-size:clamp(25px,2.5vw,33px);line-height:1.12;letter-spacing:-.026em}
+.grp .sec-h{margin-bottom:0}
+.grp+.sec{padding-top:26px}
+.resu{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;align-items:center;background:var(--amber-soft);color:var(--amber-ink)!important;border-radius:18px;padding:16px 20px;font-size:15.5px;line-height:1.45}
+.resu b{font-size:clamp(30px,3vw,40px);font-weight:750;letter-spacing:-.03em;line-height:1;color:var(--amber-ink)!important;white-space:nowrap}
+.resu-w{margin-top:18px;padding:20px 26px;font-size:17px;border-color:transparent}
+
+/* MFGI: rozpor medzi výkresom a DXF */
+.konf{justify-content:space-between}
+.konf-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center;flex:1;padding:8px}
+.konf svg{width:100%;height:auto;display:block}
+.konf text{font:500 13px var(--font);fill:#3A4C58}
+.k-pap{fill:#fff;stroke:#DCE3E8}.k-cut{fill:none;stroke:#12232F;stroke-width:2}.k-bend{fill:none;stroke:#51626E;stroke-width:1.4;stroke-dasharray:9 5}.k-dim{fill:none;stroke:#8FA0AB;stroke-width:1}.k-mark{fill:#FFE39A}
+.konf-h b{display:block;font-size:18px;letter-spacing:-.012em}
+.konf-h span{font-size:14px;color:var(--muted)}
+.konf-q{background:var(--amber-soft);color:var(--amber-ink);border-radius:16px;padding:16px;margin-top:14px}
+.konf-q>p{font-size:13.5px;font-weight:650}
+.konf-q>b{display:block;font-size:16.5px;line-height:1.35;margin-top:2px}
+.konf-q ul{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.konf-q li{background:var(--card);color:var(--ink);border-radius:12px;padding:12px 14px}
+.konf-q li b{display:block;font-size:20px}
+.konf-q li span{display:block;font-size:13px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.konf-ok{margin-top:12px}
+.konf-ok li{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;padding:8px 2px;border-top:1px solid var(--line)}
+.konf-ok li:first-child{border-top:0}
+.konf-ok span{color:var(--muted)}
+
+@media (max-width:1100px){.proofs{grid-template-columns:repeat(2,minmax(0,1fr))}.pilot{grid-column:1/-1}}
+@media (max-width:980px){
+  .prom{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .prom li:nth-child(3){border-left:0}
+  .prom li:nth-child(n+3){border-top:1px solid var(--line)}
+  .offers,.works-3{grid-template-columns:minmax(0,1fr)}
+  .svc-5,.svc-5:not(:has(li:nth-child(5))){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .offers .price{margin-top:4px}
+}
+@media (max-width:720px){
+  .prom{grid-template-columns:minmax(0,1fr);padding:4px 0}
+  .prom li{border-left:0;border-top:1px solid var(--line);padding:14px 18px 15px}
+  .prom li:first-child{border-top:0}
+  .proofs,.konf-in{grid-template-columns:minmax(0,1fr)}
+  .exp li{grid-template-columns:minmax(0,1fr)}
+  .resu-w{padding:18px}
+}
+@media (max-width:460px){.resu{grid-template-columns:minmax(0,1fr)}.svc-5,.svc-5:not(:has(li:nth-child(5))){grid-template-columns:minmax(0,1fr)}}
+.proofs .work img,.works-3 .work img{height:auto;aspect-ratio:1200/760}
+@media (max-width:720px){.svc-5 a{padding:13px 16px 14px;gap:2px}}
+.hero-two{grid-template-columns:minmax(0,62fr) minmax(0,38fr)}
+.hero-res{align-self:center;margin:30px clamp(24px,3.4vw,48px) 30px 0;padding:26px 28px 28px;border-radius:22px;background:rgba(255,255,255,.06);border:1px solid var(--navy-line)}
+.hero-res .big{font-size:clamp(46px,5vw,70px);font-weight:750;line-height:1;letter-spacing:-.045em;color:var(--amber);white-space:nowrap}
+.hero-res p+p{margin-top:12px;color:var(--navy-muted);font-size:16.5px;line-height:1.5}
+@media (max-width:980px){.hero-two{grid-template-columns:minmax(0,1fr)}.hero-two .hero-txt{padding-bottom:8px}.hero-res{margin:14px 26px 30px}}
+@media (max-width:720px){.hero-res{margin:14px 14px 18px;padding:20px 20px 22px}}
+/* Úzke telefóny: tabuľky knižnice sa zmestia bez posúvania stránky */
+@media (max-width:420px){.lib-tab{padding:18px 14px}.lib-tab table{font-size:13px}.lib-tab th,.lib-tab td{padding-left:4px;padding-right:4px}.lib-tab th{font-size:11.5px}}
+@media (max-width:340px){.lib-tab table{font-size:12px}.lib-tab th{font-size:10.5px;letter-spacing:-.01em}.lib-tab th,.lib-tab td{padding-left:3px;padding-right:2px}}
+a[href^="tel:"]{white-space:nowrap}
