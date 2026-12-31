@@ -12,7 +12,7 @@ Príkazy (z koreňa repozitára):
 Build zlyhá, ak niektorý text nemá preklad — preto zmena v SK texte nikdy neostane potichu nepreložená.
 Ručne sa udržiavajú: MFGI (mfgi/, en/mfgi/, de/mfgi/) a de/impressum.html.
 POZOR: slovníky starších podstránok (ai-chatboty, weby, automatizacie, data-reporty, audity) sú pozadu za ich dizajnom
-z 11/2026, tie sa v EN/DE upravujú priamo. Build spúšťaj po stránkach: build home / vyvoj-softveru / ukazky-prace.
+z 11/2026, tie sa v EN/DE upravujú priamo. Build spúšťaj po stránkach: build home / vyvoj-softveru / ukazky-prace / crm (texty v crm.js sú v súbore).
 Samotnú mapu stránok zostaví: python3 tools/i18n_build.py sitemap
 Po každej zmene spusti aj kontrolu: python3 tools/i18n_check.py a agenta prekladovy-korektor.
 """
@@ -35,6 +35,7 @@ PAGES = {
     "home":          {"sk": "/", "en": "/en/", "de": "/de/"},
     "vyvoj-softveru": {"sk": "/vyvoj-softveru/", "en": "/en/software-development/", "de": "/de/softwareentwicklung/"},
     "ukazky-prace":  {"sk": "/ukazky-prace/", "en": "/en/our-work/", "de": "/de/arbeitsproben/"},
+    "crm":           {"sk": "/ukazky-prace/crm/", "en": "/en/our-work/crm/", "de": "/de/arbeitsproben/crm/"},
     "mfgi":          {"sk": "/mfgi/", "en": "/en/mfgi/", "de": "/de/mfgi/", "manual": True},
     "ai-chatboty":   {"sk": "/ai-chatboty/", "en": "/en/ai-chatbots/", "de": "/de/ki-chatbots/"},
     "weby":          {"sk": "/weby/", "en": "/en/websites/", "de": "/de/webseiten/"},
@@ -269,7 +270,7 @@ def localize_head(html: str, key: str, lang: str) -> str:
 
 
 # ---------- sitemap.xml ----------
-SITEMAP_PAGES = ["home", "vyvoj-softveru", "ukazky-prace", "mfgi", "ai-chatboty", "weby", "automatizacie", "data-reporty", "audity"]
+SITEMAP_PAGES = ["home", "vyvoj-softveru", "ukazky-prace", "crm", "mfgi", "ai-chatboty", "weby", "automatizacie", "data-reporty", "audity"]
 SITEMAP_SK_ONLY = ["/reality/"]  # stránky len po slovensky
 
 

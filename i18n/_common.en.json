@@ -113,7 +113,11 @@
   "<a class=\"btn\" href=\"#kontakt\" data-cta=\"mobil\">Nezáväzná konzultácia</a>": "<a class=\"btn\" href=\"#kontakt\" data-cta=\"mobil\">Free consultation</a>",
   "Cookies": "Cookies",
   "Používame cookies na základnú funkčnosť a na analýzu návštevnosti. <a href=\"/cookies.html\">Nastavenia a viac informácií</a>": "We use cookies for basic functionality and to analyse traffic. <a href=\"/cookies.html\">Settings and more information</a>",
-  "Európska únia": "European Union"
+  "Európska únia": "European Union",
+  "Koľko to stojí?": "How much does it cost?",
+  "CRM: dopyty rozdelené do fáz od nového dopytu po objednávku, hore úlohy na dnes.": "CRM: enquiries sorted into stages from a new enquiry to an order, with today’s tasks at the top.",
+  "Ukážky práce": "Our work",
+  "<a href=\"/ukazky-prace/\" aria-current=\"page\">Ukážky práce</a>\n    <a href=\"/#ako-pracujeme\">Ako pracujeme</a>\n    <a href=\"/#o-firme\">O firme</a>": "<a href=\"/ukazky-prace/\" aria-current=\"page\">Our work</a>\n    <a href=\"/#ako-pracujeme\">How we work</a>\n    <a href=\"/#o-firme\">About us</a>"
  },
  "remove": [],
  "replace": [

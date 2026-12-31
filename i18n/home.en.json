@@ -15,7 +15,6 @@
   "Digitálny partner a vývoj softvéru pre malé a stredné firmy na východnom Slovensku a na diaľku po celom Slovensku.": "Digital partner and software development for small and medium-sized businesses in eastern Slovakia, and remotely across Slovakia and the EU.",
   "Čo všetko viete vyvinúť?": "What can you build?",
   "Interné aplikácie na ponuky, výpočty a schvaľovanie, čítanie dokumentov pomocou AI, prepojenia medzi systémami a nástroje na web. K tomu weby, automatizácie, AI asistentov a reporty.": "Internal applications for quotes, calculations and approvals, AI document reading, web tools and integrations between systems. We also build websites, automations, AI assistants and reports.",
-  "Koľko to stojí?": "How much does it cost?",
   "Automatizácie, weby, asistenti a reporty majú ceny priamo na webe. Softvér na mieru oceníme po konzultácii, dostanete písomný návrh s pevnou cenou. Ceny sú konečné, nie sme platiteľom DPH.": "Automations, websites, assistants and reports have their prices right here on the website. We price custom software after a consultation and send you a written proposal with a fixed price. Prices are final; we are not VAT-registered.",
   "Treba kvôli tomu meniť náš ERP alebo účtovníctvo?": "Do we have to change our ERP or accounting system?",
   "Nie. Nadväzujeme na to, čo už používate, a údaje odovzdáme v tvare, ktorý vaše programy vedia načítať.": "No. We build on what you already use and hand the data over in a format your software can read.",
@@ -64,6 +63,7 @@
   "<a href=\"/mfgi/\"><b>Pre kovovýroby</b><span>MFGI, náš hotový softvér na cenové ponuky z výkresov.</span><em>pilot 990 €</em></a>": "<a href=\"/mfgi/\"><b>For metal fabricators</b><span>MFGI, our ready-made software for quotes from drawings.</span><em>pilot €990</em></a>",
   "Toto sme už postavili": "What we have already built",
   "Každú ukážku si môžete hneď vyskúšať. Projekty klientov zverejňujeme len s ich súhlasom.": "You can try every sample right away. We publish client projects only with their consent.",
+  "<span class=\"work-t\"><b>CRM na dopyty</b><span>Každý dopyt od prvého kontaktu po objednávku a úlohy na dnes na jednom mieste.</span></span>\n    </a>\n    <a class=\"work card\" href=\"/mfgi/#ukazka\">": "<span class=\"work-t\"><b>CRM for enquiries</b><span>Every enquiry from first contact to order, and today’s tasks, in one place.</span></span>\n    </a>\n    <a class=\"work card\" href=\"/mfgi/#ukazka\">",
   "<span class=\"work-t\"><b>Cenové ponuky z výkresov</b><span>Softvér pre kovovýroby prečíta e-mail aj výkres a spočíta cenu.</span></span>\n    </a>\n    <a class=\"work card\" href=\"/ai-chatboty/#demo\">": "<span class=\"work-t\"><b>Quotes from drawings</b><span>Software for metal fabricators reads the e-mail and the drawing and calculates the price.</span></span>\n    </a>\n    <a class=\"work card\" href=\"/ai-chatboty/#demo\">",
   "<span class=\"work-t\"><b>AI asistent na web</b><span>Traja asistenti na vyskúšanie: realitka, finančný poradca a zákaznícka podpora.</span></span>\n    </a>\n    <a class=\"work card\" href=\"/obaly-check/\">": "<span class=\"work-t\"><b>AI assistant for your website</b><span>Three assistants to try: a real estate agency, a financial adviser and customer support.</span></span>\n    </a>\n    <a class=\"work card\" href=\"/obaly-check/\">",
   "<span class=\"work-t\"><b>Obaly-check</b><span>Tri otázky a e-shop vie, v ktorých krajinách EÚ si má preveriť povinnosti k obalom.</span></span>\n    </a>": "<span class=\"work-t\"><b>Obaly-check (in Slovak)</b><span>Three questions show an online shop in which EU countries it should check its packaging obligations.</span></span>\n    </a>",
@@ -109,6 +109,10 @@
   [
    "location.replace(\"/mfgi/#\"",
    "location.replace(\"/en/mfgi/#\""
+  ],
+  [
+   "/img/ukazka-crm.webp",
+   "/img/ukazka-crm-en.webp"
   ],
   [
    "href=\"/obaly-check/\"",

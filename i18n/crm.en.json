@@ -1,0 +1,55 @@
+{
+ "segments": {
+  "Ukážka CRM na dopyty a zákazky | Axiona Group": "CRM demo for enquiries and jobs | Axiona Group",
+  "Vyskúšajte si CRM na dopyty priamo v prehliadači: fázy od dopytu po objednávku, úlohy na dnes, história a automatické pripomienky. Bez registrácie.": "Try a CRM for enquiries right in your browser: stages from enquiry to order, today’s tasks, history and automatic reminders. No registration.",
+  "Ukážka CRM na dopyty a zákazky": "CRM demo for enquiries and jobs",
+  "Fázy od dopytu po objednávku, úlohy na dnes a automatické pripomienky. Vyskúšajte si to priamo v prehliadači.": "Stages from enquiry to order, today’s tasks and automatic reminders. Try it right in your browser.",
+  "Ukážka CRM": "CRM demo",
+  "Prečo nie hotové CRM?": "Why not an off-the-shelf CRM?",
+  "Ak vám stačí Pipedrive alebo HubSpot, prepojíme vám ho s webom a e-mailom. Vlastné CRM sa oplatí, keď hotové nesedí na váš postup alebo platíte za desiatky funkcií, ktoré nepoužívate.": "If Pipedrive or HubSpot is enough for you, we will connect it to your website and e-mail. Your own CRM pays off when a ready-made one does not fit your process, or when you pay for dozens of features you do not use.",
+  "Vieme preniesť dopyty z Excelu?": "Can we transfer enquiries from Excel?",
+  "Áno. Údaje z tabuľky alebo z doterajšieho CRM prenesieme pri nasadení.": "Yes. We transfer the data from your spreadsheet or current CRM during deployment.",
+  "Závisí od toho, čo má CRM robiť. Po konzultácii dostanete písomný návrh s pevnou cenou.": "It depends on what the CRM should do. After a consultation you receive a written proposal with a fixed price.",
+  "Ukážka práce": "Work sample",
+  "CRM, v ktorom sa <span>dopyt nestratí.</span>": "A CRM where no enquiry <span>gets lost.</span>",
+  "Presuňte dopyt do ďalšej fázy, otvorte jeho detail alebo nechajte prísť nový z webu. Firma aj zákazníci sú vymyslení a nič sa nikam neodosiela.": "Move an enquiry to the next stage, open its details or let a new one arrive from the website. The company and the customers are invented and nothing is sent anywhere.",
+  "<b>Dopyty: montáž okien a dverí</b>": "<b>Enquiries: window and door installation</b>",
+  "Hľadať dopyt": "Search enquiries",
+  "Pridať dopyt": "Add an enquiry",
+  "Nechať prísť dopyt z webu": "Let a website enquiry arrive",
+  "otvorené dopyty": "open enquiries",
+  "ich hodnota": "their value",
+  "úlohy na dnes": "tasks for today",
+  "Na dnes": "For today",
+  "Začať odznova": "Start again",
+  "Na ukážku je potrebný zapnutý JavaScript.": "The demo needs JavaScript to be turned on.",
+  "Čo prispôsobíme vám": "What we adapt to you",
+  "Základ vychádza z CRM, ktoré sami používame na vlastné dopyty. Zvyšok nastavíme podľa vás.": "The core comes from the CRM we use for our own enquiries. We set up the rest to suit you.",
+  "Fázy a polia": "Stages and fields",
+  "Rovnaké slová a kroky, aké používate dnes. Montáž, obhliadka, zmluva, čokoľvek potrebujete sledovať.": "The same words and steps you use today. Installation, site visit, contract, anything you need to track.",
+  "Odkiaľ dopyty prídu": "Where enquiries come from",
+  "Formulár na webe, e-mail, AI asistent alebo telefonát. Zapíšu sa na jedno miesto.": "A website form, e-mail, AI assistant or phone call. They are all recorded in one place.",
+  "Čo sa urobí samo": "What happens by itself",
+  "Potvrdenie zákazníkovi, pripomienka ponuky, úloha pre kolegu alebo týždenný prehľad do e-mailu.": "A confirmation to the customer, a quote reminder, a task for a colleague or a weekly summary by e-mail.",
+  "Časté otázky o CRM": "Questions about the CRM",
+  "Chcete také CRM u vás?": "Would you like a CRM like this?",
+  "Napíšte, kde máte dopyty dnes a čo sa pri nich najčastejšie stráca.": "Tell us where your enquiries are today and what most often gets lost."
+ },
+ "remove": [
+  "        <li><a href=\"/reality/\">Pre realitné kancelárie</a></li>\n"
+ ],
+ "replace": [
+  [
+   "data-zdroj=\"Web – ukážka CRM\"",
+   "data-zdroj=\"Web EN – ukážka CRM\""
+  ],
+  [
+   ">0902 087 495<",
+   ">+421 902 087 495<"
+  ],
+  [
+   "\"item\": \"https://axiona-group.sk/\"",
+   "\"item\": \"https://axiona-group.sk/en/\""
+  ]
+ ]
+}

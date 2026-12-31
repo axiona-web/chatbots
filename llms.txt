@@ -5,7 +5,8 @@
 Pôsobí najmä v Košickom a Prešovskom kraji, služby dodáva na diaľku po celom Slovensku. Hlavná činnosť podľa registra: počítačové programovanie (SK NACE 62.10).
 
 - [Úvod: digitálny partner a vývoj softvéru](https://axiona-group.sk/)
-- [Ukážky práce](https://axiona-group.sk/ukazky-prace/): MFGI, AI asistent na web a obaly-check, všetko na vyskúšanie
+- [Ukážky práce](https://axiona-group.sk/ukazky-prace/): CRM na dopyty, MFGI, AI asistent na web a obaly-check, všetko na vyskúšanie
+- [Ukážka CRM na dopyty a zákazky](https://axiona-group.sk/ukazky-prace/crm/): fázy od dopytu po objednávku, úlohy na dnes, automatické pripomienky; vymyslené údaje
 
 ## Vývoj softvéru na mieru
 

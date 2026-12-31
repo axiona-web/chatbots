@@ -25,6 +25,7 @@
   "Jednotlivé časti sa dajú spojiť do jedného riešenia alebo začať len jednou z nich.": "The parts can be combined into one solution, or you can start with just one of them.",
   "Interné aplikácie": "Internal applications",
   "Cenové ponuky, výpočty, evidencia, schvaľovanie, prehľad zákaziek. Beží v prehliadači, s prístupmi podľa toho, čo kto robí.": "Quotes, calculations, records, approvals, an overview of jobs. It runs in the browser, with access set according to each person’s role.",
+  "<a href=\"/ukazky-prace/crm/\">Vyskúšať ukážku CRM</a>": "<a href=\"/ukazky-prace/crm/\">Try the CRM demo</a>",
   "Čítanie dokumentov pomocou AI": "AI document reading",
   "E-maily, Excel, PDF, skeny aj technické výkresy. Pri každom údaji vidíte, odkiaľ je, a chýbajúci údaj je označený.": "E-mails, Excel, PDFs, scans and technical drawings. For every value you see where it came from, and missing values are flagged.",
   "Prepojenia systémov": "System integrations",
