@@ -1,15 +1,29 @@
 # Axiona Group
 
-> Axiona Group s. r. o. je slovenská firma, ktorá stavia AI a automatizačné riešenia pre malé a stredné firmy. Hlavný produkt je MFGI: systém pre kovovýroby, ktorý z e-mailu s výkresmi pripraví cenovú ponuku podľa sadzieb firmy, a kalkulant ju len skontroluje a schváli. Ceny sú verejné a konečné, Axiona nie je platiteľom DPH.
+> Axiona Group s. r. o. je digitálny partner a firma na vývoj softvéru pre malé a stredné firmy, z východného Slovenska (okolie Spišskej Novej Vsi). Vyvíja softvér na mieru, číta dokumenty pomocou AI, prepája firemné systémy a stavia automatizácie, AI asistentov, weby a dátové reporty. Vlastný produkt je MFGI: systém pre kovovýroby, ktorý z e-mailu s výkresmi pripraví cenovú ponuku. Ceny sú konečné, Axiona nie je platiteľom DPH.
 
-Axiona robí aj AI asistentov na web, automatizácie, weby, dáta a reporty a audity webov a e-shopov. Pôsobí najmä na východnom Slovensku, služby dodáva na diaľku po celom Slovensku. Web je v slovenčine, angličtine a nemčine.
+Pôsobí najmä v Košickom a Prešovskom kraji, služby dodáva na diaľku po celom Slovensku. Hlavná činnosť podľa registra: počítačové programovanie (SK NACE 62.10).
 
-Nepredávame vývoj e-shopov, aplikácie na mieru ani integrácie ERP na mieru.
+- [Úvod: digitálny partner a vývoj softvéru](https://axiona-group.sk/)
+- [Ukážky práce](https://axiona-group.sk/ukazky-prace/): MFGI, AI asistent na web a obaly-check, všetko na vyskúšanie
+
+## Vývoj softvéru na mieru
+
+- [Vývoj softvéru na mieru pre firmy](https://axiona-group.sk/vyvoj-softveru/)
+
+Čo vyvíjame:
+- Interné aplikácie: cenové ponuky, výpočty, evidencia, schvaľovanie, prehľad zákaziek.
+- Čítanie dokumentov pomocou AI: e-maily, Excel, PDF, skeny a technické výkresy. Pri každom údaji je vidieť, odkiaľ je.
+- Prepojenia systémov: ERP, CRM, fakturácia, tabuľky a web, cez rozhranie programu alebo súbor na import.
+- Nástroje na web: kalkulačky, konfigurátory a dopytové formuláre.
+
+Postup: rozbor práce, písomný návrh s etapami, termínom a pevnou cenou, prvá verzia na vlastných údajoch klienta, nasadenie a zaškolenie, mesačná podpora bez viazanosti. Cena podľa rozsahu, dohodnutá vopred.
+Nevyvíjame náhradu celého ERP ani účtovníctva.
 
 ## MFGI: cenová ponuka pre kovovýroby
 
-- [MFGI – z e-mailu s výkresmi hotová cenová ponuka](https://axiona-group.sk/): ukážka, postup, cenník, návratnosť a časté otázky
-- [Ukážka na vlastnom DXF výkrese](https://axiona-group.sk/#ukazka): výpočet beží v prehliadači, súbor sa nikam neodosiela
+- [MFGI – z e-mailu s výkresmi hotová cenová ponuka](https://axiona-group.sk/mfgi/): ukážka, postup, cenník, návratnosť a časté otázky
+- [Ukážka na vlastnom DXF výkrese](https://axiona-group.sk/mfgi/#ukazka): výpočet beží v prehliadači, súbor sa nikam neodosiela
 
 Čo robí:
 - Prečíta dopyt tak, ako príde: e-mail (.eml, Outlook .msg), Excel so zoznamom položiek, PDF aj sken, DXF, DWG a STEP.
@@ -45,7 +59,7 @@ Cenník MFGI (konečné ceny, bez viazanosti):
 - Prepojenie s CRM (napr. Pipedrive, HubSpot) je voliteľné. Bez CRM funguje s e-mailom a Google Sheets.
 - Prvé kolo úprav je v cene, ďalšie zmeny (nové FAQ, cenník, úprava scenára) do 24 hodín.
 - Vhodné pre: realitné kancelárie, finančných sprostredkovateľov, služby a lokálne firmy, menšie e-shopy.
-- Nevhodné, ak: treba systém na mieru so špecifickou logikou, denne stovky technických otázok bez dátovej bázy, alebo firma nechce aktualizovať podklady.
+- Nevhodné, ak: treba celý systém so špecifickou logikou (na to je vývoj softvéru na mieru), denne stovky technických otázok bez dátovej bázy, alebo firma nechce aktualizovať podklady.
 
 Cenník (zriadenie jednorazovo + mesačný paušál, bez viazanosti):
 - Základ: 90 € + 29 €/mes. Chatbot na časté otázky 24/7, kontaktný formulár v chate, kontakty do e-mailu. Nasadenie do 48 hodín.

@@ -74,6 +74,16 @@ html .nav-links{margin-left:auto;gap:22px}
 html .nav-links a{font-size:15px;font-weight:600;color:var(--text);padding:6px 0;border-bottom:2px solid transparent}
 html .nav-links a:hover,html .nav-links a[aria-current]{border-bottom-color:var(--accent);color:var(--text)}
 html .nav-links a[style*="color"]{color:var(--text) !important;border-bottom-color:var(--accent)}
+/* Ponuka Riešenia (rovnaká ako v mf.css) */
+html .nav-more{position:relative}
+html .nav-more summary{list-style:none;cursor:pointer;font-size:15px;font-weight:600;color:var(--text);padding:6px 0;border-bottom:2px solid transparent;display:flex;align-items:center;gap:7px}
+html .nav-more summary::-webkit-details-marker{display:none}
+html .nav-more summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .15s}
+html .nav-more[open] summary::after{transform:rotate(225deg) translate(-2px,-1px)}
+html .nav-more summary:hover,html .nav-more[open] summary{border-bottom-color:var(--accent)}
+html .nav-drop{position:absolute;right:-18px;top:calc(100% + 12px);min-width:250px;display:grid;background:var(--dark2);border:1px solid var(--border);border-radius:18px;box-shadow:0 20px 44px -20px rgba(18,35,47,.4);padding:8px}
+html .nav-links .nav-drop a{padding:10px 14px;border:0;border-radius:11px}
+html .nav-links .nav-drop a:hover,html .nav-links .nav-drop a[aria-current]{background:var(--dark3)}
 html .nav-end{gap:12px}
 html nav > .logo + .nav-end{margin-left:auto}
 html .nav-cta,html .nav-back{background:var(--soft-btn);color:var(--soft-btn-ink);font-size:14.5px;font-weight:650;padding:10px 17px;border-radius:999px;text-decoration:none;white-space:nowrap}
@@ -99,6 +109,9 @@ html .nav-toggle{width:44px;height:44px;padding:0;border-radius:50%;background:v
   html .nav-links.open{padding:8px 20px}
   html .nav-links a{padding:14px 0;font-size:17px;border-bottom:1px solid var(--border)}
   html .nav-links a:last-child{border-bottom:0}
+  html .nav-more summary{padding:14px 0;font-size:17px;justify-content:space-between;border-bottom:1px solid var(--border)}
+  html .nav-drop{position:static;min-width:0;border:0;box-shadow:none;padding:6px 0 10px;background:transparent}
+  html .nav-links .nav-drop a{padding:10px 12px;font-size:16px;border:0}
   html .nav-links a.nav-cta-mobile{background:var(--btn);color:var(--btn-ink);border-radius:999px;margin:10px 0 6px;padding:14px;border-bottom:0}
 }
 @media (max-width:720px){

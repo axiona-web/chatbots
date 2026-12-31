@@ -1,0 +1,102 @@
+/* Axiona Group — doplnok k mf.css pre úvodnú stránku firmy, /vyvoj-softveru/ a /ukazky-prace/ (2026-12-31) */
+
+.nav-links a[aria-current]{border-bottom-color:var(--amber)}
+.nav-links .nav-drop a[aria-current]{background:var(--soft)}
+
+/* Úvod s obrazovkou vlastného softvéru */
+.hero-firma{grid-template-columns:minmax(0,52fr) minmax(0,48fr);min-height:520px}
+.hero-firma .hero-txt{padding-right:clamp(20px,2.6vw,40px)}
+.hero-shot{align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;padding:34px 0 0}
+.hero-shot img{width:100%;height:auto;border-radius:18px 0 0 0;box-shadow:0 30px 70px -20px rgba(0,0,0,.6)}
+.hero-shot figcaption{color:var(--navy-muted);font-size:14.5px;font-weight:600}
+.hero-solo{grid-template-columns:minmax(0,1fr);min-height:0}
+.hero-solo .hero-txt{padding-right:clamp(26px,4.4vw,60px);max-width:900px}
+.hero-solo h1{max-width:18ch}
+.hero-solo .lead{max-width:58ch}
+
+/* Riešenia */
+.sol-c{padding:clamp(24px,3vw,38px);display:flex;flex-direction:column}
+.sol-c h3{font-size:clamp(23px,2.2vw,28px);letter-spacing:-.022em}
+.sol-c>p{margin-top:10px;color:var(--muted)}
+.sol-c.dark>p{color:var(--navy-muted)}
+.sol-c .ticks-l,.sol-c .ticks{margin:20px 0 26px;gap:12px}
+.sol-c .btn{margin-top:auto;align-self:flex-start}
+.dark .btn{background:var(--amber);color:#22190A}
+.sol-f{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;font-size:15px;color:var(--muted)}
+.svc-6{margin-top:18px;gap:14px}
+.svc-6 a{padding:20px 22px 22px;box-shadow:var(--shadow);border-radius:20px}
+.svc-6 b{font-size:17.5px}
+.svc-6 span{font-size:15px}
+.svc-6 em{font-size:14.5px;padding-top:10px}
+
+/* Ukážky práce na úvodnej stránke */
+.works{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:auto auto;gap:18px}
+.work{display:flex;flex-direction:column;overflow:hidden;text-decoration:none;transition:transform .15s,border-color .15s}
+.work:hover{transform:translateY(-2px);border-color:var(--ink)}
+.work-big{grid-row:span 2}
+.work img{width:100%;height:200px;object-fit:cover;object-position:left top;border-bottom:1px solid var(--line);background:#F5F7F8}
+.work-big img{height:auto;flex:1;min-height:320px}
+.work-t{display:block;padding:18px 22px 22px}
+.work-t b{display:block;font-size:19px;font-weight:700;letter-spacing:-.012em}
+.work-t span{display:block;font-size:15.5px;line-height:1.5;color:var(--muted);margin-top:4px}
+
+/* Postup bez štítkov „kto to robí“ */
+.flow-p li{padding-bottom:24px}
+
+/* O firme */
+.about{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);gap:clamp(24px,5vw,72px);align-items:center}
+.about p{font-size:18px;color:var(--muted);margin-top:16px;max-width:56ch}
+.facts-dl{padding:10px 26px}
+.facts-dl div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:14px;padding:14px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.5}
+.facts-dl div:first-child{border-top:0}
+.facts-dl dt{color:var(--muted)}
+.facts-dl dd{font-weight:600}
+
+/* Čo vyvíjame */
+.kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.kinds article{padding:26px 28px 28px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 18px}
+.kinds .ico{background:var(--amber-soft);color:var(--amber-ink);grid-row:span 2}
+.kinds h3{font-size:20px;align-self:center;min-height:44px;display:flex;align-items:center}
+.kinds p{color:var(--muted);font-size:16.5px}
+.clash-txt .btn{margin-top:28px}
+
+/* Stránka ukážok */
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow:hidden}
+.proj-i{background:var(--soft);display:flex;align-items:center;justify-content:center;padding:clamp(18px,2.6vw,36px)}
+.proj-i img{width:auto;max-width:100%;height:auto;max-height:560px;border-radius:14px;box-shadow:0 18px 44px -24px rgba(18,35,47,.45)}
+.proj.flip .proj-i{order:2}
+.proj-t{padding:clamp(24px,3.4vw,46px)}
+.proj-t h2{font-size:clamp(25px,2.5vw,33px)}
+.proj-t>p:not(.kicker){color:var(--muted);margin-top:14px}
+.proj-t>p b{color:var(--ink);font-weight:650}
+.proj.wide{grid-template-columns:minmax(0,1fr)}
+.proj.wide .proj-i img{max-height:none;width:100%}
+.proj.wide .proj-t{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(24px,4vw,60px)}
+.proj.wide .proj-t>*{grid-column:1}
+.proj.wide .ticks-l{grid-column:2;grid-row:1/span 5;margin-top:6px;align-content:start}
+#mfgi,#ai-asistent,#obaly{scroll-margin-top:0}
+
+/* Kontakt priamo */
+.direct{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:28px!important;padding-top:20px;border-top:1px solid var(--navy-line);font-weight:650}
+.direct a{color:var(--navy-ink);text-decoration-color:var(--amber)}
+
+@media (max-width:980px){
+  .hero-firma,.works,.about,.proj,.proj.wide .proj-t{grid-template-columns:minmax(0,1fr)}
+  .hero-firma .hero-txt{padding-right:26px;padding-bottom:0}
+  .hero-shot{padding:30px 0 0 26px}
+  .proj.flip .proj-i{order:0}
+  .proj.wide .ticks-l{grid-column:1;grid-row:auto;margin-top:22px}
+  .hero-solo .hero-txt{padding-bottom:34px}
+}
+@media (max-width:720px){
+  .kinds{grid-template-columns:minmax(0,1fr)}
+  .kinds article{padding:20px}
+  .hero-firma .hero-txt{padding-right:22px}
+  .hero-solo .hero-txt{padding:28px 22px 30px}
+  .hero-shot{padding-left:22px}
+  .work-big img{min-height:0;height:210px;flex:none}
+  .svc-6 a{padding:17px 18px 18px}
+  .facts-dl{padding:6px 18px}
+  .facts-dl div{grid-template-columns:minmax(0,1fr);gap:2px}
+  .about p{font-size:17px}
+}

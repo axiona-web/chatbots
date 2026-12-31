@@ -49,6 +49,9 @@ document.addEventListener('keydown', function(e){
   var n = document.querySelector('.nav-links.open');
   if(n && (e.key === 'Escape' || e.key === 'Esc')){ closeNav(); var b = document.querySelector('.nav-toggle'); if(b) b.focus(); }
 });
+// PONUKA „Riešenia“: zavrie sa klikom mimo alebo klávesom Esc (na stránkach s mf.js to rieši mf.js, dvojité zavretie neprekáža)
+document.addEventListener('click', function(e){ var d = document.querySelector('nav .nav-more[open]'); if(d && !d.contains(e.target)) d.open = false; });
+document.addEventListener('keydown', function(e){ var d = document.querySelector('nav .nav-more[open]'); if(d && e.key === 'Escape'){ d.open = false; d.querySelector('summary').focus(); } });
 document.addEventListener('click', function(e){
   var n = document.querySelector('.nav-links.open');
   if(n && !e.target.closest('nav')) closeNav();

@@ -954,7 +954,7 @@
     function done() {
       f.hidden = true;
       var s = $('#askSent'); s.hidden = false; s.focus();
-      track('generate_lead', { form: 'mfgi-dopyt' });
+      track('generate_lead', { form: f.dataset.zdroj || 'mfgi-dopyt' });
     }
     f.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -964,8 +964,8 @@
       err.hidden = true;
       var hp = $('#aHp');
       if ((hp && hp.value.trim()) || !LIVE) { done(); return; }            // robot alebo náhľad: nič sa neodosiela
-      var payload = { zdroj: 'Web' + (LANG === 'sk' ? '' : ' ' + LANG.toUpperCase()) + ' – MFGI jeden dopyt', meno: d.meno, firma: d.firma, email: d.email, telefon: d.telefon, web: '',
-                      sprava: 'MFGI, jeden dopyt na skúšku — ' + msg.value.trim(), cas: new Date().toLocaleString('sk-SK') };
+      var payload = { zdroj: f.dataset.zdroj || 'Web' + (LANG === 'sk' ? '' : ' ' + LANG.toUpperCase()) + ' – MFGI jeden dopyt', meno: d.meno, firma: d.firma, email: d.email, telefon: d.telefon, web: '',
+                      sprava: (f.dataset.pred || 'MFGI, jeden dopyt na skúšku') + ' — ' + msg.value.trim(), cas: new Date().toLocaleString('sk-SK') };
       btn.disabled = true; btn.textContent = I.sending;
       send(payload).then(function (ok) {                                   // úspech, len ak dopyt prijal e-mail alebo tabuľka
         if (ok) { done(); return; }
@@ -985,7 +985,7 @@
       document.addEventListener('click', function (e) { if (more.open && !more.contains(e.target)) more.open = false; });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && more.open) { more.open = false; $('summary', more).focus(); } });
     }
-    var bar = $('#mcta'), cta = $('.hero .cta'), ask = $('#dopyt');
+    var bar = $('#mcta'), cta = $('.hero .cta'), ask = $('#dopyt') || $('#kontakt');
     if (bar && cta && ask && 'IntersectionObserver' in window) {
       var seen = { cta: true, ask: false };
       var upd = function () { bar.classList.toggle('show', !seen.cta && !seen.ask); };
