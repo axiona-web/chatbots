@@ -109,7 +109,7 @@ Cenník (orientačne, fixná cena v ponuke):
 
 Automatizácia procesov realitných kancelárií: spracovanie nových dopytov a pridelenie maklérovi, prepojenie formulárov, CRM a e-mailov, follow-up, texty inzerátov a príspevkov s pomocou AI (finálnu podobu schvaľuje maklér), interné notifikácie a reporting.
 
-Pre členov únie: bezplatná 30-minútová konzultácia, základná analýza jedného vybraného procesu s písomným zhrnutím a 15 % zľava na zriadenie prvej implementácie (raz na kanceláriu, neplatí na mesačný paušál, audit ani licencie tretích strán). Zľava sa sčítava s uvítacím kreditom 100 €, napr. zriadenie balíka Profi 290 € vyjde na 146,50 € + 129 €/mes.
+Pre členov únie: bezplatná 30-minútová konzultácia, základná analýza jedného vybraného procesu s písomným zhrnutím a 15 % zľava na zriadenie prvej implementácie (raz na kanceláriu, neplatí na mesačný paušál, audit ani licencie tretích strán). Napr. zriadenie balíka Profi 290 € vyjde na 246,50 € + 129 €/mes.
 
 ## Platobné podmienky pre služby s paušálom
 
@@ -117,7 +117,6 @@ Pre členov únie: bezplatná 30-minútová konzultácia, základná analýza je
 - Bez viazanosti, službu je možné zrušiť ku koncu zaplateného mesiaca.
 - Paušál zahŕňa prevádzku, náklady na AI a hosting, podporu a drobné úpravy.
 - Ročný paušál zaplatený vopred = 2 mesiace zadarmo.
-- Uvítací kredit 100 € pre nových klientov pri zriadení od 290 € (Profi, automatizácie, weby, reporty), pri objednávke do 31. 12. 2026.
 - Ceny sú konečné, Axiona nie je platiteľom DPH.
 
 ## Firma a kontakt
