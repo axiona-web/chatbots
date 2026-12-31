@@ -1,0 +1,51 @@
+/* Axiona Group — hlavička (2026-12-31)
+   Jediný zdroj rozmerov a poradia hlavičky pre všetky stránky: úvod, MFGI, služby aj právne texty.
+   Poradie je všade: logo, menu, jazyk, svetlý/tmavý režim, tlačidlo, hamburger. Načíta sa ako posledný. */
+:root{--h-card:#FFFFFF;--h-soft:#EAEFF2;--h-ink:#12232F;--h-muted:#51626E;--h-line:#DCE3E8;--h-amber:#F2B544;--h-cta:#F8E7C0;--h-cta-ink:#4A3506}
+:root[data-theme=dark]{--h-card:#131F28;--h-soft:#192833;--h-ink:#EAEFF2;--h-muted:#A3B3BE;--h-line:#26363F;--h-cta:#3B2F14;--h-cta-ink:#F6DFA6}
+
+:root body nav{gap:26px}
+html body nav .nav-links{gap:26px;margin-left:auto}
+html body nav .nav-links a,html body nav .nav-more summary{font-size:15.5px;font-weight:600;line-height:1.55;letter-spacing:0;color:var(--h-ink);padding:6px 0;border-bottom:2px solid transparent;white-space:nowrap;text-decoration:none}
+html body nav .nav-links a:hover,html body nav .nav-links a[aria-current],html body nav .nav-more summary:hover,html body nav .nav-more[open] summary{border-bottom-color:var(--h-amber)}
+html body nav .nav-drop{background:var(--h-card);border-color:var(--h-line)}
+html body nav .nav-links .nav-drop a{padding:10px 14px;border:0;border-radius:11px}
+html body nav .nav-links .nav-drop a:hover,html body nav .nav-links .nav-drop a[aria-current]{background:var(--h-soft)}
+
+html body nav .nav-end{display:flex;align-items:center;gap:12px;margin:0}
+html body nav .lang-switch{display:flex;gap:2px;padding:0;border:0}
+html body nav .lang-switch a{font-size:13px;font-weight:700;line-height:1.55;letter-spacing:0;padding:6px 8px;border-radius:999px;color:var(--h-muted);background:none}
+html body nav .lang-switch a[aria-current]{color:var(--h-ink);background:var(--h-soft)}
+html body nav .theme-toggle{display:grid;place-items:center;width:42px;height:42px;margin:0;border:0;border-radius:50%;background:var(--h-soft);color:var(--h-ink)}
+html body nav .nav-end .btn,html body nav .nav-end .nav-cta,html body nav .nav-end .nav-back{display:inline-flex;align-items:center;justify-content:center;margin:0;padding:10px 17px;border-radius:999px;font-size:14.5px;font-weight:650;line-height:1.5;background:var(--h-cta);color:var(--h-cta-ink);box-shadow:none;white-space:nowrap;text-decoration:none;opacity:1}
+
+@media (min-width:1025px) and (max-width:1200px){
+  :root body nav{gap:18px}
+  html body nav .nav-links{gap:18px}
+  html body nav .nav-links a,html body nav .nav-more summary{font-size:15px}
+}
+@media (min-width:1025px){
+  html body nav .nav-links{display:flex;position:static}
+  html body nav .nav-toggle{display:none}
+}
+@media (max-width:1024px){
+  :root body nav{gap:12px}
+  html body nav .nav-end{margin-left:auto}
+  html body nav .nav-toggle{display:block;flex:none;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:50%;background:var(--h-soft);color:var(--h-ink);font-size:18px;line-height:1}
+  html body nav .nav-links{display:none;position:absolute;left:14px;right:14px;top:calc(100% + 4px);flex-direction:column;gap:0;margin:0;padding:8px 20px;background:var(--h-card);border:1px solid var(--h-line);border-radius:20px;box-shadow:0 14px 34px -18px rgba(18,35,47,.35);max-height:calc(100vh - 160px);overflow-y:auto}
+  html body .top nav .nav-links{left:-10px;right:-10px}
+  html body nav .nav-links.open{display:flex;max-height:calc(100vh - 160px);padding:8px 20px}
+  html body nav .nav-links a,html body nav .nav-more summary{font-size:17px;padding:14px 0;border-bottom:1px solid var(--h-line)}
+  html body nav .nav-more summary{justify-content:space-between}
+  html body nav .nav-links a:last-child{border-bottom:0}
+  html body nav .nav-drop{position:static;min-width:0;border:0;box-shadow:none;padding:6px 0 10px;background:transparent}
+  html body nav .nav-links .nav-drop a{font-size:16px;padding:10px 12px;border:0;color:var(--h-ink)}
+}
+@media (max-width:720px){
+  html body .top nav .nav-links{left:0;right:0}
+  html body nav .lang-switch,html body nav .nav-end .btn,html body nav .nav-end .nav-cta{display:none}
+}
+/* úzky mobil: „Späť“ na právnych stránkach len ako šípka (kreslí ju skin.css), text ostáva pre čítačky */
+@media (max-width:480px){
+  html body nav .nav-end .nav-back{display:inline-block;width:42px;height:42px;padding:0;font-size:0}
+}

@@ -244,3 +244,6 @@ html .highlight-box{border-radius:16px;background:var(--dark3);border-color:tran
 @media (prefers-reduced-motion:reduce){
   html *,html *::before,html *::after{transition:none !important;animation:none !important}
 }
+
+/* tablet: štyri kroky po dvoch, aby slová nevyčnievali cez okraj */
+@media (min-width:721px) and (max-width:900px){html .need-grid{grid-template-columns:repeat(2,minmax(0,1fr))}html .contact-grid{grid-template-columns:minmax(0,1fr);gap:36px}}
