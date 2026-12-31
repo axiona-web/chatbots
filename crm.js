@@ -44,7 +44,7 @@
       deals: [
         ['Window replacement, family house', 'Jana V.', 'Levoča', 'web', 4200, 0, 0, 'Call'],
         ['Front door', 'Martin K.', 'Poprad', 'email', 1350, 0, 0, 'Ask for dimensions'],
-        ['Flat windows, 3 pcs', 'Eva S.', 'Košice', 'phone', 1900, 1, 1, 'Arrange a site survey'],
+        ['Windows for a flat, 3 pcs', 'Eva S.', 'Košice', 'phone', 1900, 1, 1, 'Arrange a site survey'],
         ['Balcony door set', 'Tomáš B.', 'Prešov', 'bot', 1650, 1, 2, 'Site survey'],
         ['Office blinds', 'Lucia M.', 'Spišská Nová Ves', 'web', 2800, 1, 4, 'Send samples'],
         ['Windows, apartment block', 'Building manager', 'Kežmarok', 'email', 18600, 2, -1, 'Follow up on the quote'],
