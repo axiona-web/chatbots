@@ -1,0 +1,92 @@
+{
+ "segments": {
+  "Vývoj softvéru na mieru pre firmy | Axiona Group": "Individuelle Softwareentwicklung | Axiona Group",
+  "Vývoj softvéru na mieru: interné aplikácie, čítanie dokumentov pomocou AI, prepojenia ERP, CRM a tabuliek, nástroje na web. Pevná cena dohodnutá vopred.": "Individuelle Softwareentwicklung: interne Anwendungen, Dokumentenerfassung mit KI, Anbindung von ERP, CRM und Tabellen, Webtools. Festpreis, vorab vereinbart.",
+  "Vývoj softvéru na mieru pre firmy": "Individuelle Softwareentwicklung für Unternehmen",
+  "Interné aplikácie, čítanie dokumentov pomocou AI a prepojenia systémov. Pevná cena dohodnutá vopred.": "Interne Anwendungen, Dokumentenerfassung mit KI und Systemanbindungen. Festpreis, vorab vereinbart.",
+  "Vývoj softvéru": "Softwareentwicklung",
+  "Interné aplikácie, spracovanie dokumentov pomocou AI, prepojenia systémov a nástroje na web pre malé a stredné firmy.": "Interne Anwendungen, Dokumentenverarbeitung mit KI, Systemanbindungen und Webtools für kleine und mittlere Unternehmen.",
+  "Koľko stojí softvér na mieru?": "Was kostet individuelle Software?",
+  "Závisí od rozsahu, preto najprv prejdeme zadanie. Potom dostanete písomný návrh s pevnou cenou a rozdelením na etapy. Bez vášho súhlasu sa cena nemení.": "Das hängt vom Umfang ab, deshalb gehen wir zuerst Ihre Anforderungen durch. Danach erhalten Sie ein schriftliches Angebot mit Festpreis, aufgeteilt in Etappen. Ohne Ihre Zustimmung ändert sich der Preis nicht.",
+  "Ako dlho to trvá?": "Wie lange dauert es?",
+  "Jednoduchá automatizácia je hotová do 5 pracovných dní. Pri aplikácii uvedieme termín prvej verzie aj celého riešenia v návrhu.": "Eine einfache Automatisierung ist innerhalb von 5 Werktagen fertig. Bei einer Anwendung nennt das Angebot den Termin der ersten Version und der gesamten Lösung.",
+  "Komu bude softvér patriť?": "Wem gehört die Software?",
+  "Rozsah práv k riešeniu dohodneme v zmluve ešte pred začiatkom vývoja. Vaše údaje sú vždy vaše.": "Den Umfang der Rechte an der Lösung vereinbaren wir vertraglich, bevor die Entwicklung beginnt. Ihre Daten gehören immer Ihnen.",
+  "Čo ak nemáme presné zadanie?": "Was, wenn wir keine genauen Anforderungen haben?",
+  "To je bežné. Ukážte nám, ako to robíte dnes, napríklad tabuľku, e-mail alebo formulár, a zadanie spíšeme spolu.": "Das ist normal. Zeigen Sie uns, wie Sie es heute machen, zum Beispiel anhand einer Tabelle, einer E-Mail oder eines Formulars, und wir schreiben die Anforderungen gemeinsam auf.",
+  "Kto sa postará o softvér po spustení?": "Wer kümmert sich nach dem Start um die Software?",
+  "My. Prevádzku, aktualizácie a úpravy dohodneme ako mesačnú podporu, ktorá nemá viazanosť.": "Wir. Betrieb, Updates und Anpassungen vereinbaren wir als monatlichen Support ohne Mindestlaufzeit.",
+  "<a href=\"/vyvoj-softveru/\" aria-current=\"page\">Softvér na mieru</a>\n      <a href=\"/automatizacie/\">Automatizácie</a>\n      <a href=\"/ai-chatboty/\">AI asistent na web</a>\n      <a href=\"/weby/\">Weby</a>\n      <a href=\"/data-reporty/\">Dáta a reporty</a>\n      <a href=\"/audity/\">Audit webu a e-shopu</a>\n      <a href=\"/mfgi/\">Pre kovovýroby (MFGI)</a>": "<a href=\"/vyvoj-softveru/\" aria-current=\"page\">Individuelle Software</a>\n      <a href=\"/automatizacie/\">Automatisierung</a>\n      <a href=\"/ai-chatboty/\">KI-Assistent für die Website</a>\n      <a href=\"/weby/\">Websites</a>\n      <a href=\"/data-reporty/\">Daten und Reports</a>\n      <a href=\"/audity/\">Audit für Website und Onlineshop</a>\n      <a href=\"/mfgi/\">Für Blechbearbeiter (MFGI)</a>",
+  "Softvér, ktorý sedí <span>na vašu prácu.</span>": "Software, die zu <span>Ihrer Arbeit passt.</span>",
+  "Postavíme aplikáciu alebo prepojenie presne na to, čo dnes robíte ručne v tabuľkách, e-mailoch a dokumentoch. Rozsah, termín aj cenu poznáte vopred.": "Wir bauen eine Anwendung oder Anbindung genau für das, was Sie heute von Hand in Tabellen, E-Mails und Dokumenten erledigen. Umfang, Termin und Preis kennen Sie im Voraus.",
+  "<a class=\"btn btn-big\" href=\"#kontakt\" data-cta=\"softver-konzultacia\">Prebrať zadanie": "<a class=\"btn btn-big\" href=\"#kontakt\" data-cta=\"softver-konzultacia\">Anforderungen besprechen",
+  "</a>\n        <a class=\"link\" href=\"/ukazky-prace/\">Pozrieť ukážky práce</a>": "</a>\n        <a class=\"link\" href=\"/ukazky-prace/\">Arbeitsproben ansehen</a>",
+  "Čo vyvíjame": "Was wir entwickeln",
+  "Jednotlivé časti sa dajú spojiť do jedného riešenia alebo začať len jednou z nich.": "Die einzelnen Teile lassen sich zu einer Lösung verbinden, oder Sie beginnen nur mit einem davon.",
+  "Interné aplikácie": "Interne Anwendungen",
+  "Cenové ponuky, výpočty, evidencia, schvaľovanie, prehľad zákaziek. Beží v prehliadači, s prístupmi podľa toho, čo kto robí.": "Angebote, Berechnungen, Verwaltung, Freigaben, Auftragsübersicht. Läuft im Browser, mit Zugriffsrechten je nach Aufgabe.",
+  "Čítanie dokumentov pomocou AI": "Dokumentenerfassung mit KI",
+  "E-maily, Excel, PDF, skeny aj technické výkresy. Pri každom údaji vidíte, odkiaľ je, a chýbajúci údaj je označený.": "E-Mails, Excel, PDF, Scans und technische Zeichnungen. Bei jedem Wert sehen Sie, woher er stammt, und fehlende Werte sind markiert.",
+  "Prepojenia systémov": "Systemanbindungen",
+  "Údaje medzi ERP, CRM, fakturáciou, tabuľkami a webom. Podľa možností programu cez jeho rozhranie alebo súborom na import.": "Daten zwischen ERP, CRM, Rechnungsprogramm, Tabellen und Website. Je nach Programm über dessen Schnittstelle oder per Importdatei.",
+  "Nástroje na web": "Webtools",
+  "Kalkulačky, konfigurátory a dopytové formuláre, z ktorých vám príde úplné zadanie, nie len telefónne číslo.": "Rechner, Konfiguratoren und Anfrageformulare, die Ihnen vollständige Anforderungen liefern und nicht nur eine Telefonnummer.",
+  "Obrazovka kontroly dielu v MFGI: hrúbka 5 mm podľa PDF výkresu a 6 mm podľa DXF, systém žiada rozhodnutie.": "Bildschirm der Teileprüfung in MFGI: Dicke 5 mm laut PDF-Zeichnung und 6 mm laut DXF, das System verlangt eine Entscheidung.",
+  "Skutočná obrazovka nášho softvéru, vymyslený diel.": "Echter Bildschirm unserer Software mit einem erfundenen Teil (Oberfläche auf Slowakisch).",
+  "Príklad: cenová ponuka z výkresu": "Beispiel: ein Angebot aus einer Zeichnung",
+  "V kovovýrobách trávia kalkulanti veľa času tým, že z e-mailov a výkresov prepisujú údaje do kalkulácie. Vyvinuli sme preto softvér, ktorý to urobí za nich.": "In der Blechbearbeitung verbringen Kalkulatoren viel Zeit damit, Daten aus E-Mails und Zeichnungen in die Kalkulation zu übertragen. Deshalb haben wir eine Software entwickelt, die ihnen das abnimmt.",
+  "<b>Vstup:</b> e-mail, Excel, PDF, sken, DXF, DWG a STEP": "<b>Eingabe:</b> E-Mail, Excel, PDF, Scan, DXF, DWG und STEP",
+  "<b>Výpočet:</b> dĺžka rezu, ohyby, čas a cena podľa sadzieb firmy": "<b>Berechnung:</b> Schnittlänge, Biegungen, Zeit und Preis nach den Sätzen des Betriebs",
+  "<b>Kontrola:</b> pri rozpore v podkladoch rozhodne technológ": "<b>Prüfung:</b> bei Widersprüchen in den Unterlagen entscheidet die Arbeitsvorbereitung",
+  "<b>Výstup:</b> ponuka v PDF a export v tvare ERP": "<b>Ausgabe:</b> Angebot als PDF und Export im ERP-Format",
+  "<a class=\"btn\" href=\"/mfgi/\">Pozrieť softvér MFGI": "<a class=\"btn\" href=\"/mfgi/\">MFGI-Software ansehen",
+  "Kedy má vlastný softvér zmysel": "Wann eigene Software sinnvoll ist",
+  "Ak existuje hotový program, ktorý vám stačí, povieme vám to.": "Wenn eine fertige Software für Sie ausreicht, sagen wir Ihnen das.",
+  "Oplatí sa, ak": "Es lohnt sich, wenn",
+  "rovnaké údaje prepisujete z miesta na miesto každý deň,": "Sie dieselben Daten jeden Tag von einer Stelle zur anderen übertragen,",
+  "dôležitý výpočet drží jedna tabuľka a jeden človek,": "eine wichtige Berechnung an einer Tabelle und einer Person hängt,",
+  "hotové programy robia veľa vecí, ale nie tú vašu,": "fertige Programme vieles können, nur nicht das, was Sie brauchen,",
+  "odpoveď zákazníkovi čaká, lebo treba pozbierať podklady.": "Kunden auf eine Antwort warten, weil erst Unterlagen zusammengesucht werden müssen.",
+  "Neoplatí sa, ak": "Es lohnt sich nicht, wenn",
+  "to vyrieši hotový program alebo jednoduchá automatizácia,": "eine fertige Software oder eine einfache Automatisierung genügt,",
+  "hľadáte náhradu celého ERP alebo účtovníctva, tie nevyvíjame,": "Sie ein ganzes ERP oder eine Buchhaltungssoftware ersetzen möchten; solche Systeme entwickeln wir nicht,",
+  "postup sa ešte každý týždeň mení a nie je čo ustáliť.": "sich der Ablauf noch jede Woche ändert und es nichts Festes gibt, worauf man aufbauen kann.",
+  "Ako vývoj prebieha": "So läuft die Entwicklung ab",
+  "Po etapách. Po každej vidíte funkčný výsledok a rozhodnete, či pokračujeme.": "In Etappen. Nach jeder sehen Sie ein funktionierendes Ergebnis und entscheiden, ob es weitergeht.",
+  "Rozbor práce": "Ablaufanalyse",
+  "Ukážete nám, ako to robíte dnes, a pár skutočných podkladov.": "Sie zeigen uns, wie Sie es heute machen, und dazu einige echte Unterlagen.",
+  "Návrh": "Angebot",
+  "Popis riešenia, etapy, termín a pevná cena. Písomne.": "Beschreibung der Lösung, Etappen, Termin und Festpreis. Schriftlich.",
+  "Funkčné jadro, ktoré skúšate na vlastných údajoch.": "Ein funktionierender Kern, den Sie mit eigenen Daten testen.",
+  "Prístupy, zálohy, prepojenia a zaškolenie.": "Zugänge, Backups, Anbindungen und Schulung.",
+  "Podpora a rozvoj": "Support und Ausbau",
+  "Opravy, aktualizácie a ďalšie funkcie podľa potreby.": "Fehlerbehebung, Updates und weitere Funktionen nach Bedarf.",
+  "Časté otázky o vývoji": "Häufige Fragen zur Entwicklung",
+  "Ukážte nám, čo dnes robíte ručne": "Zeigen Sie uns, was Sie heute von Hand machen",
+  "Stačí popísať postup vlastnými slovami. Technické zadanie nepotrebujete.": "Es genügt, den Ablauf mit eigenen Worten zu beschreiben. Ein technisches Pflichtenheft brauchen Sie nicht.",
+  "Po rozbore dostanete návrh s etapami a pevnou cenou.": "Nach der Analyse erhalten Sie ein Angebot mit Etappen und Festpreis.",
+  "<span>Čo chcete vyriešiť a v akých programoch to robíte dnes <small>nepovinné</small></span>": "<span>Was möchten Sie lösen und mit welchen Programmen arbeiten Sie heute? <small>optional</small></span>",
+  "<a class=\"btn\" href=\"#kontakt\" data-cta=\"mobil\">Prebrať zadanie</a>": "<a class=\"btn\" href=\"#kontakt\" data-cta=\"mobil\">Anforderungen besprechen</a>"
+ },
+ "remove": [
+  "        <li><a href=\"/reality/\">Pre realitné kancelárie</a></li>\n"
+ ],
+ "replace": [
+  [
+   "data-zdroj=\"Web – vývoj softvéru\"",
+   "data-zdroj=\"Web DE – vývoj softvéru\""
+  ],
+  [
+   ">0902 087 495<",
+   ">+421 902 087 495<"
+  ],
+  [
+   "\"item\": \"https://axiona-group.sk/\"",
+   "\"item\": \"https://axiona-group.sk/de/\""
+  ],
+  [
+   "<li><a href=\"/cookies.html\">Cookies</a></li>",
+   "<li><a href=\"/cookies.html\">Cookies</a></li>\n        <li><a href=\"/de/impressum.html\">Impressum</a></li>"
+  ]
+ ]
+}

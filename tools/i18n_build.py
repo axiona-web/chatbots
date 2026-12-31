@@ -10,7 +10,10 @@ Príkazy (z koreňa repozitára):
   python3 tools/i18n_build.py build             # zostaví všetky EN/DE stránky + prepínač a hreflang v SK + sitemap.xml
   python3 tools/i18n_build.py build weby        # len jednu stránku
 Build zlyhá, ak niektorý text nemá preklad — preto zmena v SK texte nikdy neostane potichu nepreložená.
-Ručne sa udržiavajú: domovská stránka (index.html, en/index.html, de/index.html) a de/impressum.html.
+Ručne sa udržiavajú: MFGI (mfgi/, en/mfgi/, de/mfgi/) a de/impressum.html.
+POZOR: slovníky starších podstránok (ai-chatboty, weby, automatizacie, data-reporty, audity) sú pozadu za ich dizajnom
+z 11/2026, tie sa v EN/DE upravujú priamo. Build spúšťaj po stránkach: build home / vyvoj-softveru / ukazky-prace.
+Samotnú mapu stránok zostaví: python3 tools/i18n_build.py sitemap
 Po každej zmene spusti aj kontrolu: python3 tools/i18n_check.py a agenta prekladovy-korektor.
 """
 from __future__ import annotations
@@ -29,7 +32,10 @@ SWITCH_LABEL = {"sk": "Jazyk", "en": "Language", "de": "Sprache"}
 
 # URL podľa jazyka; None = stránka v jazyku neexistuje (prepínač vedie na domovskú stránku jazyka)
 PAGES = {
-    "home":          {"sk": "/", "en": "/en/", "de": "/de/", "manual": True},
+    "home":          {"sk": "/", "en": "/en/", "de": "/de/"},
+    "vyvoj-softveru": {"sk": "/vyvoj-softveru/", "en": "/en/software-development/", "de": "/de/softwareentwicklung/"},
+    "ukazky-prace":  {"sk": "/ukazky-prace/", "en": "/en/our-work/", "de": "/de/arbeitsproben/"},
+    "mfgi":          {"sk": "/mfgi/", "en": "/en/mfgi/", "de": "/de/mfgi/", "manual": True},
     "ai-chatboty":   {"sk": "/ai-chatboty/", "en": "/en/ai-chatbots/", "de": "/de/ki-chatbots/"},
     "weby":          {"sk": "/weby/", "en": "/en/websites/", "de": "/de/webseiten/"},
     "automatizacie": {"sk": "/automatizacie/", "en": "/en/automation/", "de": "/de/automatisierung/"},
@@ -222,10 +228,7 @@ def switcher(key: str, lang: str) -> str:
 
 
 def versions(html: str) -> str:
-    html = re.sub(r"/theme\.css\?v=\w+", "/theme.css?v=6", html)
-    html = re.sub(r"/theme\.js\?v=\w+", "/theme.js?v=2", html)
-    html = re.sub(r"/site\.css\?v=\w+", "/site.css?v=20261030", html)
-    return re.sub(r"/site\.js\?v=\w+", "/site.js?v=20261028", html)
+    return html  # verzie súborov preberá EN/DE zo slovenského originálu
 
 
 def add_lang_chrome(html: str, key: str, lang: str) -> str:
@@ -247,7 +250,7 @@ def relink(html: str, lang: str) -> str:
     pairs = sorted(((p["sk"], p[lang]) for p in PAGES.values() if p.get(lang) and p["sk"] != "/"), key=lambda x: -len(x[0]))
     for sk, tr in pairs:
         html = re.sub(rf'(href=["\']){re.escape(sk)}', rf"\g<1>{tr}", html)
-        html = html.replace(f'"{SITE}{sk}"', f'"{SITE}{tr}"').replace(f"location.href='{sk}'", f"location.href='{tr}'")
+        html = html.replace(f'"{SITE}{sk}"', f'"{SITE}{tr}"').replace(f'"{SITE}{sk}#', f'"{SITE}{tr}#').replace(f"location.href='{sk}'", f"location.href='{tr}'")
     html = re.sub(r'href="/#', f'href="/{lang}/#', html)
     html = re.sub(r'href="(?:/|index\.html)"', f'href="/{lang}/"', html)  # logo a „späť na web“
     return html
@@ -266,7 +269,7 @@ def localize_head(html: str, key: str, lang: str) -> str:
 
 
 # ---------- sitemap.xml ----------
-SITEMAP_PAGES = ["home", "ai-chatboty", "weby", "automatizacie", "data-reporty", "audity"]
+SITEMAP_PAGES = ["home", "vyvoj-softveru", "ukazky-prace", "mfgi", "ai-chatboty", "weby", "automatizacie", "data-reporty", "audity"]
 SITEMAP_SK_ONLY = ["/reality/"]  # stránky len po slovensky
 
 
@@ -337,6 +340,10 @@ def build_one(key: str) -> list[str]:
 def main(argv: list[str]) -> int:
     if len(argv) >= 3 and argv[0] == "extract":
         extract(argv[1], argv[2])
+        return 0
+    if argv and argv[0] == "sitemap":
+        sitemap()
+        print("zostavené: sitemap.xml")
         return 0
     if argv and argv[0] == "build":
         keys = argv[1:] or [k for k, v in PAGES.items() if not v.get("manual")]

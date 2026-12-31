@@ -1,0 +1,78 @@
+{
+ "segments": {
+  "Ukážky práce: softvér, AI asistent a nástroje | Axiona Group": "Arbeitsproben: Software, KI-Assistent, Tools | Axiona Group",
+  "Čo sme postavili: softvér na cenové ponuky z výkresov, AI asistent na web a obaly-check pre e-shopy. Všetko si môžete hneď vyskúšať.": "Was wir gebaut haben: Software für Angebote aus Zeichnungen, KI-Assistent für die Website und Verpackungs-Check für Onlineshops. Alles sofort zum Ausprobieren.",
+  "Ukážky práce | Axiona Group": "Arbeitsproben | Axiona Group",
+  "Softvér na cenové ponuky, AI asistent na web a obaly-check. Všetko si môžete hneď vyskúšať.": "Angebotssoftware, KI-Assistent für die Website und Verpackungs-Check für Onlineshops. Alles sofort zum Ausprobieren.",
+  "Ukážky práce": "Arbeitsproben",
+  "Ukážky práce Axiona Group": "Arbeitsproben der Axiona Group",
+  "<a href=\"/ukazky-prace/\" aria-current=\"page\">Ukážky práce</a>\n    <a href=\"/#ako-pracujeme\">Ako pracujeme</a>\n    <a href=\"/#o-firme\">O firme</a>": "<a href=\"/ukazky-prace/\" aria-current=\"page\">Arbeitsproben</a>\n    <a href=\"/#ako-pracujeme\">So arbeiten wir</a>\n    <a href=\"/#o-firme\">Über uns</a>",
+  "<a class=\"btn btn-soft btn-sm\" href=\"/#kontakt\" data-cta=\"hlavicka\">Nezáväzná konzultácia</a>": "<a class=\"btn btn-soft btn-sm\" href=\"/#kontakt\" data-cta=\"hlavicka\">Kostenlose Beratung</a>",
+  "Riešenia, ktoré si <span>môžete vyskúšať.</span>": "Lösungen, die Sie <span>ausprobieren können.</span>",
+  "Naše vlastné riešenia, ktoré bežia priamo na tomto webe. Projekty klientov tu pribudnú vždy až s ich súhlasom.": "Unsere eigenen Lösungen, die direkt auf dieser Website laufen. Kundenprojekte kommen nur mit Zustimmung der Kunden dazu.",
+  "<a class=\"link\" href=\"#mfgi\">Cenové ponuky z výkresov</a>\n        <a class=\"link\" href=\"#ai-asistent\">AI asistent na web</a>\n        <a class=\"link\" href=\"#obaly\">Kontrola obalov pre e-shopy</a>": "<a class=\"link\" href=\"#mfgi\">Angebote aus Zeichnungen</a>\n        <a class=\"link\" href=\"#ai-asistent\">KI-Assistent für die Website</a>\n        <a class=\"link\" href=\"#obaly\">Verpackungs-Check für Onlineshops</a>",
+  "Softvér MFGI pre kovovýroby": "MFGI-Software für Blechbearbeiter",
+  "Cenové ponuky z výkresov": "Angebote aus Zeichnungen",
+  "<b>Problém.</b> Dopyt príde e-mailom s výkresmi a niekto musí všetko ručne prepísať, premerať a spočítať.": "<b>Problem.</b> Eine Anfrage kommt per E-Mail mit Zeichnungen, und jemand muss alles von Hand abtippen, ausmessen und berechnen.",
+  "<b>Riešenie.</b> Softvér podklady prečíta, zmeria rez a ohyby a spočíta cenu podľa sadzieb firmy. Kalkulant ponuku skontroluje a schváli.": "<b>Lösung.</b> Die Software liest die Unterlagen, misst Schnitt und Biegungen und berechnet den Preis nach den Sätzen des Betriebs. Der Kalkulator prüft das Angebot und gibt es frei.",
+  "Číta e-mail, Excel, PDF, sken, DXF, DWG a STEP": "Liest E-Mail, Excel, PDF, Scan, DXF, DWG und STEP",
+  "Pri každom údaji ukáže, odkiaľ je": "Zeigt bei jedem Wert, woher er stammt",
+  "Cenu počíta pevný výpočet, nie AI": "Den Preis berechnet eine feste Formel, nicht die KI",
+  "Nasadenie do 1 týždňa od dodania podkladov": "Einführung innerhalb einer Woche ab Lieferung der Unterlagen",
+  "<a class=\"btn\" href=\"/mfgi/#ukazka\">Vyskúšať na výkrese": "<a class=\"btn\" href=\"/mfgi/#ukazka\">An einer Zeichnung testen",
+  "</a><a class=\"link\" href=\"/mfgi/#cennik\">Cenník</a>": "</a><a class=\"link\" href=\"/mfgi/#cennik\">Preise</a>",
+  "AI a automatizácia": "KI und Automatisierung",
+  "AI asistent na web": "KI-Assistent für die Website",
+  "<b>Problém.</b> Ľudia sa pýtajú večer a cez víkend, keď vo firme nikto nie je.": "<b>Problem.</b> Menschen stellen Fragen abends und am Wochenende, wenn niemand im Büro ist.",
+  "<b>Riešenie.</b> Asistent odpovedá z podkladov firmy, zistí, o čo má návštevník záujem, a kontakt pošle do e-mailu a do tabuľky.": "<b>Lösung.</b> Der Assistent antwortet anhand der Unterlagen Ihres Unternehmens, findet heraus, wofür sich der Besucher interessiert, und sendet den Kontakt per E-Mail und in eine Tabelle.",
+  "Traja asistenti na vyskúšanie: realitka, financie a podpora": "Drei Assistenten zum Ausprobieren: Immobilien, Finanzen und Support",
+  "Vloží sa na web jedným skriptom": "Mit einem einzigen Skript in die Website eingebunden",
+  "Keď odpoveď nepozná, vypýta si kontakt": "Kennt er die Antwort nicht, bittet er um Kontaktdaten",
+  "<a class=\"btn\" href=\"/ai-chatboty/#demo\">Porozprávať sa s asistentom": "<a class=\"btn\" href=\"/ai-chatboty/#demo\">Mit dem Assistenten sprechen",
+  "</a><a class=\"link\" href=\"/ai-chatboty/#cennik\">Cenník</a>": "</a><a class=\"link\" href=\"/ai-chatboty/#cennik\">Preise</a>",
+  "Nástroj na web": "Webtool",
+  "Obaly-check pre e-shopy": "Obaly-check für Onlineshops",
+  "<b>Problém.</b> E-shop posiela balíky do viacerých krajín EÚ a nevie, kde má povinnosti k obalom.": "<b>Problem.</b> Ein Onlineshop liefert in mehrere EU-Länder und weiß nicht, wo er Verpackungspflichten hat.",
+  "<b>Riešenie.</b> Krátky dotazník z troch odpovedí ukáže, ktoré krajiny treba preveriť, a záujemcovi pripraví rozpis.": "<b>Lösung.</b> Ein kurzer Fragebogen mit drei Fragen zeigt, welche Länder zu prüfen sind, und bereitet Interessenten eine Aufstellung vor.",
+  "Výsledok hneď na obrazovke, bez registrácie": "Ergebnis sofort auf dem Bildschirm, ohne Registrierung",
+  "Orientačný prehľad, nie právne stanovisko": "Unverbindliche Übersicht, keine Rechtsauskunft",
+  "Dopyt príde aj s odpoveďami, takže netreba volať späť": "Die Anfrage kommt samt Antworten an, Rückfragen per Telefon entfallen",
+  "<a class=\"btn\" href=\"/obaly-check/\">Spustiť kontrolu": "<a class=\"btn\" href=\"/obaly-check/\">Check starten (auf Slowakisch)",
+  "</a><a class=\"link\" href=\"/audity/\">Audit e-shopu</a>": "</a><a class=\"link\" href=\"/audity/\">Onlineshop-Audit</a>",
+  "Chcete niečo podobné?": "Möchten Sie etwas Ähnliches?",
+  "Napíšte, čo by to malo robiť u vás. Povieme vám, čo sa dá použiť hotové a čo treba vyvinúť.": "Schreiben Sie uns, was es bei Ihnen leisten soll. Wir sagen Ihnen, was sich fertig einsetzen lässt und was entwickelt werden muss."
+ },
+ "remove": [
+  "        <li><a href=\"/reality/\">Pre realitné kancelárie</a></li>\n"
+ ],
+ "replace": [
+  [
+   "data-zdroj=\"Web – ukážky práce\"",
+   "data-zdroj=\"Web DE – ukážky práce\""
+  ],
+  [
+   "href=\"/obaly-check/\"",
+   "href=\"/obaly-check/\" hreflang=\"sk\""
+  ],
+  [
+   "/img/ukazka-mfgi-cela.webp",
+   "/img/ukazka-mfgi-cela-de.webp"
+  ],
+  [
+   "/img/ukazka-ai-asistent.webp",
+   "/img/ukazka-ai-asistent-de.webp"
+  ],
+  [
+   ">0902 087 495<",
+   ">+421 902 087 495<"
+  ],
+  [
+   "\"item\": \"https://axiona-group.sk/\"",
+   "\"item\": \"https://axiona-group.sk/de/\""
+  ],
+  [
+   "<li><a href=\"/cookies.html\">Cookies</a></li>",
+   "<li><a href=\"/cookies.html\">Cookies</a></li>\n        <li><a href=\"/de/impressum.html\">Impressum</a></li>"
+  ]
+ ]
+}
