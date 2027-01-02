@@ -259,3 +259,4 @@ html .refs .ref-link:hover{transform:translateY(-2px)}
 @media (max-width:760px){.refs{grid-template-columns:minmax(0,1fr)}}
 
 html .not-for a{color:var(--accent-text,var(--accent));font-weight:650}
+html .refs div.ref-link:hover{transform:none}
