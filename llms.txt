@@ -17,7 +17,7 @@ Sľuby zákazníkom:
 - [Referencie a ukážky](https://axiona-group.sk/ukazky-prace/): projekty z praxe, k tomu CRM na dopyty, AI asistent na web a obaly-check na vyskúšanie
 - [Ukážka CRM na dopyty a zákazky](https://axiona-group.sk/ukazky-prace/crm/): fázy od dopytu po objednávku, úlohy na dnes, automatické pripomienky; vymyslené údaje
 
-## Projekty z praxe (zverejnené so súhlasom)
+## Projekty z praxe
 
 - Pilotná prevádzka MFGI v slovenskej kovovýrobe (firma neuvedená menom): v pilote sa príprava cenovej ponuky skrátila o 90 %. Je to výsledok jedného pilotu, nie prísľub pre každú firmu.
 - [Poistka pod Lupou](https://poistkapodlupou.sk/): web pre poistenie a financie, kde AI prečíta nahranú poistnú zmluvu, s porovnaním zmlúv a kalkulačkami.
