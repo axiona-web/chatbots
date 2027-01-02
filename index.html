@@ -7,7 +7,7 @@
 (function(){var h=location.hash.slice(1);if({ukazka:1,postup:1,cennik:1,otazky:1,dopyt:1,navratnost:1,pravidla:1,"pre-koho":1,riesite:1,kniznica:1,cita:1,rozpor:1}[h])location.replace("/mfgi/#"+h)})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#F5F7F8">
+<meta name="theme-color" content="#EEF0EC">
 <title>Axiona Group | Digitálny partner a vývoj softvéru</title>
 <meta name="description" content="Digitálny partner a vývoj softvéru pre malé a stredné firmy. Softvér na mieru, automatizácie a cenové ponuky z výkresov. Rozbor zadarmo, pevná cena.">
 <meta name="author" content="Axiona Group s. r. o.">
@@ -238,19 +238,21 @@
  ]
 }
 </script>
-<link rel="preload" href="/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/onest-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geologica-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geologica-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/mf.css?v=20261130a">
-<link rel="stylesheet" href="/firma.css?v=20270102b">
 <link rel="stylesheet" href="/hlavicka.css?v=1">
+<link rel="stylesheet" href="/uvod.css?v=20270102c">
+<link rel="stylesheet" href="/udolie.css?v=20270102c">
 <link rel="stylesheet" href="/logo.css?v=1">
 <!-- Google Analytics: načíta sa až po súhlase s analytickými cookies (bez súhlasu žiadny request na Google) -->
 <script>window.axionaLoadGA=function(){if(window.__gaLoaded)return;window.__gaLoaded=true;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("consent","default",{analytics_storage:"granted",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});gtag("js",new Date());gtag("config","G-TCK43PYDBN");var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-TCK43PYDBN";document.head.appendChild(s);};(function(){var c=(document.cookie.match(/(?:^|; )cookie_consent=([^;]*)/)||[])[1]||"";if(c==="all"||c.indexOf("analytics")!==-1)window.axionaLoadGA();})();</script>
-<script src="/theme.js?v=2" defer></script>
+<script src="/theme.js?v=3" defer></script>
 <link rel="alternate" type="text/markdown" href="/llms.txt" title="Axiona Group – súhrn pre AI asistentov">
 </head>
-<body>
-<a class="skip" href="#obsah">Preskočiť na obsah</a>
+<body class="uvod">
+<a class="skip" href="#vysledok">Preskočiť na obsah</a>
+<picture><source media="(max-width:600px)" srcset="/img/udolie/scena-den-m.webp"><img class="zalo" src="/img/udolie/scena-den.webp" width="2560" height="1440" alt="" fetchpriority="high"></picture><canvas id="scena" role="img" aria-label="Model údolia s výrobnou halou, kanceláriou, obchodom, skladom, domom a stodolou, pospájaný mosadznými drôtmi"></canvas>
 
 <header class="top"><nav class="wrap" aria-label="Hlavná navigácia">
   <a class="logo ax-logo" href="/" aria-label="Axiona Group, úvodná stránka">
@@ -280,230 +282,92 @@
 </nav></header>
 
 <main id="obsah">
-
-<!-- ÚVOD -->
-<section class="hero"><div class="wrap">
-  <div class="hero-card hero-firma">
-    <div class="hero-txt">
-      <p class="eyebrow">Digitálny partner a vývoj softvéru</p>
-      <h1>Čo dnes robíte ručne, <span>urobí za vás softvér.</span></h1>
-      <p class="lead">Prečíta dokumenty, spočíta ponuku, zapíše dopyt a pripomene termín. Vyvíjame softvér na mieru a automatizácie pre malé a stredné firmy a napojíme ich na programy, ktoré už používate.</p>
-      <div class="cta">
-        <a class="btn btn-big" href="#kontakt" data-cta="uvod-rozbor">Rozbor zadarmo <svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
-        <a class="link" href="#praca" data-cta="uvod-praca">Čo už funguje v praxi</a>
-      </div>
-    </div>
-    <figure class="hero-app">
-      <div class="app" role="img" aria-label="Ilustrácia: softvér ráno spracoval dopyt z webu, faktúru v PDF, otázku zákazníka a týždenný report. Cenová ponuka čaká na schválenie človekom.">
-        <p class="app-h"><b>Dnes ráno</b><span>spracované bez prepisovania</span></p>
-        <ul>
-          <li><b>Dopyt z webu</b><span>Kontakt zapísaný do CRM</span><em>Hotovo</em></li>
-          <li><b>Faktúra v PDF</b><span>Údaje pripravené na import</span><em>Hotovo</em></li>
-          <li class="wait"><b>Cenová ponuka</b><span>Spočítaná podľa cenníka</span><em>Schváliť</em></li>
-          <li><b>Otázka zákazníka</b><span>Odpovedal AI asistent</span><em>Hotovo</em></li>
-          <li><b>Týždenný report</b><span>Odoslaný vedeniu</span><em>Hotovo</em></li>
-        </ul>
-      </div>
-      <figcaption>Ilustrácia: rutinu urobí softvér, rozhodnutie ostáva na vás.</figcaption>
-    </figure>
-  </div>
-  <ul class="prom card">
-    <li><b>Odpoveď do 1 pracovného dňa</b><span>Napíšete nám a najneskôr do jedného pracovného dňa sa ozveme.</span></li>
-    <li><b>Pevná cena bez doplatkov</b><span>Platí suma z písomného návrhu. Čo chcete navyše, vopred oceníme.</span></li>
-    <li><b>Platíte až po odovzdaní</b><span>Softvér na mieru delíme na etapy. Faktúra príde, keď je etapa hotová.</span></li>
-    <li><b>30 dní opráv zadarmo</b><span>Ak sa po spustení ukáže chyba, opravíme ju bez platenia.</span></li>
-  </ul>
-</div></section>
-
+<!-- PRÍBEH: od dňa do rána -->
+<div class="pribeh"><div class="ok">
+<section class="vr na v-den on" data-k="den"><h1 class="nt"><span>Čo dnes robíte ručne,</span> <span>urobí za vás softvér.</span></h1><div class="sp"><div><a class="dk" href="#vysledok"><b>O 90 %</b> <span>menej času na prípravu ponuky v pilote slovenskej kovovýroby</span></a><p>Sme digitálny partner pre malé a stredné firmy. Vyvíjame softvér na mieru a automatizácie a napojíme ich na programy, ktoré už používate.</p></div><a class="tl" href="#kontakt" data-cta="uvod-rozbor">Rozbor zadarmo</a></div></section>
+<section class="vr na v-vecer" data-k="vecer"><h2 class="nt">Večer sa ešte svieti.</h2><p>Prepisujú sa dopyty, dorábajú ponuky, hľadajú faktúry.</p></section>
+<section class="vr na v-noc" data-k="noc"><h2 class="nt"><span>Vy idete domov.</span> <span>Softvér pracuje ďalej.</span></h2></section>
+<section class="vr st " data-k="s5"><div><h2>Softvér na mieru</h2><p class="k">Keď hotový program nesedí na to, ako naozaj pracujete.</p><ul class="zap"><li><b>21:52</b>Faktúra prišla e-mailom</li><li>Údaje prečítané, súčet sedí</li><li>Pripravená na import do účtovníctva</li></ul><p class="c">Rozbor zadarmo, potom pevná cena</p><button class="tl" type="button" data-skus>Vyskúšať na e-maile</button><a href="#kontakt" data-cta="pribeh-softver">Chcem rozbor zadarmo</a></div></section>
+<section class="vr st " data-k="s6"><div><h2>Automatizácie</h2><p class="k">Keď programy máte, ale údaje medzi nimi prenáša človek.</p><ul class="zap"><li><b>22:40</b>Dopyt z formulára na webe</li><li>Zapísaný v CRM, zákazník má potvrdenie</li><li>Obchodník má úlohu na ráno</li></ul><p class="c">Od 290 € a 39 € mesačne</p><a href="#kontakt" data-cta="pribeh-automatizacie">Chcem to aj u nás</a></div></section>
+<section class="vr st pr" data-k="s3"><div><h2>Ponuky pre kovovýroby</h2><p class="k">Náš hotový softvér pre firmy, ktoré režú a ohýbajú plech.</p><ul class="zap"><li><b>1:05</b>E-mail s výkresom konzoly</li><li>Materiál, hrúbka a počet kusov prečítané</li><li>Ponuka čaká na schválenie kalkulantom</li></ul><p class="pil">V pilote o 90 % menej času na prípravu ponuky.</p><p class="c">Prvý dopyt zadarmo, pilot 990 €</p><a href="/mfgi/#ukazka" data-cta="pribeh-kovovyroby">Vyskúšať na vlastnom výkrese</a></div></section>
+<section class="vr na v-rano" data-k="rano"><h2 class="nt">Ráno je hotovo.</h2><p>Kliknite na firmu, ktorá je vám najbližšie.</p><div class="zoz"><button type="button" data-b="3">Kovovýroba</button><button type="button" data-b="5">Kancelária</button><button type="button" data-b="6">Sklad a servis</button><button type="button" data-b="4">Obchod</button><button type="button" data-b="1">Realitka</button><button type="button" data-b="2">Remeselník</button></div></section>
+<button class="bud" type="button" data-b="3" data-y="-.11"><span>Kovovýroba</span></button><button class="bud" type="button" data-b="5" data-y="-.13"><span>Kancelária</span></button><button class="bud" type="button" data-b="6" data-y="-.1"><span>Sklad a servis</span></button><button class="bud" type="button" data-b="4" data-y="-.08"><span>Obchod</span></button><button class="bud" type="button" data-b="1" data-y="-.07"><span>Realitka</span></button><button class="bud" type="button" data-b="2" data-y="-.08"><span>Remeselník</span></button>
+<div class="kar" role="dialog" aria-label="Čo pre vás urobíme" aria-hidden="true"><button class="zav" type="button" aria-label="Zavrieť">×</button><article data-b="3" hidden><h3>Ponuky pre kovovýroby</h3><p>Softvér prečíta dopyt z e-mailu, Excelu, PDF, DXF, DWG aj STEP a spočíta cenu podľa dĺžky rezu, ohybov a vašich sadzieb. Kalkulant ju skontroluje a schváli.</p><p class="c">Prvý dopyt zadarmo, pilot 990 €</p><a class="tl" href="#kontakt" data-cta="budova">Napísať nám</a><a href="/mfgi/">Podrobnosti</a></article><article data-b="5" hidden><h3>Softvér na mieru</h3><p>Keď hotový program nesedí na to, ako naozaj pracujete. Interné aplikácie na ponuky, výpočty, evidenciu a schvaľovanie, prepojené s ERP, CRM, tabuľkami a webom.</p><p class="c">Rozbor zadarmo, potom pevná cena</p><a class="tl" href="#kontakt" data-cta="budova">Napísať nám</a><a href="/vyvoj-softveru/">Podrobnosti</a></article><article data-b="6" hidden><h3>Automatizácie</h3><p>Keď programy máte, ale údaje medzi nimi prenáša človek. Dopyty sa samy zapíšu, odpovede odídu hneď a pravidelné prehľady prídu do e-mailu.</p><p class="c">Od 290 € a 39 € mesačne</p><a class="tl" href="#kontakt" data-cta="budova">Napísať nám</a><a href="/automatizacie/">Podrobnosti</a></article><article data-b="4" hidden><h3>AI asistent na web</h3><p>Odpovedá zákazníkom hneď, aj večer a cez víkend, a dopyt s kontaktom vám pošle e-mailom.</p><p class="c">Od 90 € a 29 € mesačne</p><a class="tl" href="#kontakt" data-cta="budova">Napísať nám</a><a href="/ai-chatboty/">Podrobnosti</a></article><article data-b="1" hidden><h3>Pre realitné kancelárie</h3><p>Asistent na web, ktorý odpovedá záujemcom, a dopyty zapísané na jednom mieste.</p><p class="c">Členovia Realitnej únie SR −15&nbsp;% na prvú implementáciu</p><a class="tl" href="#kontakt" data-cta="budova">Napísať nám</a><a href="/reality/">Podrobnosti</a></article><article data-b="2" hidden><h3>Weby</h3><p>Web, na ktorom je hneď jasné, čo robíte, kde a ako vás zavolať. Aj pre jedného človeka s dobrým remeslom.</p><p class="c">Od 490 € a 19 € mesačne</p><a class="tl" href="#kontakt" data-cta="budova">Napísať nám</a><a href="/weby/">Podrobnosti</a></article></div>
+<div class="skus" role="dialog" aria-label="Skúška na e-maile" aria-hidden="true"><button class="zav" type="button" aria-label="Zavrieť">×</button><header><h3>Vložte dopyt, aký vám chodí</h3><div class="vz"><button type="button" data-v="x">Vlastný e-mail</button><button type="button" data-v="0" aria-pressed="true">Okná</button><button type="button" data-v="1">Plech</button><button type="button" data-v="2">Byt</button></div></header><div class="dva"><div class="list"><pre></pre><textarea hidden aria-label="Text e-mailu" placeholder="Sem vložte text e-mailu, napríklad dopyt od zákazníka."></textarea><button class="upr" type="button">Upraviť text</button></div><div class="vyc"><table><tbody></tbody></table><button class="kop" type="button">Kopírovať do Excelu</button></div><div class="od"><h4>Návrh odpovede</h4><p class="odp"></p></div></div><p class="pozn2">Zjednodušená ukážka na pevných pravidlách. Text ostáva vo vašom prehliadači, nikam sa neposiela. Softvér pre firmy číta aj prílohy, skeny a výkresy.</p></div>
+<a class="presk" href="#vysledok">Preskočiť príbeh</a><div class="kor on"><nav class="kol" aria-label="Časti príbehu"><a href="#" data-c="den" data-na="0.03" style="--x:0%">Deň</a><a href="#" data-c="vecer" data-na="0.155" style="--x:15.0%">Večer</a><a href="#" data-c="noc" data-na="0.29" style="--x:28.5%">Noc</a><a href="#" data-c="s5" data-na="0.445" style="--x:44.0%">Softvér na mieru</a><a href="#" data-c="s6" data-na="0.6" style="--x:59.5%">Automatizácie</a><a href="#" data-c="s3" data-na="0.75" style="--x:74.5%">Kovovýroby</a><a href="#" data-c="rano" data-na="0.94" style="--x:93.0%">Ráno</a></nav><p class="hod" aria-hidden="true"><b>16:40</b></p></div>
+</div></div>
+<div class="dole"><div class="hore"><svg class="vrs" viewBox="0 0 1600 330" preserveAspectRatio="none" aria-hidden="true"><path d="M-40 350L-40 135 0 141 40 145 80 143 120 135 160 123 200 110 240 103 280 103 320 110 360 122 400 131 440 136 480 133 520 126 560 116 600 107 640 101 680 96 720 89 760 78 800 62 840 43 880 26 920 16 960 17 1000 26 1040 42 1080 59 1120 74 1160 83 1200 89 1240 93 1280 100 1320 109 1360 120 1400 127 1440 129 1480 124 1520 115 1560 105 1600 99 1640 102L1640 350Z" fill="none" stroke="#060c18" stroke-opacity=".1" stroke-width="14"/><path d="M-40 350L-40 135 0 141 40 145 80 143 120 135 160 123 200 110 240 103 280 103 320 110 360 122 400 131 440 136 480 133 520 126 560 116 600 107 640 101 680 96 720 89 760 78 800 62 840 43 880 26 920 16 960 17 1000 26 1040 42 1080 59 1120 74 1160 83 1200 89 1240 93 1280 100 1320 109 1360 120 1400 127 1440 129 1480 124 1520 115 1560 105 1600 99 1640 102L1640 350Z" fill="var(--l0)"/><path d="M-40 350L-40 181 0 185 40 185 80 179 120 168 160 157 200 149 240 147 280 153 320 163 360 172 400 178 440 176 480 170 520 161 560 152 600 145 640 140 680 134 720 126 760 112 800 96 840 81 880 71 920 70 960 77 1000 92 1040 108 1080 122 1120 132 1160 137 1200 141 1240 146 1280 153 1320 162 1360 169 1400 172 1440 169 1480 161 1520 152 1560 146 1600 146 1640 154L1640 350Z" fill="none" stroke="#060c18" stroke-opacity=".1" stroke-width="14"/><path d="M-40 350L-40 181 0 185 40 185 80 179 120 168 160 157 200 149 240 147 280 153 320 163 360 172 400 178 440 176 480 170 520 161 560 152 600 145 640 140 680 134 720 126 760 112 800 96 840 81 880 71 920 70 960 77 1000 92 1040 108 1080 122 1120 132 1160 137 1200 141 1240 146 1280 153 1320 162 1360 169 1400 172 1440 169 1480 161 1520 152 1560 146 1600 146 1640 154L1640 350Z" fill="var(--l1)"/><path d="M-40 350L-40 225 0 226 40 221 80 213 120 203 160 195 200 192 240 196 280 204 320 213 360 219 400 219 440 214 480 205 520 197 560 189 600 184 640 180 680 173 720 162 760 149 800 135 840 126 880 124 920 129 960 142 1000 157 1040 170 1080 180 1120 186 1160 189 1200 192 1240 198 1280 205 1320 211 1360 215 1400 213 1440 207 1480 199 1520 193 1560 192 1600 197 1640 207L1640 350Z" fill="none" stroke="#060c18" stroke-opacity=".1" stroke-width="14"/><path d="M-40 350L-40 225 0 226 40 221 80 213 120 203 160 195 200 192 240 196 280 204 320 213 360 219 400 219 440 214 480 205 520 197 560 189 600 184 640 180 680 173 720 162 760 149 800 135 840 126 880 124 920 129 960 142 1000 157 1040 170 1080 180 1120 186 1160 189 1200 192 1240 198 1280 205 1320 211 1360 215 1400 213 1440 207 1480 199 1520 193 1560 192 1600 197 1640 207L1640 350Z" fill="var(--l2)"/><path d="M-40 350L-40 266 0 264 40 257 80 248 120 241 160 238 200 240 240 246 280 254 320 260 360 262 400 258 440 250 480 242 520 235 560 229 600 225 640 220 680 212 720 201 760 190 800 181 840 178 880 182 920 192 960 205 1000 218 1040 228 1080 234 1120 236 1160 239 1200 242 1240 248 1280 253 1320 257 1360 257 1400 252 1440 245 1480 240 1520 238 1560 241 1600 249 1640 260L1640 350Z" fill="none" stroke="#060c18" stroke-opacity=".1" stroke-width="14"/><path d="M-40 350L-40 266 0 264 40 257 80 248 120 241 160 238 200 240 240 246 280 254 320 260 360 262 400 258 440 250 480 242 520 235 560 229 600 225 640 220 680 212 720 201 760 190 800 181 840 178 880 182 920 192 960 205 1000 218 1040 228 1080 234 1120 236 1160 239 1200 242 1240 248 1280 253 1320 257 1360 257 1400 252 1440 245 1480 240 1520 238 1560 241 1600 249 1640 260L1640 350Z" fill="var(--l3)"/><path d="M-40 350L-40 306 0 301 40 294 80 287 120 283 160 284 200 289 240 296 280 302 320 304 360 301 400 295 440 287 480 280 520 275 560 271 600 267 640 261 680 252 720 243 760 235 800 232 840 235 880 243 920 254 960 266 1000 275 1040 281 1080 284 1120 285 1160 287 1200 291 1240 296 1280 299 1320 300 1360 297 1400 291 1440 286 1480 283 1520 286 1560 292 1600 301 1640 309L1640 350Z" fill="none" stroke="#060c18" stroke-opacity=".1" stroke-width="14"/><path d="M-40 350L-40 306 0 301 40 294 80 287 120 283 160 284 200 289 240 296 280 302 320 304 360 301 400 295 440 287 480 280 520 275 560 271 600 267 640 261 680 252 720 243 760 235 800 232 840 235 880 243 920 254 960 266 1000 275 1040 281 1080 284 1120 285 1160 287 1200 291 1240 296 1280 299 1320 300 1360 297 1400 291 1440 286 1480 283 1520 286 1560 292 1600 301 1640 309L1640 350Z" fill="var(--l4)"/></svg></div><div class="telo">
+<section class="vys" id="vysledok"><div class="obal"><h2>O 90 % menej času na prípravu ponuky</h2><div class="por cak"><div><i></i><b>Príprava ponuky predtým</b></div><div class="k"><i></i><b>So softvérom</b></div></div><div class="pz"><p>Pilotná prevádzka v slovenskej kovovýrobe. Softvér prečíta e-mail aj výkresy a pripraví výpočet, kalkulant ho skontroluje a schváli.</p><p>Je to výsledok jedného pilotu. Koľko času ušetríte vy, zistíme na vašich vlastných dopytoch.</p></div><button class="tl" type="button" data-skus>Vyskúšať na vlastnom e-maile</button></div></section>
 <!-- RIEŠENIA -->
-<section class="sec" id="riesenia"><div class="wrap">
-  <div class="sec-h">
-    <h2>Čo pre vás urobíme</h2>
-    <p>Začneme tým, čo vám dnes berie najviac času.</p>
-  </div>
-  <div class="offers">
-    <article class="card dark sol-c">
-      <h3>Softvér na mieru</h3>
-      <p>Keď hotový program nesedí na to, ako naozaj pracujete.</p>
-      <ul class="ticks">
-        <li><b>Interné aplikácie</b> na ponuky, výpočty, evidenciu a schvaľovanie</li>
-        <li><b>Čítanie dokumentov</b> z e-mailu, Excelu, PDF, skenov aj výkresov</li>
-        <li><b>Prepojenia</b> medzi ERP, CRM, tabuľkami a webom</li>
-      </ul>
-      <p class="price">rozbor zadarmo, potom pevná cena</p>
-      <a class="btn" href="/vyvoj-softveru/">Ako vyvíjame softvér <svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
-    </article>
-    <article class="card sol-c">
-      <h3>Automatizácie</h3>
-      <p>Keď programy máte, ale údaje medzi nimi prenáša človek.</p>
-      <ul class="ticks-l">
-        <li><b>Dopyty</b> z webu a e-mailu sa samy zapíšu do CRM alebo tabuľky</li>
-        <li><b>Odpovede a upozornenia</b> odídu hneď, aj večer a cez víkend</li>
-        <li><b>Pravidelné prehľady</b> prídu do e-mailu bez skladania v Exceli</li>
-      </ul>
-      <p class="price">od 290 € a 39 € mesačne</p>
-      <a class="btn" href="/automatizacie/">Pozrieť automatizácie <svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
-    </article>
-    <article class="card sol-c">
-      <h3>Ponuky pre kovovýroby</h3>
-      <p>MFGI, náš hotový softvér pre firmy, ktoré režú a ohýbajú plech.</p>
-      <ul class="ticks-l">
-        <li><b>Prečíta dopyt</b> z e-mailu, Excelu, PDF, DXF, DWG aj STEP</li>
-        <li><b>Spočíta cenu</b> podľa dĺžky rezu, ohybov a vašich sadzieb</li>
-        <li><b>Kalkulant</b> ponuku skontroluje a schváli</li>
-      </ul>
-      <p class="price">prvý dopyt zadarmo, pilot 990 €</p>
-      <a class="btn" href="/mfgi/">Vyskúšať na výkrese <svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
-    </article>
-  </div>
-  <h3 class="more-h">Robíme aj</h3>
-  <ul class="svc svc-5">
-    <li><a href="/ai-chatboty/"><b>AI asistent na web</b><em>od 90 € a 29 € mesačne</em></a></li>
-    <li><a href="/weby/"><b>Weby</b><em>od 490 € a 19 € mesačne</em></a></li>
-    <li><a href="/data-reporty/"><b>Dáta a reporty</b><em>od 390 € a 39 € mesačne</em></a></li>
-    <li><a href="/audity/"><b>Audit webu</b><em>rýchly zadarmo, plný 190 €</em></a></li>
-    <li><a href="/reality/"><b>Pre realitky</b><em>členovia Realitnej únie −15 %</em></a></li>
-  </ul>
-</div></section>
-
-<!-- Z PRAXE -->
-<section class="sec" id="praca"><div class="wrap">
-  <div class="sec-h">
-    <h2>Čo už funguje v praxi</h2>
-  </div>
-  <div class="proofs">
-    <article class="card dark pilot">
-      <p class="kicker">Pilotná prevádzka v slovenskej kovovýrobe</p>
-      <p class="big">o 90 %</p>
-      <h3>menej času na prípravu cenovej ponuky</h3>
-      <p>Softvér prečíta e-mail aj výkresy a pripraví výpočet. Kalkulant ho skontroluje a ponuku schváli.</p>
-      <p class="note">Je to výsledok jedného pilotu. Koľko času ušetríte vy, zistíme na vašich vlastných dopytoch.</p>
-      <a class="btn" href="/mfgi/">Ako to funguje <svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
-    </article>
-    <a class="work card" href="https://poistkapodlupou.sk/" target="_blank" rel="noopener" hreflang="sk">
-      <img src="/img/ref-poistka-pod-lupou.webp" width="1200" height="760" loading="lazy" alt="Úvodná stránka webu Poistka pod Lupou: domček a štít pod lupou, tlačidlo Preveriť moju poistku.">
-      <span class="work-t"><em>Web pre poistenie a financie</em><b>Poistka pod Lupou</b><span>AI prečíta nahranú poistnú zmluvu a ukáže, čo kryje. Ľudia si tu porovnajú dve zmluvy aj spočítajú poistnú sumu.</span></span>
-    </a>
-    <div class="work card">
-      <img src="/img/ref-nalepka.webp" width="1200" height="760" loading="lazy" alt="Úvodná stránka webu domáceho majstra Františka Nálepku s tlačidlami na telefonát a WhatsApp.">
-      <span class="work-t"><em>Web pre živnostníka, pred spustením</em><b>František Nálepka, domáci majster</b><span>Služby, ukážky prác a kontakt cez telefón alebo WhatsApp na jedno ťuknutie.</span></span>
-    </div>
-  </div>
-  <p class="more-l"><a class="link" href="/ukazky-prace/#automatizacie">Pozrieť aj automatizácie, ktoré sme postavili</a></p>
-</div></section>
-
+<section class="rie" id="riesenia"><div class="obal"><h2>Čo pre vás urobíme</h2><ul class="hl3">
+<li><a href="/vyvoj-softveru/"><b>Softvér na mieru</b><span>Interné aplikácie, čítanie dokumentov a prepojenia medzi ERP, CRM, tabuľkami a webom.</span><em>Rozbor zadarmo, potom pevná cena</em></a></li>
+<li><a href="/automatizacie/"><b>Automatizácie</b><span>Dopyty, odpovede, upozornenia a pravidelné prehľady, ktoré sa spracujú samy.</span><em>Od 290 € a 39 € mesačne</em></a></li>
+<li><a href="/mfgi/"><b>Ponuky pre kovovýroby</b><span>Hotový softvér: z dopytu s výkresmi pripraví cenu podľa vašich strojov a sadzieb.</span><em>Prvý dopyt zadarmo, pilot 990 €</em></a></li>
+</ul><ul class="hl5">
+<li><a href="/ai-chatboty/"><b>AI asistent na web</b><em>od 90 € a 29 € mesačne</em></a></li>
+<li><a href="/weby/"><b>Weby</b><em>od 490 € a 19 € mesačne</em></a></li>
+<li><a href="/data-reporty/"><b>Dáta a reporty</b><em>od 390 € a 39 € mesačne</em></a></li>
+<li><a href="/audity/"><b>Audit webu</b><em>rýchly zadarmo, plný 190 €</em></a></li>
+<li><a href="/reality/"><b>Pre realitky</b><em>členovia Realitnej únie −15 %</em></a></li>
+</ul></div></section>
+<!-- KOĽKO HODÍN -->
+<section class="hdn" id="hodiny"><div class="obal"><h2>Koľko hodín sa u vás svieti?</h2><div class="ov"><label><b><output id="oh">12</output></b>Ručná práca za týždeň, za celú firmu<input id="ih" type="range" min="1" max="60" value="12"></label><label><b><output id="oc">15 €</output></b>Cena hodiny práce aj s odvodmi<input id="ic" type="range" min="8" max="60" value="15"></label><p class="vysl"><b id="ov">780 €</b><span id="or">mesačne, 9 360 € za rok</span></p><p class="poz">Hodiny × cena hodiny × 52 týždňov ÷ 12. Začiatočné čísla sú len príklad, nastavte si svoje. Koľko z toho sa dá ušetriť, povieme po rozbore.</p><a class="tl" href="#kontakt" id="oz" data-cta="hodiny">Poslať na rozbor zadarmo</a></div><div class="dm" aria-hidden="true"><div class="str"></div><div class="ste"><i data-o="15"></i><i data-o="19"></i><i data-o="6"></i><i data-o="46"></i><i data-o="25"></i><i data-o="30"></i><i data-o="9"></i><i data-o="5"></i><i data-o="4"></i><i data-o="1"></i><i data-o="55"></i><i data-o="35"></i><i data-o="18"></i><i data-o="3"></i><i data-o="14"></i><i data-o="33"></i><i data-o="34"></i><i data-o="23"></i><i data-o="17"></i><i data-o="11"></i><i data-o="57"></i><i data-o="16"></i><i data-o="13"></i><i data-o="50"></i><i data-o="38"></i><i data-o="41"></i><i data-o="12"></i><i data-o="10"></i><i data-o="58"></i><i data-o="53"></i><i data-o="20"></i><i data-o="27"></i><i data-o="42"></i><i data-o="40"></i><i data-o="2"></i><i data-o="31"></i><i data-o="32"></i><i data-o="21"></i><i data-o="44"></i><i data-o="48"></i><i data-o="7"></i><i data-o="52"></i><i data-o="24"></i><i data-o="59"></i><i data-o="8"></i><i data-o="36"></i><i data-o="37"></i><i data-o="29"></i><i data-o="51"></i><i data-o="0"></i><i data-o="26"></i><i data-o="54"></i><i data-o="56"></i><i data-o="43"></i><i data-o="39"></i><i data-o="22"></i><i data-o="49"></i><i data-o="45"></i><i data-o="47"></i><i data-o="28"></i><div class="pri"></div></div><div class="zem"></div></div></div></section>
+<!-- REFERENCIE -->
+<section class="ref" id="referencie"><span id="praca"></span><div class="obal"><h2>Čo už stojí</h2><div class="tab"><figure class="bb"><a href="https://poistkapodlupou.sk/" target="_blank" rel="noopener" hreflang="sk" tabindex="-1" aria-hidden="true"><span class="ram"><img src="/img/ref-poistka-pod-lupou.webp" width="1200" height="760" alt="Úvodná stránka webu Poistka pod Lupou" loading="lazy"></span></a><div class="nh"></div><figcaption><h3>Poistka pod Lupou</h3><p>Web pre poistenie a financie. AI prečíta nahranú poistnú zmluvu a ukáže, čo kryje.</p><p><a href="https://poistkapodlupou.sk/" target="_blank" rel="noopener" hreflang="sk">Otvoriť web</a></p></figcaption></figure><figure class="bb"><span class="ram"><img src="/img/ref-nalepka.webp" width="1200" height="760" alt="Úvodná stránka webu domáceho majstra Františka Nálepku" loading="lazy"></span><div class="nh"></div><figcaption><h3>František Nálepka, domáci majster</h3><p>Web pre živnostníka, pred spustením. Služby, ukážky prác a kontakt na jedno ťuknutie.</p></figcaption></figure></div>
+<div class="wfl"><h3 class="v">Automatizácie a workflow</h3><p>Postavili sme ich pre vlastnú prevádzku. Podobný postup nastavíme aj vám.</p><ul>
+<li><b>Dopyt z webu bez prepisovania</b><ol><li>Formulár alebo AI asistent</li><li>E-mail</li><li>Riadok v tabuľke</li></ol></li>
+<li><b>Odpoveď s auditom v PDF</b><ol><li>Zákazník odpíše „áno“</li><li>AI prejde jeho web</li><li>PDF v e-maile</li></ol></li>
+<li><b>Týždenný report návštevnosti</b><ol><li>Google Analytics a Search Console</li><li>Prehľad s upozorneniami</li><li>E-mail</li></ol></li>
+</ul><a class="tl" href="/ukazky-prace/">Všetky referencie a ukážky</a></div></div></section>
 <!-- VYSKÚŠAJTE -->
-<section class="sec" id="vyskusajte"><div class="wrap">
-  <div class="sec-h">
-    <h2>Vyskúšajte si to hneď</h2>
-    <p>Bez registrácie, priamo v prehliadači.</p>
-  </div>
-  <div class="works works-3">
-    <a class="work card" href="/ukazky-prace/crm/">
-      <img src="/img/ukazka-crm.webp" width="1200" height="760" loading="lazy" alt="CRM: dopyty rozdelené do fáz od nového dopytu po objednávku, hore úlohy na dnes.">
-      <span class="work-t"><b>CRM na dopyty</b><span>Každý dopyt od prvého kontaktu po objednávku a úlohy na dnes na jednom mieste.</span></span>
-    </a>
-    <a class="work card" href="/ai-chatboty/#demo">
-      <img src="/img/ukazka-ai-asistent.webp" width="1100" height="487" loading="lazy" alt="AI asistent: rozhovor so záujemcom a štyri automatické kroky po zanechaní kontaktu.">
-      <span class="work-t"><b>AI asistent na web</b><span>Traja asistenti na vyskúšanie: realitka, finančný poradca a zákaznícka podpora.</span></span>
-    </a>
-    <a class="work card" href="/obaly-check/">
-      <img src="/img/ukazka-obaly-check.webp" width="800" height="1298" loading="lazy" alt="Obaly-check: formulár s výberom krajín, kam e-shop posiela tovar.">
-      <span class="work-t"><b>Obaly-check</b><span>Tri otázky a e-shop vie, v ktorých krajinách EÚ si má preveriť povinnosti k obalom.</span></span>
-    </a>
-  </div>
-</div></section>
-
+<section class="skc" id="vyskusajte"><div class="obal"><h2>Vyskúšajte si to hneď</h2><p>Bez registrácie, priamo v prehliadači.</p><ul>
+<li><a class="sk" href="/ukazky-prace/crm/"><span class="rm"><img src="/img/ukazka-crm.webp" width="1200" height="760" loading="lazy" alt="CRM: dopyty rozdelené do fáz od nového dopytu po objednávku"></span><b>CRM na dopyty</b><span class="t">Každý dopyt od prvého kontaktu po objednávku a úlohy na dnes na jednom mieste.</span></a></li>
+<li><a class="sk" href="/ai-chatboty/#demo"><span class="rm"><img src="/img/ukazka-ai-asistent.webp" width="1100" height="487" loading="lazy" alt="AI asistent: rozhovor so záujemcom a štyri automatické kroky po zanechaní kontaktu"></span><b>AI asistent na web</b><span class="t">Traja asistenti na vyskúšanie: realitka, finančný poradca a zákaznícka podpora.</span></a></li>
+<li><a class="sk" href="/obaly-check/"><span class="rm"><img src="/img/ukazka-obaly-check.webp" width="800" height="1298" loading="lazy" alt="Obaly-check: formulár s výberom krajín, kam e-shop posiela tovar"></span><b>Obaly-check</b><span class="t">Tri otázky a e-shop vie, v ktorých krajinách EÚ si má preveriť povinnosti k obalom.</span></a></li>
+</ul></div></section>
 <!-- AKO PRACUJEME -->
-<section class="sec" id="ako-pracujeme"><div class="wrap">
-  <div class="sec-h">
-    <h2>Ako pracujeme</h2>
-    <p>Takto prebieha softvér na mieru. Pri automatizáciách a weboch je postup kratší.</p>
-  </div>
-  <ol class="flow flow-p">
-    <li class="card"><h3>Rozbor zadarmo</h3><p>Ukážete nám, ako to robíte dnes. Povieme, čo sa dá zjednodušiť a či sa to oplatí.</p></li>
-    <li class="card"><h3>Písomný návrh</h3><p>Rozsah, etapy, termín a pevná cena. Potom sa rozhodnete.</p></li>
-    <li class="card"><h3>Práca po etapách</h3><p>Hotovú etapu vám odovzdáme na vyskúšanie. Platíte ju až potom.</p></li>
-    <li class="card"><h3>Spustenie</h3><p>Prepojíme riešenie s vašimi programami, zaškolíme ľudí a prvých 30 dní opravujeme chyby zadarmo.</p></li>
-    <li class="card"><h3>Podpora</h3><p>Ak chcete, staráme sa o prevádzku ďalej. Mesačne a bez viazanosti.</p></li>
-  </ol>
-</div></section>
-
+<section class="po" id="ako-pracujeme"><div class="obal"><h2>Od prvej vety po spustenie</h2><ol><li><h3>Rozbor zadarmo</h3><p>Ukážete nám, ako to robíte dnes. Povieme, čo sa dá zjednodušiť a či sa to oplatí.</p></li><li><h3>Písomný návrh</h3><p>Rozsah, etapy, termín a pevná cena. Potom sa rozhodnete.</p></li><li><h3>Práca po etapách</h3><p>Hotovú etapu vám odovzdáme na vyskúšanie. Platíte ju až potom.</p></li><li><h3>Spustenie</h3><p>Prepojíme riešenie s vašimi programami a zaškolíme ľudí.</p></li><li><h3>Podpora</h3><p>Ak chcete, staráme sa o prevádzku ďalej. Mesačne a bez viazanosti.</p></li></ol><p class="pozn">Takto prebieha softvér na mieru. Pri automatizáciách a weboch je postup kratší.</p><ul class="zr"><li><b>Odpoveď do 1 pracovného dňa</b><span>Napíšete nám a najneskôr do jedného pracovného dňa sa ozveme.</span></li><li><b>Pevná cena bez doplatkov</b><span>Platí suma z písomného návrhu. Čo chcete navyše, vopred oceníme.</span></li><li><b>Platíte až po odovzdaní</b><span>Softvér na mieru delíme na etapy. Faktúra príde, keď je etapa hotová.</span></li><li><b>30 dní opráv zadarmo</b><span>Ak sa po spustení ukáže chyba, opravíme ju bez platenia.</span></li></ul></div></section>
 <!-- O FIRME -->
-<section class="sec" id="o-firme"><div class="wrap">
-  <div class="about">
-    <div>
-      <h2>Kto za tým stojí</h2>
-      <p>Axiona Group je malá softvérová firma pri Spišskej Novej Vsi. Zadanie s vami prejde ten istý človek, ktorý riešenie aj stavia.</p>
-      <ol class="exp">
+<section class="ofi" id="o-firme"><div class="obal"><div class="dv"><div><h2>Kto za tým stojí</h2><p class="uv1">Axiona Group je malá softvérová firma pri Spišskej Novej Vsi. Zadanie s vami prejde ten istý človek, ktorý riešenie aj stavia.</p><ol>
         <li><b>Strojárska konštrukcia</b><span>Päť rokov vývoja strojov (2014 až 2019). Preto rozumieme výkresom aj výrobe.</span></li>
         <li><b>Financie a reality</b><span>Prax finančného sprostredkovateľa a realitná licencia. Dopyty, zmluvy a tabuľky poznáme z vlastnej práce.</span></li>
         <li><b>Softvér a AI</b><span>Od roku 2025 vlastné aplikácie a menšie projekty v oblasti AI vrátane jej trénovania.</span></li>
-      </ol>
-    </div>
-    <dl class="card facts-dl">
+      </ol></div><dl>
       <div><dt>Obchodné meno</dt><dd>Axiona Group s. r. o.</dd></div>
       <div><dt>Hlavná činnosť</dt><dd>Počítačové programovanie (SK NACE 62.10)</dd></div>
       <div><dt>IČO a DIČ</dt><dd>55 815 600, 2122102708</dd></div>
       <div><dt>Sídlo</dt><dd>Za Kaštieľom 1308/2, 053 11 Smižany</dd></div>
       <div><dt>Kde pracujeme</dt><dd>Košický a Prešovský kraj, na diaľku celé Slovensko</dd></div>
       <div><dt>Kontakt</dt><dd><a href="tel:+421902087495">0902 087 495</a><br><a href="mailto:office@axiona-group.sk">office@axiona-group.sk</a></dd></div>
-    </dl>
-  </div>
-</div></section>
-
+    </dl></div></div></section>
 <!-- OTÁZKY -->
-<section class="sec" id="caste-otazky"><div class="wrap faq-wrap">
-  <div class="sec-h">
-    <h2>Časté otázky</h2>
-    <p>Chýba vám tu odpoveď? Zavolajte na <a href="tel:+421902087495">0902 087 495</a>.</p>
-  </div>
-  <div class="faq card">
-    <details><summary>Čo dostanem v rozbore zadarmo?</summary><p>Ukážete nám, ako to robíte dnes, napríklad tabuľku, e-mail alebo formulár. Povieme vám, čo sa dá zjednodušiť, čím začať a či sa to vôbec oplatí. Potom dostanete písomný návrh s pevnou cenou a rozhodnete sa.</p></details>
-    <details><summary>Koľko to stojí?</summary><p>Automatizácie, weby, AI asistent, reporty aj softvér pre kovovýroby majú ceny priamo na webe. Softvér na mieru oceníme po rozbore. Ceny sú konečné, nie sme platiteľom DPH.</p></details>
-    <details><summary>Kedy sa platí?</summary><p>Softvér na mieru platíte po etapách, vždy až po odovzdaní etapy. Pri službách s mesačným paušálom sa zriadenie platí pred spustením a paušál mesačne vopred. Softvér pre kovovýroby má platbu rozdelenú na podpis a spustenie, podľa svojho cenníka.</p></details>
-    <details><summary>Čo ak po spustení niečo nefunguje?</summary><p>Prvých 30 dní po spustení opravujeme chyby zadarmo. Potom platí dohodnutá mesačná podpora, alebo vám opravu vopred oceníme.</p></details>
-    <details><summary>Treba kvôli tomu meniť náš ERP alebo účtovníctvo?</summary><p>Nie. Nadväzujeme na to, čo už používate, a údaje odovzdáme v tvare, ktorý vaše programy vedia načítať.</p></details>
-    <details><summary>Môže sa AI pomýliť?</summary><p>Áno. Preto AI len číta a pripravuje, čísla počíta pevný výpočet a dôležité kroky schvaľuje váš človek.</p></details>
-    <details><summary>Kde budú naše údaje?</summary><p>U vás alebo na serveri v EÚ, podľa dohody. Pri citlivých podkladoch podpíšeme najprv NDA.</p></details>
-  </div>
-</div></section>
-
+<section class="ota" id="caste-otazky"><div class="obal dv"><div><h2>Časté otázky</h2>
+    <p>Chýba vám tu odpoveď? Zavolajte na <a href="tel:+421902087495">0902 087 495</a>.</p></div><div><details><summary>Čo dostanem v rozbore zadarmo?</summary><p>Ukážete nám, ako to robíte dnes, napríklad tabuľku, e-mail alebo formulár. Povieme vám, čo sa dá zjednodušiť, čím začať a či sa to vôbec oplatí. Potom dostanete písomný návrh s pevnou cenou a rozhodnete sa.</p></details>
+<details><summary>Koľko to stojí?</summary><p>Automatizácie, weby, AI asistent, reporty aj softvér pre kovovýroby majú ceny priamo na webe. Softvér na mieru oceníme po rozbore. Ceny sú konečné, nie sme platiteľom DPH.</p></details>
+<details><summary>Kedy sa platí?</summary><p>Softvér na mieru platíte po etapách, vždy až po odovzdaní etapy. Pri službách s mesačným paušálom sa zriadenie platí pred spustením a paušál mesačne vopred. Softvér pre kovovýroby má platbu rozdelenú na podpis a spustenie, podľa svojho cenníka.</p></details>
+<details><summary>Čo ak po spustení niečo nefunguje?</summary><p>Prvých 30 dní po spustení opravujeme chyby zadarmo. Potom platí dohodnutá mesačná podpora, alebo vám opravu vopred oceníme.</p></details>
+<details><summary>Treba kvôli tomu meniť náš ERP alebo účtovníctvo?</summary><p>Nie. Nadväzujeme na to, čo už používate, a údaje odovzdáme v tvare, ktorý vaše programy vedia načítať.</p></details>
+<details><summary>Môže sa AI pomýliť?</summary><p>Áno. Preto AI len číta a pripravuje, čísla počíta pevný výpočet a dôležité kroky schvaľuje váš človek.</p></details>
+<details><summary>Kde budú naše údaje?</summary><p>U vás alebo na serveri v EÚ, podľa dohody. Pri citlivých podkladoch podpíšeme najprv NDA.</p></details></div></div></section>
+</div><svg class="vrs inv" viewBox="0 0 1600 330" preserveAspectRatio="none" aria-hidden="true"><path d="M-40 -20L-40 210 0 221 40 228 80 228 120 222 160 211 200 200 240 195 280 199 320 209 360 223 400 237 440 248 480 256 520 262 560 270 600 281 640 295 680 306 720 312 760 309 800 296 840 276 880 255 920 238 960 227 1000 222 1040 220 1080 219 1120 215 1160 209 1200 204 1240 201 1280 204 1320 212 1360 221 1400 226 1440 225 1480 215 1520 201 1560 188 1600 179 1640 177L1640 -20Z" fill="none" stroke="#060c18" stroke-opacity=".1" stroke-width="14"/><path d="M-40 -20L-40 210 0 221 40 228 80 228 120 222 160 211 200 200 240 195 280 199 320 209 360 223 400 237 440 248 480 256 520 262 560 270 600 281 640 295 680 306 720 312 760 309 800 296 840 276 880 255 920 238 960 227 1000 222 1040 220 1080 219 1120 215 1160 209 1200 204 1240 201 1280 204 1320 212 1360 221 1400 226 1440 225 1480 215 1520 201 1560 188 1600 179 1640 177L1640 -20Z" fill="var(--l0)"/><path d="M-40 -20L-40 174 0 182 40 183 80 179 120 169 160 160 200 154 240 156 280 164 320 177 360 191 400 202 440 210 480 215 520 222 560 230 600 241 640 251 680 257 720 256 760 245 800 228 840 209 880 191 920 180 960 175 1000 174 1040 173 1080 171 1120 167 1160 162 1200 159 1240 161 1280 166 1320 174 1360 180 1400 180 1440 173 1480 161 1520 148 1560 139 1600 136 1640 141L1640 -20Z" fill="none" stroke="#060c18" stroke-opacity=".1" stroke-width="14"/><path d="M-40 -20L-40 174 0 182 40 183 80 179 120 169 160 160 200 154 240 156 280 164 320 177 360 191 400 202 440 210 480 215 520 222 560 230 600 241 640 251 680 257 720 256 760 245 800 228 840 209 880 191 920 180 960 175 1000 174 1040 173 1080 171 1120 167 1160 162 1200 159 1240 161 1280 166 1320 174 1360 180 1400 180 1440 173 1480 161 1520 148 1560 139 1600 136 1640 141L1640 -20Z" fill="var(--l1)"/><path d="M-40 -20L-40 135 0 138 40 135 80 128 120 119 160 113 200 113 240 120 280 131 320 144 360 155 400 163 440 168 480 173 520 179 560 188 600 196 640 202 680 202 720 194 760 179 800 162 840 145 880 134 920 128 960 127 1000 128 1040 127 1080 124 1120 120 1160 117 1200 117 1240 121 1280 128 1320 133 1360 134 1400 130 1440 120 1480 108 1520 99 1560 96 1600 99 1640 108L1640 -20Z" fill="none" stroke="#060c18" stroke-opacity=".1" stroke-width="14"/><path d="M-40 -20L-40 135 0 138 40 135 80 128 120 119 160 113 200 113 240 120 280 131 320 144 360 155 400 163 440 168 480 173 520 179 560 188 600 196 640 202 680 202 720 194 760 179 800 162 840 145 880 134 920 128 960 127 1000 128 1040 127 1080 124 1120 120 1160 117 1200 117 1240 121 1280 128 1320 133 1360 134 1400 130 1440 120 1480 108 1520 99 1560 96 1600 99 1640 108L1640 -20Z" fill="var(--l2)"/><path d="M-40 -20L-40 92 0 91 40 85 80 78 120 72 160 71 200 76 240 85 280 97 320 107 360 115 400 120 440 124 480 129 520 135 560 142 600 147 640 148 680 142 720 130 760 115 800 100 840 88 880 83 920 81 960 82 1000 83 1040 81 1080 78 1120 75 1160 74 1200 77 1240 82 1280 87 1320 89 1360 86 1400 78 1440 68 1480 60 1520 56 1560 58 1600 65 1640 75L1640 -20Z" fill="none" stroke="#060c18" stroke-opacity=".1" stroke-width="14"/><path d="M-40 -20L-40 92 0 91 40 85 80 78 120 72 160 71 200 76 240 85 280 97 320 107 360 115 400 120 440 124 480 129 520 135 560 142 600 147 640 148 680 142 720 130 760 115 800 100 840 88 880 83 920 81 960 82 1000 83 1040 81 1080 78 1120 75 1160 74 1200 77 1240 82 1280 87 1320 89 1360 86 1400 78 1440 68 1480 60 1520 56 1560 58 1600 65 1640 75L1640 -20Z" fill="var(--l3)"/><path d="M-40 -20L-40 46 0 42 40 36 80 30 120 29 160 32 200 40 240 50 280 60 320 67 360 72 400 75 440 79 480 83 520 88 560 93 600 94 640 90 680 80 720 67 760 54 800 43 840 37 880 36 920 37 960 38 1000 37 1040 35 1080 33 1120 31 1160 33 1200 37 1240 41 1280 43 1320 42 1360 36 1400 28 1440 20 1480 16 1520 17 1560 22 1600 31 1640 40L1640 -20Z" fill="none" stroke="#060c18" stroke-opacity=".1" stroke-width="14"/><path d="M-40 -20L-40 46 0 42 40 36 80 30 120 29 160 32 200 40 240 50 280 60 320 67 360 72 400 75 440 79 480 83 520 88 560 93 600 94 640 90 680 80 720 67 760 54 800 43 840 37 880 36 920 37 960 38 1000 37 1040 35 1080 33 1120 31 1160 33 1200 37 1240 41 1280 43 1320 42 1360 36 1400 28 1440 20 1480 16 1520 17 1560 22 1600 31 1640 40L1640 -20Z" fill="var(--l4)"/></svg></div>
 <!-- KONTAKT -->
-<section class="sec" id="kontakt"><div class="wrap">
-  <div class="ask">
-    <div class="card dark ask-txt">
-      <h2>Napíšte, čo vám berie čas</h2>
-      <p>Rozbor je zadarmo a k ničomu vás nezaväzuje. Stačí pár viet vlastnými slovami.</p>
-      <ol class="mini">
-        <li>Do jedného pracovného dňa sa ozveme.</li>
-        <li>Prejdeme, ako to robíte dnes, a povieme, čo sa oplatí.</li>
-        <li>Dostanete písomný návrh s pevnou cenou.</li>
-      </ol>
-      <p class="direct"><a href="tel:+421902087495">0902 087 495</a><a href="mailto:office@axiona-group.sk">office@axiona-group.sk</a></p>
-    </div>
-    <div>
-      <form class="form card" id="askForm" data-zdroj="Web – úvodná stránka" data-pred="Dopyt z úvodnej stránky" novalidate>
-        <label><span>Meno a priezvisko</span><input id="aName" type="text" autocomplete="name" required></label>
-        <label><span>Firma</span><input id="aFirm" type="text" autocomplete="organization" required></label>
-        <label><span>E-mail</span><input id="aMail" type="email" autocomplete="email" required></label>
-        <label><span>Telefón</span><input id="aTel" type="tel" autocomplete="tel" required></label>
-        <label class="full"><span>Čo chcete vyriešiť <small>nepovinné</small></span><textarea id="aMsg" rows="4"></textarea></label>
-        <label class="hp" aria-hidden="true">Web firmy<input id="aHp" type="text" name="company_website" tabindex="-1" autocomplete="off"></label>
-        <p class="form-err" id="aErr" role="alert" hidden></p>
-        <button class="btn btn-big" type="submit">Poslať dopyt <svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
-        <p class="form-note">Telefónne číslo použijeme len pri tomto dopyte. Údaje spracúvame podľa <a href="/privacy.html">zásad ochrany osobných údajov</a>.</p>
-      </form>
-      <div class="sent card" id="askSent" hidden tabindex="-1">
-        <h3>Ďakujeme, dopyt máme.</h3>
-        <p>Ozveme sa vám do jedného pracovného dňa.</p>
-      </div>
-    </div>
-  </div>
-</div></section>
-
+<section class="kon" id="kontakt"><div><h2>Kvôli čomu sa svieti u vás?</h2>
+<form class="form1" id="askForm" data-zdroj="Web – úvodná stránka" data-pred="Dopyt z úvodnej stránky" novalidate>
+<div class="v1"><label for="aMsg">Napíšte to jednou vetou. Rozbor je zadarmo.</label><div class="bx"><textarea id="aMsg" rows="1" placeholder="Napríklad: každý večer prepisujem dopyty do Excelu"></textarea><button class="dalej" type="button">Ďalej</button></div></div>
+<div class="v2"><h3>Kam sa vám máme ozvať?</h3>
+<label>Meno a priezvisko<input id="aName" type="text" autocomplete="name" required></label>
+<label>Firma<input id="aFirm" type="text" autocomplete="organization" required></label>
+<label>E-mail<input id="aMail" type="email" autocomplete="email" required></label>
+<label>Telefón<input id="aTel" type="tel" autocomplete="tel" required></label>
+<label class="hp" aria-hidden="true">Web firmy<input id="aHp" type="text" name="company_website" tabindex="-1" autocomplete="off"></label>
+<p class="err" id="aErr" role="alert" hidden></p>
+<p class="no ods"><button type="submit">Poslať</button><span>Telefónne číslo použijeme len pri tomto dopyte. Údaje spracúvame podľa <a href="/privacy.html">zásad ochrany osobných údajov</a>.</span></p></div>
+</form>
+<div class="hot" id="askSent" hidden tabindex="-1"><h3>Ďakujeme, dopyt máme.</h3><p>Ozveme sa vám do jedného pracovného dňa.</p></div>
+<p class="stavs" aria-live="polite"></p>
+<p class="pri2">Radšej priamo? <a href="tel:+421902087495">0902 087 495</a> <a href="mailto:office@axiona-group.sk">office@axiona-group.sk</a></p></div></section>
 </main>
-
+<div class="ost"><div class="obal"><p>Pre koho:</p><a href="#kovovyroba">Kovovýroby</a><a href="#kancelaria">Kancelárie</a><a href="#sklad">Sklady a servisy</a><a href="#obchod">Obchody</a><a href="#realitka">Realitky</a><a href="#remeselnik">Remeselníci</a></div></div>
 <footer><div class="wrap">
   <div class="foot">
     <div>
@@ -542,7 +406,7 @@
       </ul>
     </div>
   </div>
-  <p class="legal">© 2026 Axiona Group s. r. o., Za Kaštieľom 1308/2, 053 11 Smižany. IČO 55 815 600, DIČ 2122102708, nie sme platiteľom DPH. Zapísaná v Obchodnom registri Mestského súdu Košice, oddiel Sro, vložka č. 57994/V.</p>
+  <p class="legal">© 2027 Axiona Group s. r. o., Za Kaštieľom 1308/2, 053 11 Smižany. IČO 55 815 600, DIČ 2122102708, nie sme platiteľom DPH. Zapísaná v Obchodnom registri Mestského súdu Košice, oddiel Sro, vložka č. 57994/V.</p>
 </div></footer>
 
 <div class="mcta" id="mcta"><a class="btn" href="#kontakt" data-cta="mobil">Rozbor zadarmo</a></div>
@@ -555,7 +419,11 @@
   </div>
 </div>
 
-<script src="/site.js?v=20270102b" defer></script>
-<script src="/mf.js?v=20270102b" defer></script>
+<script>window.UV={"chyba":"chýba, treba sa opýtať","neuv":"neuvedené","nic":"V tomto texte nie sú údaje, ktoré bývajú v dopyte. Skúste iný e-mail.","citaj":"Prečítať e-mail","uprav":"Upraviť text","skop":"Skopírované, vložte do Excelu","neskop":"Kopírovanie prehliadač nepovolil","hod":["hodina","hodiny","hodín"],"hodk":["hodinu","hodiny","hodín"],"rok":"mesačne, {x} za rok","veta":"Ručná práca nám berie asi {x} týždenne. Najviac ","pis":"Píšte a sledujte okná.","zhas":"Zhasína sa…","doma":"Všetci sú doma. Drôty pracujú ďalej."}</script>
+<script src="/site.js?v=20270102c" defer></script>
+<script src="/mf.js?v=20270102c" defer></script>
+<script src="/citaj.js?v=20270102c" defer></script>
+<script src="/uvod.js?v=20270102c" defer></script>
+<script src="/skuska.js?v=20270102c" defer></script>
 </body>
 </html>

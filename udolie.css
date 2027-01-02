@@ -1,0 +1,292 @@
+/* Axiona Group — vzhľad „Údolie“ (2027-01-02), spoločný pre všetky stránky.
+   Načíta sa za mf.css / site.css / skin.css / hlavicka.css a pred logo.css. Prepisuje farby, písmo, tvary,
+   hlavičku, úvod a pätičku. Úvodná stránka má navyše uvod.css. Logo je len v /logo.css (nemeniť). */
+/* Písmo Geologica (SIL OFL). Staré názvy rodín ukazujú na to isté písmo, aby ho dostali aj pôvodné pravidlá;
+   nápis v logu si písma určuje sám v /logo.css, ktoré sa načíta ako posledné. */
+@font-face{font-family:"Geologica";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/geologica-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Geologica";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/geologica-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Onest";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/geologica-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Onest";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/geologica-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/geologica-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/geologica-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/geologica-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/geologica-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root,:root[data-theme=light]{
+  --bg:#eef0ec;--card:#fbfaf6;--soft:#e2e6e1;--ink:#14223a;--muted:#465570;--line:#cdd3cf;
+  --navy:#14223a;--navy-2:#1d2f4e;--navy-ink:#f6eddd;--navy-muted:#b4c1d3;--navy-line:rgba(226,181,108,.24);
+  --gold:#7d5520;--amber:#e2b56c;--amber-soft:#f3e4c5;--amber-ink:#4a3208;--marker:#f6d79a;
+  --btn:#e2b56c;--btn-ink:#1b1405;--font:"Geologica",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --wrap:1320px;--r:3px;--r2:2px;--shadow:0 26px 34px -30px rgba(20,34,58,.55);
+  --dark:#eef0ec;--dark2:#fbfaf6;--dark3:#e2e6e1;--text:#14223a;--muted2:#33435e;
+  --accent:#e2b56c;--accent-text:#7d5520;--accent-light:#f3e4c5;--border:#cdd3cf;--border2:#cdd3cf;
+  --ink-rgb:20,34,58;--gold-rgb:226,181,108;--bg-rgb:238,240,236;--soft-btn:#f3e4c5;--soft-btn-ink:#4a3208;
+  --h-card:#fbfaf6;--h-soft:rgba(20,34,58,.09);--h-ink:#14223a;--h-muted:#465570;--h-line:#cdd3cf;--h-amber:#a5783a;--h-cta:#e2b56c;--h-cta-ink:#1b1405;
+  --wire:#a5783a;--krem:#f6eddd;--l0:#26395a;--l1:#4c6383;--l2:#8ba1b6;--l3:#c3ced6;--l4:#eef0ec;
+}
+:root[data-theme=dark]{
+  --bg:#0d1626;--card:#15213a;--soft:#1b2a47;--ink:#eaf0f8;--muted:#a9b7ca;--line:#2a3c5d;
+  --navy:#18274a;--navy-2:#22345a;--navy-ink:#f6eddd;--navy-muted:#b4c1d3;--navy-line:rgba(226,181,108,.24);
+  --gold:#e2b56c;--amber:#e2b56c;--amber-soft:#3a2f1b;--amber-ink:#f6deb0;--marker:#7a5b22;
+  --btn:#e2b56c;--btn-ink:#1b1405;--shadow:0 26px 34px -30px #000;
+  --dark:#0d1626;--dark2:#15213a;--dark3:#1b2a47;--text:#eaf0f8;--muted2:#c3cede;
+  --accent:#e2b56c;--accent-text:#e2b56c;--accent-light:rgba(226,181,108,.17);--border:#2a3c5d;--border2:#2a3c5d;
+  --ink-rgb:234,240,248;--gold-rgb:226,181,108;--bg-rgb:13,22,38;--soft-btn:#3a2f1b;--soft-btn-ink:#f6deb0;
+  --h-card:#15213a;--h-soft:rgba(234,240,248,.12);--h-ink:#eaf0f8;--h-muted:#a9b7ca;--h-line:#2a3c5d;--h-amber:#e2b56c;--h-cta:#e2b56c;--h-cta-ink:#1b1405;
+  --wire:#e2b56c;--l0:#22355a;--l1:#1c2c4b;--l2:#17243e;--l3:#121d33;--l4:#0d1626;
+}
+
+/* Základ */
+html body{font-family:var(--font);font-weight:300;font-size:17.5px;line-height:1.58;background:var(--bg);color:var(--ink)}
+html body main,html body>.hero{overflow-x:clip}
+html body h1,html body h2,html body h3,html body h4,html body .section-title,html body .doc-title,html body .cl-title{font-family:inherit;font-weight:400;letter-spacing:-.04em;line-height:1.04;text-wrap:balance}
+html body h2,html body .section-title,html body .contact-left .cl-title{font-size:clamp(33px,4.3vw,68px)}
+html body h3,html body h4{letter-spacing:-.025em;line-height:1.18}
+html body b,html body strong,html body th,html body dd,html body :is(.price-amount,.fw-title,.del-title,.problem-title,.uc-title,.step-title,.fs-title,.faq-q,.form-label,.price-name,.service-title){font-weight:500}
+html body p{text-wrap:pretty}
+html body{overflow-wrap:break-word}html:lang(de) body :is(h1,h2,h3,h4,.section-title,.cl-title,.doc-title,.btn-primary){hyphens:auto}
+html body ::selection{background:var(--mos,#e2b56c);color:#1b1405}
+html body :focus-visible{outline:3px solid var(--wire);outline-offset:4px;border-radius:2px}
+html body .wrap,html body .container,html body .footer-inner{max-width:none;width:min(1320px,100% - 80px);margin-inline:auto}
+
+/* Tlačidlá: mosadz, ostrejšie rohy */
+html body :is(.btn,.btn-primary,.form-submit,.sticky-cta-btn,.cookie-btn-accept,.cm-save-btn,.pill){border-radius:3px;background:var(--btn);color:var(--btn-ink);font-weight:500;font-size:17px;letter-spacing:-.005em;padding:15px 25px;box-shadow:none;transition:background-color .2s}
+html body :is(.btn,.btn-primary,.form-submit,.sticky-cta-btn,.cookie-btn-accept,.pill):hover{background:#f6cf8f;transform:none;box-shadow:none}
+html body .btn-sm,html body .pill{font-size:15.5px;padding:10px 17px}
+html body :is(.btn-line,.btn-ghost,.cookie-btn-reject,.cm-close-btn){border-radius:3px;background:transparent;color:inherit;font-weight:400;font-size:17px;padding:14px 24px;border:1.5px solid currentColor;box-shadow:none}
+html body :is(.btn-line,.btn-ghost,.cookie-btn-reject):hover{background:rgba(var(--ink-rgb),.08);box-shadow:none;transform:none}
+html body a.btn-primary[style],html body a.btn-ghost[style]{border-radius:3px!important}
+html body .btn .arr,html body .pill .arr{display:none}
+html body .link{font-weight:400;text-decoration-color:currentColor;text-decoration-thickness:1px;text-underline-offset:7px}
+html body .chip{border-radius:3px;font-weight:400}
+
+/* Hlavička */
+html body nav .nav-links a,html body nav .nav-more summary{font-size:16px;font-weight:300}
+html body nav .nav-links a[aria-current]{font-weight:400}
+html body nav .lang-switch a{font-weight:400;font-size:14px;border-radius:2px}
+html body nav .nav-drop{border-radius:3px;border:0;box-shadow:0 34px 50px -24px rgba(10,17,31,.6)}
+html body nav .nav-links .nav-drop a{border-radius:2px}
+html body nav .nav-end :is(.btn,.nav-cta,.nav-back){border-radius:3px;font-size:16px;font-weight:500;padding:11px 19px;line-height:1.3}
+html body nav .nav-end :is(.btn,.nav-cta):hover{background:#f6cf8f}
+html body :is(.top,body>nav){background:none}
+html body .top,html body>nav{position:sticky;top:0;z-index:50;height:80px;padding:0 max(40px,calc((100% - 1320px)/2));background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:none;-webkit-backdrop-filter:none;transition:background-color .3s}
+html body .top .wrap{width:100%;height:80px;padding:0;background:none}
+html body nav .logo.ax-logo{--logo-bg:var(--bg)}
+html body.sc:not(.pas) nav .logo.ax-logo{--logo-bg:#111b2f}
+html body.sc>.top,html body.sc>nav{margin-bottom:-80px}
+html body.sc:not(.pas)>.top,html body.sc:not(.pas)>nav{background:none}
+body.sc:not(.pas){--h-ink:#f6eddd;--h-soft:rgba(246,237,221,.16);--h-muted:#cdd7e4;--h-amber:#e2b56c}
+body.sc:not(.pas) .nav-drop{--h-ink:#14223a;--h-soft:rgba(20,34,58,.09)}
+:root[data-theme=dark] body.sc:not(.pas) .nav-drop{--h-ink:#eaf0f8;--h-soft:rgba(234,240,248,.12)}
+@media (max-width:1024px){
+  html body .top,html body>nav{padding:0 20px;height:72px}html body .top .wrap{height:72px}
+  html body.sc>.top,html body.sc>nav{margin-bottom:-72px}
+  html body nav .nav-links{border-radius:3px;border:0;box-shadow:0 34px 50px -24px rgba(10,17,31,.7)}
+  html body .top nav .nav-links{left:0;right:0}
+  html body nav .nav-drop{box-shadow:none}
+  body.sc:not(.pas) .nav-links{--h-ink:#14223a;--h-soft:rgba(20,34,58,.09)}
+  :root[data-theme=dark] body.sc:not(.pas) .nav-links{--h-ink:#eaf0f8}
+}
+
+/* Úvod: budova z údolia, pod ňou papierové vrstvy */
+.uv-kancelaria{--d:url(/img/udolie/kancelaria-den.webp);--n:url(/img/udolie/kancelaria-noc.webp);--dm:url(/img/udolie/kancelaria-den-m.webp);--nm:url(/img/udolie/kancelaria-noc-m.webp)}
+.uv-sklad{--d:url(/img/udolie/sklad-den.webp);--n:url(/img/udolie/sklad-noc.webp);--dm:url(/img/udolie/sklad-den-m.webp);--nm:url(/img/udolie/sklad-noc-m.webp)}
+.uv-hala{--d:url(/img/udolie/hala-den.webp);--n:url(/img/udolie/hala-noc.webp);--dm:url(/img/udolie/hala-den-m.webp);--nm:url(/img/udolie/hala-noc-m.webp)}
+.uv-obchod{--d:url(/img/udolie/obchod-den.webp);--n:url(/img/udolie/obchod-noc.webp);--dm:url(/img/udolie/obchod-den-m.webp);--nm:url(/img/udolie/obchod-noc-m.webp)}
+.uv-dom{--d:url(/img/udolie/dom-den.webp);--n:url(/img/udolie/dom-noc.webp);--dm:url(/img/udolie/dom-den-m.webp);--nm:url(/img/udolie/dom-noc-m.webp)}
+.uv-stodola{--d:url(/img/udolie/stodola-den.webp);--n:url(/img/udolie/stodola-noc.webp);--dm:url(/img/udolie/stodola-den-m.webp);--nm:url(/img/udolie/stodola-noc-m.webp)}
+.uv-uzol{--d:url(/img/udolie/uzol-den.webp);--n:url(/img/udolie/uzol-noc.webp);--dm:url(/img/udolie/uzol-den-m.webp);--nm:url(/img/udolie/uzol-noc-m.webp)}
+.uv-udolie{--d:url(/img/udolie/udolie-den.webp);--n:url(/img/udolie/udolie-noc.webp);--dm:url(/img/udolie/udolie-den-m.webp);--nm:url(/img/udolie/udolie-noc-m.webp)}
+.uv-dvojica{--d:url(/img/udolie/dvojica-den.webp);--n:url(/img/udolie/dvojica-noc.webp);--dm:url(/img/udolie/dvojica-den-m.webp);--nm:url(/img/udolie/dvojica-noc-m.webp)}
+.uv-namestie{--d:url(/img/udolie/namestie-den.webp);--n:url(/img/udolie/namestie-noc.webp);--dm:url(/img/udolie/namestie-den-m.webp);--nm:url(/img/udolie/namestie-noc-m.webp)}
+
+html body .hero.uv.uv,html body .hero-card.uv{position:relative;isolation:isolate;width:100%;max-width:none;margin:0;border-radius:0;background:#14203a;color:var(--krem);overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:min(880px,92vh)!important;padding:150px max(40px,calc((100% - 1320px)/2)) clamp(150px,17vw,270px)!important;text-align:left;
+  --text:#f6eddd;--muted:#d3dce8;--muted2:#d3dce8;--accent-text:#e2b56c;--border:rgba(246,237,221,.25);--border2:rgba(246,237,221,.25);--ink-rgb:246,237,221}
+html body .uv::before{content:"";position:absolute;inset:0;width:auto;height:auto;transform:none;z-index:-2;background:var(--d) 50% 50%/cover no-repeat;border-radius:0}
+:root[data-theme=dark] body .uv::before{background-image:var(--n)}
+html body .uv::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,17,31,.72),transparent 24%),linear-gradient(90deg,rgba(10,17,31,.94),rgba(10,17,31,.86) 36%,rgba(10,17,31,.5) 54%,transparent 74%)}
+html body .uv>.vrs{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(110px,14.5vw,236px);z-index:0;display:block}
+html body .uv :is(.hero-inner,.hero-txt){position:relative;z-index:1;align-self:flex-start;width:min(720px,54%);max-width:none;margin:0;padding:0;display:block;text-align:left;animation:none}
+html body .uv h1{font-size:clamp(38px,5vw,84px);letter-spacing:-.052em;line-height:1;color:var(--krem);margin:0;max-width:none;text-align:left}
+html body .uv h1 :is(span,em),html body .uv h1>span{color:inherit;font-style:normal}
+html body .uv :is(.eyebrow,.hero-badge){display:block;background:none;border:0;padding:0;margin:0 0 18px;color:var(--amber);font-size:18px;font-weight:400;line-height:1.35;border-radius:0;letter-spacing:-.01em}
+html body .uv :is(.eyebrow,.hero-badge)::before{display:none}
+html body .uv :is(.lead,.hero-sub){font-size:clamp(17.5px,1.4vw,21px);line-height:1.48;color:#dfe7f1;max-width:33em;margin:24px 0 0;text-align:left}
+html body .uv :is(.cta,.hero-actions){display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:14px 26px;margin:34px 0 0}
+html body .uv .btn,html body .uv .btn-primary{background:var(--amber);color:#1b1405;box-shadow:none}
+html body .uv .link{color:var(--krem)}
+html body .uv .btn-ghost{border:0;padding:14px 0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px;color:var(--krem)}
+html body .uv .btn-ghost:hover{background:none;color:var(--amber)}
+html body .uv :is(.hero-trust-bar,.hero-micro){display:grid;justify-content:start;gap:9px;margin:34px 0 0;padding:0 0 0 22px;border:0;border-left:1.5px solid var(--amber)}
+html body .uv :is(.trust-item,.micro-item){position:relative;display:block;background:none;border-radius:0;padding:0;font-size:16.5px;font-weight:300;color:#dfe7f1;text-align:left}
+html body .uv :is(.trust-item,.micro-item)::before{content:"";position:absolute;left:-27.5px;top:.45em;width:10px;height:10px;border-radius:50%;background:var(--amber);box-shadow:0 0 14px 3px rgba(226,181,108,.6)}
+html body .uv .trust-check{display:none}
+html body .uv .scene{display:none}
+html body .uv .hero-res{align-self:flex-start;position:relative;z-index:1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 22px;align-items:center;width:min(620px,57%);margin:38px 0 0;padding:0 0 0 22px;background:none;border:0;border-left:1.5px solid var(--amber);border-radius:0}
+html body .uv .hero-res .big{font-size:clamp(40px,4.2vw,66px);font-weight:400;letter-spacing:-.05em;color:var(--amber)}
+html body .uv .hero-res p+p{margin:0;font-size:16.5px;line-height:1.45;color:#dfe7f1}
+/* nové stránky: karta úvodu je vnútri .wrap spolu s pásmi pod ňou */
+html body .hero:has(.hero-card.uv){padding:0;width:100%}
+html body .hero:has(.hero-card.uv)>.wrap{width:100%}
+html body .hero>.wrap>:is(.prom,.facts,.resu-w){width:min(1320px,100% - 80px);margin-inline:auto}
+html body .resu-w{background:none!important;box-shadow:none!important;padding:0 0 0 24px;border:0;border-left:3px solid var(--wire);border-radius:0;color:var(--ink)!important;margin-top:44px!important;font-size:20px}
+html body .resu-w b{font-size:clamp(40px,4.6vw,72px);font-weight:400;letter-spacing:-.05em;color:var(--ink)!important}
+html body .uv .rl-hero-offer{background:none;border:0;padding:0;margin:24px 0 0;max-width:none;text-align:left}
+html body .uv .rl-hero-offer li{font-size:17px}
+html body .uv .rl-hero-note{text-align:left;margin:16px 0 0}
+html body .hero-card.uv.crm-hero{min-height:min(640px,76vh)!important}
+
+/* Právne texty */
+html body .doc-wrap{max-width:860px}html body .doc-wrap h2{font-size:clamp(23px,2.1vw,30px);letter-spacing:-.03em}html body .doc-title{font-size:clamp(36px,4.6vw,66px)}
+
+/* Sekcie */
+html body .sec{padding:clamp(70px,8.4vw,136px) 0 0}
+html body .sec:last-of-type{padding-bottom:clamp(70px,8.4vw,136px)}
+html body:not(.uvod) section:not(.hero):not(.sec):not([class*="uv"]){padding:clamp(48px,5.2vw,84px) 0}
+html body:not(.uvod) section[style]{background:transparent!important;border-color:transparent!important}
+html body .sec-h{max-width:940px;margin-bottom:clamp(30px,3.4vw,52px)}
+html body :is(.sec-h p,.section-sub){font-size:clamp(18px,1.4vw,21px);line-height:1.5;color:var(--muted);max-width:36em}
+
+/* Karty: papier bez zaoblenia */
+html body :is(.card,.for-who-card,.deliverable-card,.ref-card,.price-card,.price-custom,.price-rules,.problem-card,.case-card,.proof-item,.need-card,.service-card,.chat-preview,.animated-chat-wrap,.faq-list,.not-included,.not-for,.cookie-modal-box,.case-study,.case-result,.deliverables-note,.use-case,.flow-step,.rl-flow-wrap,.rl-offer,.rl-uc,.rl-prices,.rl-ba-col,.rl-calc,.rl-offer-benefits li,.rl-hero-offer,.rl-chain li,.rl-check,.highlight-box,.form-success,.resu,.konf-q,.konf-q li,.mail-in,.draw-box,.steps button,.trace-sum p,.demo-note,.lib-need,.formula,.calc label,.svc-6 a,.svc a,.proj-i img,.shot img,#sheet,.crm-dlg,.crm-card,.col){border-radius:3px}
+html body :is(.card,.for-who-card,.deliverable-card,.ref-card,.price-card,.price-custom,.price-rules,.problem-card,.case-card,.proof-item,.need-card,.service-card,.chat-preview,.animated-chat-wrap){border-color:transparent;box-shadow:var(--shadow)}
+html body :is(.card.light,.not-included,.not-for){box-shadow:none}
+html body :is(.price-card.featured,.card.dark,.rl-ba-col.after){background:var(--navy);color:var(--navy-ink);--text:#f6eddd;--muted:#b4c1d3;--muted2:#c9d3e1;--accent-text:#e2b56c;--border2:rgba(246,237,221,.2);--ink-rgb:246,237,221;--btn:#e2b56c;--btn-ink:#1b1405;border-color:transparent}
+html body :is(.ico,.del-icon,.problem-icon,.service-icon,.fs-icon){border-radius:50%;background:none;border:1.5px solid var(--wire);color:var(--wire);box-shadow:none}
+html body .dark .ico{border-color:var(--amber);color:var(--amber)}
+html body :is(.flow li::before,.path li::before,.step-num,.need-num,.rl-node-dot){font-weight:500}
+html body .flow li::before,html body .step-num{background:radial-gradient(circle at 35% 30%,#fff0cf,var(--amber) 48%,#a5783a);color:#1b1405}
+html body .steps-grid::before{background:var(--wire)}
+html body :is(.eyebrow,.kicker,.who,.price-tag,.case-segment-badge,.pane-h,.row em,.row em.mailed,.wf-s li,.reqs li,.stage-file,.mail-att,.cut-btn,.rl-tag){border-radius:2px;font-weight:400}
+html body .facts li{border:0;background:none;border-radius:0;padding:0 26px 0 0;font-weight:500;font-size:17px}
+html body .facts li::before{width:11px;height:11px;background:var(--wire)}
+html body .hero>.wrap>.facts{padding-top:8px}
+/* Zoznamy na drôte: uzol, čiara, text. Namiesto mriežky rovnakých kariet s ikonami. */
+html body :is(.problem-icon,.del-icon,.reads .ico,.kinds .ico,.for-who-card .fw-icon){display:none}
+html body :is(.problem-grid,.deliverables-grid,.for-who-grid,.need-grid,.reads,.flow,.kinds){gap:clamp(34px,3.6vw,56px) 0;margin-top:clamp(40px,4vw,64px)}
+html body :is(.problem-card,.deliverable-card,.for-who-card,.need-card,.reads li,.flow li,.kinds article){position:relative;display:block;background:none;border:0;border-top:2px solid var(--wire);border-radius:0;box-shadow:none;padding:30px clamp(20px,2.4vw,40px) 0 0}
+html body :is(.problem-card,.deliverable-card,.for-who-card,.need-card,.reads li,.flow li,.kinds article)::before{content:"";display:block;position:absolute;left:0;right:auto;top:-10px;width:18px;height:18px;margin:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff0cf,var(--amber) 48%,#a5783a)}
+html body :is(.problem-title,.del-title,.fw-title,.need-text strong,.reads h3,.flow h3,.kinds h3){display:block;min-height:0;font-size:clamp(19px,1.5vw,22px);font-weight:500;letter-spacing:-.025em;line-height:1.2;margin:0 0 9px;text-transform:none}
+html body :is(.problem-desc,.del-desc,.fw-desc,.need-text,.reads p,.flow p,.kinds p){font-size:16.5px;line-height:1.5;color:var(--muted);margin:0;max-width:30em}
+html body .reads small{font-size:15px;margin:-4px 0 8px}
+html body .kinds p+p{margin-top:10px}
+html body .need-num{display:none}
+html body .flow .who{position:static;display:inline-block;margin-top:14px;font-size:14.5px;padding:4px 10px}
+html body .steps-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+html body .steps-grid:has(.step-item:nth-child(5)){grid-template-columns:repeat(5,minmax(0,1fr))}
+html body .steps-grid::before{top:8px;left:0;right:0;height:2px;display:block}
+html body .step-item{display:block;text-align:left;padding:0 clamp(18px,2.2vw,36px) 0 0}
+html body .step-num{width:18px;height:18px;font-size:0;margin:0 0 20px}
+html body .step-title{font-size:clamp(19px,1.5vw,22px);letter-spacing:-.025em;margin-bottom:8px}
+html body .step-desc{font-size:16.5px;line-height:1.5;text-align:left}
+html body :is(.steps-note,.pricing-footnote,.pricing-note-top,.demo-restart-note,.rl-flow-note,.rl-ba-foot){text-align:left;font-style:normal;margin-inline:0;max-width:44em;font-size:16px}
+html body :is(.cs-block-text,.ref-text,.service-desc,.price-pitch,.pc-desc,.cl-desc,.not-for-item,.ni-item,.price-features li,.price-rules li,.deliverables-note p,.ticks li,.ticks-l li,.plain li,.plan li,.rule-list li,.solve p,.solve-l p,.uc-desc){font-size:16.5px}
+html body .price-amount :is(span,small){font-size:16px;letter-spacing:0;font-weight:300}
+html body .faq-q,html body .faq-a{text-align:left}
+html body #faq :is(.container,.container-sm),html body .container-sm{max-width:none!important;width:min(1320px,100% - 80px)!important}
+html body #faq .faq-list{max-width:none;margin-inline:0}
+html body .contact-left .cl-title{font-weight:400}
+html body em,html body i,html body .rl-hero-note{font-style:normal}
+html body .prom{border-radius:0;background:none;box-shadow:none;padding:0;gap:0 40px;margin-top:10px}
+html body .prom li{border:0;border-top:2px solid var(--ink);padding:20px 0 0}
+html body .prom b{font-size:21px;font-weight:500;letter-spacing:-.025em}
+html body .prom span{font-size:16.5px;color:var(--muted)}
+html body :is(.price-amount,.amt b,.steps button b,.out-row b,.trace-sum b,.pilot .big,.rl-price-amount){font-weight:400;letter-spacing:-.045em}
+html body .price-amount{font-size:clamp(38px,3.6vw,54px)}
+html body .wf-s li{background:var(--soft);font-weight:400}
+html body .wf-s li:last-child{background:var(--amber);color:#1b1405}
+html body .work-t em,html body .ref-link em{font-weight:400}
+html body .proj-i{background:linear-gradient(135deg,#ead9b9,#cdb78f);padding:clamp(14px,1.4vw,22px)}
+:root[data-theme=dark] body .proj-i{background:linear-gradient(135deg,#cdb58a,#a8906a)}
+html body .proj-i img{border-radius:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.3);max-height:none}
+
+/* Otázky: riadky bez rámu */
+html body :is(.faq,.faq-list){background:none;border:0;box-shadow:none;border-radius:0;padding:0}
+html body .faq details,html body .faq-item{border-top:1.5px solid rgba(var(--ink-rgb),.28);border-bottom:0}
+html body .faq details:last-child,html body .faq-item:last-child{border-bottom:1.5px solid rgba(var(--ink-rgb),.28)}
+html body .faq summary,html body .faq-q{font-size:clamp(18px,1.5vw,22px);font-weight:400;letter-spacing:-.015em;padding:20px 40px 20px 0}
+html body .faq details p,html body .faq-a{font-size:17px;max-width:44em}
+html body .faq-a{padding-left:0}
+
+/* Formuláre */
+html body :is(.form-input,.form-textarea,.chat-input,.form input,.form textarea,.form select){border-radius:2px;border:1.5px solid rgba(var(--ink-rgb),.3);background:#fff;color:#14223a;font-size:17px;font-weight:300}
+:root[data-theme=dark] body :is(.form-input,.form-textarea,.chat-input,.form input,.form textarea,.form select){background:#0f1a2e;color:#eaf0f8}
+html body :is(.form-input,.form-textarea,.chat-input,.form input,.form textarea):focus{border-color:var(--wire);outline:2px solid var(--wire);outline-offset:0}
+html body .chat-send{border-radius:3px}
+
+/* Pätička: nočné údolie */
+html body footer{position:relative;isolation:isolate;margin-top:clamp(70px,8vw,130px);padding:clamp(250px,31.5vw,520px) 0 44px;background:#0b1322;color:#fff;border:0;--text:#f6eddd;--muted:#b4c1d3;--muted2:#b4c1d3;--accent-text:#e2b56c;--border2:rgba(246,237,221,.2);--ink-rgb:246,237,221}
+html body footer::before{content:"";position:absolute;inset:0 0 auto;height:clamp(330px,42vw,700px);z-index:-1;background:linear-gradient(180deg,rgba(11,19,34,0) 42%,rgba(11,19,34,.82) 74%,#0b1322 97%),url(/img/udolie/udolie-noc.webp) 50% 92%/cover no-repeat}
+html body footer .ax-logo{--logo-bg:#0b1322}
+html body .foot{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px}
+html body .foot p{color:var(--muted);font-size:16px;margin-top:16px;max-width:30ch}
+html body .foot h3{margin-bottom:14px}
+html body .foot ul{display:grid;gap:10px;font-size:16px;list-style:none;padding:0;margin:0}
+html body .foot ul a{color:#c6d1e0;text-decoration:none}
+html body .foot ul a:hover{color:#fff;text-decoration:underline;text-underline-offset:5px}
+html body .legal{font-size:14.5px;line-height:1.6;color:var(--muted);margin:44px 0 0;padding-top:22px;border-top:1px solid rgba(246,237,221,.2);max-width:none}
+html body footer>.vrs{position:absolute;left:0;right:0;top:-1px;width:100%;height:clamp(90px,10vw,160px)}
+html body footer :is(h3,.footer-col-title){font-size:16px;font-weight:500;letter-spacing:-.01em;color:var(--krem)}
+html body footer :is(a,li){font-weight:300}
+html body footer .footer-bottom{border-color:rgba(246,237,221,.2)}
+html body #cookie-banner{border-radius:3px;border:0;box-shadow:0 34px 60px -24px rgba(10,17,31,.7)}
+html body #cookie-banner :is(.cookie-btn-accept,.cookie-btn-reject){font-size:15.5px;padding:11px 15px}
+html body .lang-hint{border-radius:3px;border:0}
+html body .sticky-cta{background:color-mix(in srgb,var(--bg) 94%,transparent);border:0}
+html body .mcta .btn{border-radius:3px}
+
+@media (max-width:1100px){
+  html body :is(.problem-grid,.need-grid,.flow,.reads){grid-template-columns:repeat(2,minmax(0,1fr))}
+  html body :is(.flow li,.reads li){padding-bottom:0}
+}
+@media (max-width:980px){
+  html body .foot{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html body .uv :is(.hero-inner,.hero-txt),html body .uv .hero-res{width:min(760px,78%)}
+}
+@media (max-width:720px){
+  html body{font-size:17px}
+  html body .wrap,html body .container,html body .footer-inner,html body .hero>.wrap>:is(.prom,.facts,.resu-w){width:calc(100% - 40px)}
+  html body .hero.uv.uv,html body .hero-card.uv{justify-content:flex-end;min-height:0!important;padding:min(98vw,430px) 20px 128px!important;background:#101a2e}
+  html body .uv::before{background-image:var(--dm);background-size:100% auto;background-position:50% 0;inset:0 0 auto;height:106vw}
+  :root[data-theme=dark] body .uv::before{background-image:var(--nm)}
+  html body .uv::after{background:linear-gradient(180deg,rgba(10,17,31,.66),transparent 110px),linear-gradient(180deg,transparent 54vw,#101a2e 104vw)}
+  html body .uv :is(.hero-inner,.hero-txt),html body .uv .hero-res{width:100%}
+  html body .uv h1{font-size:clamp(36px,10.4vw,56px)}
+  html body .uv h1 br{display:none}
+  html body .uv :is(.cta,.hero-actions){gap:12px 22px;margin-top:26px}
+  html body .uv .hero-res{grid-template-columns:minmax(0,1fr);gap:8px;margin-top:28px}
+  html body .hero-card.uv.crm-hero{min-height:0!important}
+  html body .prom{gap:26px;margin-top:24px}
+  html body #faq :is(.container,.container-sm),html body .container-sm{width:calc(100% - 40px)!important}
+  html body .foot{gap:34px 24px}html body .foot>div:first-child{grid-column:1/-1}
+  /* zvislý drôt */
+  html body :is(.problem-grid,.deliverables-grid,.for-who-grid,.need-grid,.reads,.flow,.kinds){grid-template-columns:minmax(0,1fr);gap:0}
+  html body .steps-grid,html body .steps-grid:has(.step-item:nth-child(5)){grid-template-columns:minmax(0,1fr)!important;gap:0}
+  html body .steps-grid::before{display:none}
+  html body :is(.problem-card,.deliverable-card,.for-who-card,.need-card,.reads li,.flow li,.kinds article,.step-item){border-top:0;border-left:2px solid var(--wire);margin-left:8px;padding:0 0 30px 26px}
+  html body :is(.problem-card,.deliverable-card,.for-who-card,.need-card,.reads li,.flow li,.kinds article)::before{left:-10px;top:2px}
+  html body .step-item{position:relative}html body .step-num{position:absolute;left:-10px;top:2px;margin:0}
+  html body :is(.problem-card,.deliverable-card,.for-who-card,.need-card,.reads li,.flow li,.kinds article,.step-item):last-child{padding-bottom:4px}
+  html body footer{padding-top:62vw}
+  html body footer::before{height:96vw;background-image:linear-gradient(180deg,rgba(11,19,34,0) 42%,rgba(11,19,34,.82) 74%,#0b1322 97%),url(/img/udolie/udolie-noc-m.webp)}
+  html body:not(.uvod) section:not(.hero):not(.sec):not([class*="uv"]){padding:56px 0}
+}
+
+/* Úvodná stránka: hlavička nad živou scénou (stav prepína uvod.js) */
+html body.uvod{background:#0d1626}
+html body.uvod .top{position:fixed;inset:0 0 auto;margin:0;background:none;transition:background-color .35s}
+html body.uvod.pas .top{background:color-mix(in srgb,var(--bg) 94%,transparent)}
+html body.uvod.dno .top{background:#0b1322}
+body.uvod:not(.pas){--h-muted:#33435e;--h-soft:rgba(20,34,58,.12)}
+html body.uvod:not(.pas) nav .logo.ax-logo{--logo-bg:#d9e2e7}
+body.uvod.noc:not(.pas){--h-ink:#f6eddd;--h-soft:rgba(246,237,221,.16);--h-muted:#cdd7e4;--h-amber:#e2b56c}
+html body.uvod.noc:not(.pas) nav .logo.ax-logo{--logo-bg:#111b2f}
+body.uvod.noc:not(.pas) .nav-drop{--h-ink:#14223a;--h-soft:rgba(20,34,58,.09)}
+:root[data-theme=dark] body.uvod:not(.pas) .nav-drop{--h-ink:#eaf0f8;--h-soft:rgba(234,240,248,.12)}
+@media (max-width:1024px){body.uvod.noc:not(.pas) .nav-links{--h-ink:#14223a;--h-soft:rgba(20,34,58,.09)}:root[data-theme=dark] body.uvod:not(.pas) .nav-links{--h-ink:#eaf0f8}}
+html body.uvod .lang-hint{top:92px;right:20px;bottom:auto;left:auto}
+html body.uvod footer{margin:0;padding:64px 0 44px}
+html body.uvod footer::before{display:none}
+@media (max-width:720px){html body.uvod footer{padding-bottom:60px}html body.uvod .lang-hint{top:auto;bottom:12px;left:12px;right:12px;max-width:none;justify-content:space-between}}
+@media (max-width:480px){html body nav .nav-end .nav-back{font-size:0;padding:0;width:42px;height:42px}}
+html body .not-for-item a{min-width:0;overflow-wrap:anywhere}

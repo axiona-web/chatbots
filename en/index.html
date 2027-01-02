@@ -7,7 +7,7 @@
 (function(){var h=location.hash.slice(1);if({ukazka:1,postup:1,cennik:1,otazky:1,dopyt:1,navratnost:1,pravidla:1,"pre-koho":1,riesite:1,kniznica:1,cita:1,rozpor:1}[h])location.replace("/en/mfgi/#"+h)})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#F5F7F8">
+<meta name="theme-color" content="#EEF0EC">
 <title>Axiona Group | Digital partner and software development</title>
 <meta name="description" content="Digital partner and software development for small and medium-sized businesses. Custom software, automation, quotes from drawings. Free analysis, fixed price.">
 <meta name="author" content="Axiona Group s. r. o.">
@@ -232,19 +232,21 @@
   ]
 }
 </script>
-<link rel="preload" href="/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/onest-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geologica-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geologica-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/mf.css?v=20261130a">
-<link rel="stylesheet" href="/firma.css?v=20270102b">
 <link rel="stylesheet" href="/hlavicka.css?v=1">
+<link rel="stylesheet" href="/uvod.css?v=20270102c">
+<link rel="stylesheet" href="/udolie.css?v=20270102c">
 <link rel="stylesheet" href="/logo.css?v=1">
 <!-- Google Analytics: načíta sa až po súhlase s analytickými cookies (bez súhlasu žiadny request na Google) -->
 <script>window.axionaLoadGA=function(){if(window.__gaLoaded)return;window.__gaLoaded=true;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("consent","default",{analytics_storage:"granted",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});gtag("js",new Date());gtag("config","G-TCK43PYDBN");var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-TCK43PYDBN";document.head.appendChild(s);};(function(){var c=(document.cookie.match(/(?:^|; )cookie_consent=([^;]*)/)||[])[1]||"";if(c==="all"||c.indexOf("analytics")!==-1)window.axionaLoadGA();})();</script>
-<script src="/theme.js?v=2" defer></script>
+<script src="/theme.js?v=3" defer></script>
 <link rel="alternate" type="text/markdown" href="/llms.txt" title="Axiona Group – summary for AI assistants">
 </head>
-<body>
-<a class="skip" href="#obsah">Skip to content</a>
+<body class="uvod">
+<a class="skip" href="#vysledok">Skip to content</a>
+<picture><source media="(max-width:600px)" srcset="/img/udolie/scena-den-m.webp"><img class="zalo" src="/img/udolie/scena-den.webp" width="2560" height="1440" alt="" fetchpriority="high"></picture><canvas id="scena" role="img" aria-label="Model of a valley with a factory hall, an office, a shop, a warehouse, a house and a barn, all linked by brass wires"></canvas>
 
 <header class="top"><nav class="wrap" aria-label="Main navigation">
   <a class="logo ax-logo" href="/en/" aria-label="Axiona Group, home page">
@@ -273,229 +275,91 @@
 </nav></header>
 
 <main id="obsah">
-
-<!-- ÚVOD -->
-<section class="hero"><div class="wrap">
-  <div class="hero-card hero-firma">
-    <div class="hero-txt">
-      <p class="eyebrow">Digital partner and software development</p>
-      <h1>What you do by hand today, <span>software can do for you.</span></h1>
-      <p class="lead">It reads documents, calculates quotes, records enquiries and reminds you of deadlines. We build custom software and automation for small and medium-sized businesses and connect them to the programs you already use.</p>
-      <div class="cta">
-        <a class="btn btn-big" href="#kontakt" data-cta="uvod-rozbor">Free analysis <svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
-        <a class="link" href="#praca" data-cta="uvod-praca">What already works in practice</a>
-      </div>
-    </div>
-    <figure class="hero-app">
-      <div class="app" role="img" aria-label="Illustration: this morning the software processed a website enquiry, a PDF invoice, a customer question and the weekly report. A quote is waiting for a person to approve it.">
-        <p class="app-h"><b>This morning</b><span>processed with no retyping</span></p>
-        <ul>
-          <li><b>Website enquiry</b><span>Contact saved to the CRM</span><em>Done</em></li>
-          <li><b>PDF invoice</b><span>Data ready for import</span><em>Done</em></li>
-          <li class="wait"><b>Quote</b><span>Calculated from the price list</span><em>Approve</em></li>
-          <li><b>Customer question</b><span>Answered by the AI assistant</span><em>Done</em></li>
-          <li><b>Weekly report</b><span>Sent to management</span><em>Done</em></li>
-        </ul>
-      </div>
-      <figcaption>Illustration: software does the routine, the decision stays with you.</figcaption>
-    </figure>
-  </div>
-  <ul class="prom card">
-    <li><b>A reply within 1 working day</b><span>Write to us and we’ll get back to you within one working day at the latest.</span></li>
-    <li><b>A fixed price, no extra charges</b><span>The amount in the written proposal stands. Anything you want on top, we price in advance.</span></li>
-    <li><b>You pay after delivery</b><span>We split custom software into stages. The invoice comes once a stage is finished.</span></li>
-    <li><b>30 days of free fixes</b><span>If an error turns up after launch, we fix it at no charge.</span></li>
-  </ul>
-</div></section>
-
+<!-- PRÍBEH: od dňa do rána -->
+<div class="pribeh"><div class="ok">
+<section class="vr na v-den on" data-k="den"><h1 class="nt"><span>What you do by hand today,</span> <span>software can do for you.</span></h1><div class="sp"><div><a class="dk" href="#vysledok"><b>90%</b> <span>less time spent preparing a quote in a pilot at a Slovak metal fabricator</span></a><p>We are a digital partner for small and medium-sized businesses. We build custom software and automation and connect them to the programs you already use.</p></div><a class="tl" href="#kontakt" data-cta="uvod-rozbor">Free analysis</a></div></section>
+<section class="vr na v-vecer" data-k="vecer"><h2 class="nt">Evening. The lights are still on.</h2><p>Someone is retyping enquiries, finishing quotes, looking for invoices.</p></section>
+<section class="vr na v-noc" data-k="noc"><h2 class="nt"><span>You go home.</span> <span>The software keeps working.</span></h2></section>
+<section class="vr st " data-k="s5"><div><h2>Custom software</h2><p class="k">For when off-the-shelf software does not fit the way you really work.</p><ul class="zap"><li><b>21:52</b>An invoice arrives by e-mail</li><li>Data read, the total adds up</li><li>Ready to import into the accounting software</li></ul><p class="c">Free analysis, then a fixed price</p><button class="tl" type="button" data-skus>Try it on an e-mail</button><a href="#kontakt" data-cta="pribeh-softver">I’d like a free analysis</a></div></section>
+<section class="vr st " data-k="s6"><div><h2>Automation</h2><p class="k">For when you have the software, but someone still moves the data between programs by hand.</p><ul class="zap"><li><b>22:40</b>An enquiry from the website form</li><li>Saved in the CRM, confirmation sent to the customer</li><li>The salesperson has a task for the morning</li></ul><p class="c">From €290 and €39 a month</p><a href="#kontakt" data-cta="pribeh-automatizacie">I want this too</a></div></section>
+<section class="vr st pr" data-k="s3"><div><h2>Quotes for metal fabricators</h2><p class="k">Our ready-made software for companies that cut and bend sheet metal.</p><ul class="zap"><li><b>1:05</b>An e-mail with a drawing of a bracket</li><li>Material, thickness and quantity read</li><li>The quote is waiting for the estimator’s approval</li></ul><p class="pil">In the pilot, 90% less time spent preparing a quote.</p><p class="c">First enquiry free, pilot €990</p><a href="/en/mfgi/#ukazka" data-cta="pribeh-kovovyroby">Try it on your own drawing</a></div></section>
+<section class="vr na v-rano" data-k="rano"><h2 class="nt">By morning, it’s done.</h2><p>Click the business that is most like yours.</p><div class="zoz"><button type="button" data-b="3">Metal fabricator</button><button type="button" data-b="5">Office</button><button type="button" data-b="6">Warehouse and service</button><button type="button" data-b="4">Shop</button><button type="button" data-b="1">Real estate agency</button><button type="button" data-b="2">Tradesperson</button></div></section>
+<button class="bud" type="button" data-b="3" data-y="-.11"><span>Metal fabricator</span></button><button class="bud" type="button" data-b="5" data-y="-.13"><span>Office</span></button><button class="bud" type="button" data-b="6" data-y="-.1"><span>Warehouse and service</span></button><button class="bud" type="button" data-b="4" data-y="-.08"><span>Shop</span></button><button class="bud" type="button" data-b="1" data-y="-.07"><span>Real estate agency</span></button><button class="bud" type="button" data-b="2" data-y="-.08"><span>Tradesperson</span></button>
+<div class="kar" role="dialog" aria-label="What we do for you" aria-hidden="true"><button class="zav" type="button" aria-label="Close">×</button><article data-b="3" hidden><h3>Quotes for metal fabricators</h3><p>The software reads an enquiry from e-mail, Excel, PDF, DXF, DWG and STEP and calculates the price from the cutting length, the bends and your rates. Your estimator checks and approves it.</p><p class="c">First enquiry free, pilot €990</p><a class="tl" href="#kontakt" data-cta="budova">Write to us</a><a href="/en/mfgi/">Details</a></article><article data-b="5" hidden><h3>Custom software</h3><p>For when off-the-shelf software does not fit the way you really work. Internal applications for quotes, calculations, records and approvals, connected to your ERP, CRM, spreadsheets and website.</p><p class="c">Free analysis, then a fixed price</p><a class="tl" href="#kontakt" data-cta="budova">Write to us</a><a href="/en/software-development/">Details</a></article><article data-b="6" hidden><h3>Automation</h3><p>For when you have the software, but someone still moves the data between programs by hand. Enquiries are recorded automatically, replies go out at once and regular summaries arrive by e-mail.</p><p class="c">From €290 and €39 a month</p><a class="tl" href="#kontakt" data-cta="budova">Write to us</a><a href="/en/automation/">Details</a></article><article data-b="4" hidden><h3>AI assistant for your website</h3><p>Answers your customers at once, evenings and weekends included, and e-mails you the enquiry with contact details.</p><p class="c">From €90 and €29 a month</p><a class="tl" href="#kontakt" data-cta="budova">Write to us</a><a href="/en/ai-chatbots/">Details</a></article><article data-b="1" hidden><h3>For real estate agencies</h3><p>A website assistant that answers people interested in a property, and every enquiry recorded in one place.</p><p class="c">A real estate demo is ready to try</p><a class="tl" href="#kontakt" data-cta="budova">Write to us</a><a href="/en/ai-chatbots/">Details</a></article><article data-b="2" hidden><h3>Websites</h3><p>A website that makes it clear at once what you do, where, and how to call you. Also for a one-person business that does good work.</p><p class="c">From €490 and €19 a month</p><a class="tl" href="#kontakt" data-cta="budova">Write to us</a><a href="/en/websites/">Details</a></article></div>
+<div class="skus" role="dialog" aria-label="Try it on an e-mail" aria-hidden="true"><button class="zav" type="button" aria-label="Close">×</button><header><h3>Paste an enquiry like the ones you get</h3><div class="vz"><button type="button" data-v="x">Your own e-mail</button><button type="button" data-v="0" aria-pressed="true">Windows</button><button type="button" data-v="1">Sheet metal</button><button type="button" data-v="2">Flat</button></div></header><div class="dva"><div class="list"><pre></pre><textarea hidden aria-label="E-mail text" placeholder="Paste the text of an e-mail here, for example an enquiry from a customer."></textarea><button class="upr" type="button">Edit text</button></div><div class="vyc"><table><tbody></tbody></table><button class="kop" type="button">Copy to Excel</button></div><div class="od"><h4>Suggested reply</h4><p class="odp"></p></div></div><p class="pozn2">A simplified demo based on fixed rules. The text stays in your browser and is not sent anywhere. Our software for companies also reads attachments, scans and drawings.</p></div>
+<a class="presk" href="#vysledok">Skip the story</a><div class="kor on"><nav class="kol" aria-label="Parts of the story"><a href="#" data-c="den" data-na="0.03" style="--x:0%">Day</a><a href="#" data-c="vecer" data-na="0.155" style="--x:15.0%">Evening</a><a href="#" data-c="noc" data-na="0.29" style="--x:28.5%">Night</a><a href="#" data-c="s5" data-na="0.445" style="--x:44.0%">Custom software</a><a href="#" data-c="s6" data-na="0.6" style="--x:59.5%">Automation</a><a href="#" data-c="s3" data-na="0.75" style="--x:74.5%">Metal fabrication</a><a href="#" data-c="rano" data-na="0.94" style="--x:93.0%">Morning</a></nav><p class="hod" aria-hidden="true"><b>16:40</b></p></div>
+</div></div>
+<div class="dole"><div class="hore"><svg class="vrs" viewBox="0 0 1600 330" preserveAspectRatio="none" aria-hidden="true"><path d="M-40 350L-40 135 0 141 40 145 80 143 120 135 160 123 200 110 240 103 280 103 320 110 360 122 400 131 440 136 480 133 520 126 560 116 600 107 640 101 680 96 720 89 760 78 800 62 840 43 880 26 920 16 960 17 1000 26 1040 42 1080 59 1120 74 1160 83 1200 89 1240 93 1280 100 1320 109 1360 120 1400 127 1440 129 1480 124 1520 115 1560 105 1600 99 1640 102L1640 350Z" fill="none" stroke="#060c18" stroke-opacity=".1" stroke-width="14"/><path d="M-40 350L-40 135 0 141 40 145 80 143 120 135 160 123 200 110 240 103 280 103 320 110 360 122 400 131 440 136 480 133 520 126 560 116 600 107 640 101 680 96 720 89 760 78 800 62 840 43 880 26 920 16 960 17 1000 26 1040 42 1080 59 1120 74 1160 83 1200 89 1240 93 1280 100 1320 109 1360 120 1400 127 1440 129 1480 124 1520 115 1560 105 1600 99 1640 102L1640 350Z" fill="var(--l0)"/><path d="M-40 350L-40 181 0 185 40 185 80 179 120 168 160 157 200 149 240 147 280 153 320 163 360 172 400 178 440 176 480 170 520 161 560 152 600 145 640 140 680 134 720 126 760 112 800 96 840 81 880 71 920 70 960 77 1000 92 1040 108 1080 122 1120 132 1160 137 1200 141 1240 146 1280 153 1320 162 1360 169 1400 172 1440 169 1480 161 1520 152 1560 146 1600 146 1640 154L1640 350Z" fill="none" stroke="#060c18" stroke-opacity=".1" stroke-width="14"/><path d="M-40 350L-40 181 0 185 40 185 80 179 120 168 160 157 200 149 240 147 280 153 320 163 360 172 400 178 440 176 480 170 520 161 560 152 600 145 640 140 680 134 720 126 760 112 800 96 840 81 880 71 920 70 960 77 1000 92 1040 108 1080 122 1120 132 1160 137 1200 141 1240 146 1280 153 1320 162 1360 169 1400 172 1440 169 1480 161 1520 152 1560 146 1600 146 1640 154L1640 350Z" fill="var(--l1)"/><path d="M-40 350L-40 225 0 226 40 221 80 213 120 203 160 195 200 192 240 196 280 204 320 213 360 219 400 219 440 214 480 205 520 197 560 189 600 184 640 180 680 173 720 162 760 149 800 135 840 126 880 124 920 129 960 142 1000 157 1040 170 1080 180 1120 186 1160 189 1200 192 1240 198 1280 205 1320 211 1360 215 1400 213 1440 207 1480 199 1520 193 1560 192 1600 197 1640 207L1640 350Z" fill="none" stroke="#060c18" stroke-opacity=".1" stroke-width="14"/><path d="M-40 350L-40 225 0 226 40 221 80 213 120 203 160 195 200 192 240 196 280 204 320 213 360 219 400 219 440 214 480 205 520 197 560 189 600 184 640 180 680 173 720 162 760 149 800 135 840 126 880 124 920 129 960 142 1000 157 1040 170 1080 180 1120 186 1160 189 1200 192 1240 198 1280 205 1320 211 1360 215 1400 213 1440 207 1480 199 1520 193 1560 192 1600 197 1640 207L1640 350Z" fill="var(--l2)"/><path d="M-40 350L-40 266 0 264 40 257 80 248 120 241 160 238 200 240 240 246 280 254 320 260 360 262 400 258 440 250 480 242 520 235 560 229 600 225 640 220 680 212 720 201 760 190 800 181 840 178 880 182 920 192 960 205 1000 218 1040 228 1080 234 1120 236 1160 239 1200 242 1240 248 1280 253 1320 257 1360 257 1400 252 1440 245 1480 240 1520 238 1560 241 1600 249 1640 260L1640 350Z" fill="none" stroke="#060c18" stroke-opacity=".1" stroke-width="14"/><path d="M-40 350L-40 266 0 264 40 257 80 248 120 241 160 238 200 240 240 246 280 254 320 260 360 262 400 258 440 250 480 242 520 235 560 229 600 225 640 220 680 212 720 201 760 190 800 181 840 178 880 182 920 192 960 205 1000 218 1040 228 1080 234 1120 236 1160 239 1200 242 1240 248 1280 253 1320 257 1360 257 1400 252 1440 245 1480 240 1520 238 1560 241 1600 249 1640 260L1640 350Z" fill="var(--l3)"/><path d="M-40 350L-40 306 0 301 40 294 80 287 120 283 160 284 200 289 240 296 280 302 320 304 360 301 400 295 440 287 480 280 520 275 560 271 600 267 640 261 680 252 720 243 760 235 800 232 840 235 880 243 920 254 960 266 1000 275 1040 281 1080 284 1120 285 1160 287 1200 291 1240 296 1280 299 1320 300 1360 297 1400 291 1440 286 1480 283 1520 286 1560 292 1600 301 1640 309L1640 350Z" fill="none" stroke="#060c18" stroke-opacity=".1" stroke-width="14"/><path d="M-40 350L-40 306 0 301 40 294 80 287 120 283 160 284 200 289 240 296 280 302 320 304 360 301 400 295 440 287 480 280 520 275 560 271 600 267 640 261 680 252 720 243 760 235 800 232 840 235 880 243 920 254 960 266 1000 275 1040 281 1080 284 1120 285 1160 287 1200 291 1240 296 1280 299 1320 300 1360 297 1400 291 1440 286 1480 283 1520 286 1560 292 1600 301 1640 309L1640 350Z" fill="var(--l4)"/></svg></div><div class="telo">
+<section class="vys" id="vysledok"><div class="obal"><h2>90% less time spent preparing a quote</h2><div class="por cak"><div><i></i><b>Preparing a quote: before</b></div><div class="k"><i></i><b>With the software</b></div></div><div class="pz"><p>A pilot at a Slovak metal fabricator. The software reads the e-mail and the drawings and prepares the calculation; the estimator checks and approves it.</p><p>This is the result of a single pilot. We’ll use your own enquiries to find out how much time you would save.</p></div><button class="tl" type="button" data-skus>Try it on your own e-mail</button></div></section>
 <!-- RIEŠENIA -->
-<section class="sec" id="riesenia"><div class="wrap">
-  <div class="sec-h">
-    <h2>What we do for you</h2>
-    <p>We start with whatever takes up most of your time today.</p>
-  </div>
-  <div class="offers">
-    <article class="card dark sol-c">
-      <h3>Custom software</h3>
-      <p>For when off-the-shelf software does not fit the way you really work.</p>
-      <ul class="ticks">
-        <li><b>Internal applications</b> for quotes, calculations, records and approvals</li>
-        <li><b>Document reading</b> from e-mail, Excel, PDFs, scans and drawings</li>
-        <li><b>Integrations</b> between ERP, CRM, spreadsheets and your website</li>
-      </ul>
-      <p class="price">free analysis, then a fixed price</p>
-      <a class="btn" href="/en/software-development/">How we build software <svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
-    </article>
-    <article class="card sol-c">
-      <h3>Automation</h3>
-      <p>For when you have the software, but a person carries the data between programs.</p>
-      <ul class="ticks-l">
-        <li><b>Enquiries</b> from your website and e-mail go into the CRM or a spreadsheet by themselves</li>
-        <li><b>Replies and alerts</b> go out at once, evenings and weekends included</li>
-        <li><b>Regular summaries</b> arrive by e-mail, with nothing to piece together in Excel</li>
-      </ul>
-      <p class="price">from €290 and €39 a month</p>
-      <a class="btn" href="/en/automation/">See automation <svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
-    </article>
-    <article class="card sol-c">
-      <h3>Quotes for metal fabricators</h3>
-      <p>MFGI, our ready-made software for companies that cut and bend sheet metal.</p>
-      <ul class="ticks-l">
-        <li><b>Reads the enquiry</b> from e-mail, Excel, PDF, DXF, DWG and STEP</li>
-        <li><b>Calculates the price</b> from the cutting length, the bends and your rates</li>
-        <li><b>Your estimator</b> checks and approves the quote</li>
-      </ul>
-      <p class="price">first enquiry free, pilot €990</p>
-      <a class="btn" href="/en/mfgi/">Try it on a drawing <svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
-    </article>
-  </div>
-  <h3 class="more-h">We also do</h3>
-  <ul class="svc svc-5">
-    <li><a href="/en/ai-chatbots/"><b>AI website assistant</b><em>from €90 and €29 a month</em></a></li>
-    <li><a href="/en/websites/"><b>Websites</b><em>from €490 and €19 a month</em></a></li>
-    <li><a href="/en/data-reporting/"><b>Data and reports</b><em>from €390 and €39 a month</em></a></li>
-    <li><a href="/en/website-audit/"><b>Website audit</b><em>quick audit free, full audit €190</em></a></li>
-  </ul>
-</div></section>
-
-<!-- Z PRAXE -->
-<section class="sec" id="praca"><div class="wrap">
-  <div class="sec-h">
-    <h2>What already works in practice</h2>
-  </div>
-  <div class="proofs">
-    <article class="card dark pilot">
-      <p class="kicker">Pilot at a Slovak metal fabricator</p>
-      <p class="big">90%</p>
-      <h3>less time spent preparing a quote</h3>
-      <p>The software reads the e-mail and the drawings and prepares the calculation. The estimator checks it and approves the quote.</p>
-      <p class="note">This is the result of a single pilot. We’ll find out how much time you would save on your own enquiries.</p>
-      <a class="btn" href="/en/mfgi/">How it works <svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
-    </article>
-    <a class="work card" href="https://poistkapodlupou.sk/" target="_blank" rel="noopener" hreflang="sk">
-      <img src="/img/ref-poistka-pod-lupou.webp" width="1200" height="760" loading="lazy" alt="Home page of the Poistka pod Lupou website: a small house and a shield under a magnifying glass, with a button to have a policy checked.">
-      <span class="work-t"><em>Insurance and finance website</em><b>Poistka pod Lupou</b><span>AI reads an uploaded insurance policy and shows what it covers. People can also compare two policies and work out the sum insured. Website in Slovak.</span></span>
-    </a>
-    <div class="work card">
-      <img src="/img/ref-nalepka.webp" width="1200" height="760" loading="lazy" alt="Home page of handyman František Nálepka’s website with buttons to call him or message him on WhatsApp.">
-      <span class="work-t"><em>Website for a sole trader, not launched yet</em><b>František Nálepka, handyman</b><span>Services, examples of his work, and a phone call or WhatsApp message in one tap. Website in Slovak.</span></span>
-    </div>
-  </div>
-  <p class="more-l"><a class="link" href="/en/our-work/#automatizacie">See the automations we have built, too</a></p>
-</div></section>
-
+<section class="rie" id="riesenia"><div class="obal"><h2>What we do for you</h2><ul class="hl3">
+<li><a href="/en/software-development/"><b>Custom software</b><span>Internal applications, document reading and integrations between your ERP, CRM, spreadsheets and website.</span><em>Free analysis, then a fixed price</em></a></li>
+<li><a href="/en/automation/"><b>Automation</b><span>Enquiries, replies, alerts and regular summaries that take care of themselves.</span><em>From €290 and €39 a month</em></a></li>
+<li><a href="/en/mfgi/"><b>Quotes for metal fabricators</b><span>Ready-made software: from an enquiry with drawings it prepares a price based on your machines and rates.</span><em>First enquiry free, pilot €990</em></a></li>
+</ul><ul class="hl5">
+<li><a href="/en/ai-chatbots/"><b>AI assistant for your website</b><em>from €90 and €29 a month</em></a></li>
+<li><a href="/en/websites/"><b>Websites</b><em>from €490 and €19 a month</em></a></li>
+<li><a href="/en/data-reporting/"><b>Data and reporting</b><em>from €390 and €39 a month</em></a></li>
+<li><a href="/en/website-audit/"><b>Website audit</b><em>quick audit free, full audit €190</em></a></li>
+</ul></div></section>
+<!-- KOĽKO HODÍN -->
+<section class="hdn" id="hodiny"><div class="obal"><h2>How many hours are your lights on?</h2><div class="ov"><label><b><output id="oh">12</output></b>Manual work per week, for the whole company<input id="ih" type="range" min="1" max="60" value="12"></label><label><b><output id="oc">€15</output></b>Cost of an hour of work, including employer contributions<input id="ic" type="range" min="8" max="60" value="15"></label><p class="vysl"><b id="ov">€780</b><span id="or">a month, €9,360 a year</span></p><p class="poz">Hours × cost per hour × 52 weeks ÷ 12. The starting figures are only an example; set your own. After the analysis we will tell you how much of it can be saved.</p><a class="tl" href="#kontakt" id="oz" data-cta="hodiny">Send it for a free analysis</a></div><div class="dm" aria-hidden="true"><div class="str"></div><div class="ste"><i data-o="15"></i><i data-o="19"></i><i data-o="6"></i><i data-o="46"></i><i data-o="25"></i><i data-o="30"></i><i data-o="9"></i><i data-o="5"></i><i data-o="4"></i><i data-o="1"></i><i data-o="55"></i><i data-o="35"></i><i data-o="18"></i><i data-o="3"></i><i data-o="14"></i><i data-o="33"></i><i data-o="34"></i><i data-o="23"></i><i data-o="17"></i><i data-o="11"></i><i data-o="57"></i><i data-o="16"></i><i data-o="13"></i><i data-o="50"></i><i data-o="38"></i><i data-o="41"></i><i data-o="12"></i><i data-o="10"></i><i data-o="58"></i><i data-o="53"></i><i data-o="20"></i><i data-o="27"></i><i data-o="42"></i><i data-o="40"></i><i data-o="2"></i><i data-o="31"></i><i data-o="32"></i><i data-o="21"></i><i data-o="44"></i><i data-o="48"></i><i data-o="7"></i><i data-o="52"></i><i data-o="24"></i><i data-o="59"></i><i data-o="8"></i><i data-o="36"></i><i data-o="37"></i><i data-o="29"></i><i data-o="51"></i><i data-o="0"></i><i data-o="26"></i><i data-o="54"></i><i data-o="56"></i><i data-o="43"></i><i data-o="39"></i><i data-o="22"></i><i data-o="49"></i><i data-o="45"></i><i data-o="47"></i><i data-o="28"></i><div class="pri"></div></div><div class="zem"></div></div></div></section>
+<!-- REFERENCIE -->
+<section class="ref" id="referencie"><span id="praca"></span><div class="obal"><h2>What we’ve already built</h2><div class="tab"><figure class="bb"><a href="https://poistkapodlupou.sk/" target="_blank" rel="noopener" hreflang="sk" tabindex="-1" aria-hidden="true"><span class="ram"><img src="/img/ref-poistka-pod-lupou.webp" width="1200" height="760" alt="Homepage of the Poistka pod Lupou website" loading="lazy"></span></a><div class="nh"></div><figcaption><h3>Poistka pod Lupou</h3><p>Insurance and finance website. AI reads an uploaded insurance policy and shows what it covers. Website in Slovak.</p><p><a href="https://poistkapodlupou.sk/" target="_blank" rel="noopener" hreflang="sk">Open the website</a></p></figcaption></figure><figure class="bb"><span class="ram"><img src="/img/ref-nalepka.webp" width="1200" height="760" alt="Homepage of handyman František Nálepka’s website" loading="lazy"></span><div class="nh"></div><figcaption><h3>František Nálepka, handyman</h3><p>Website for a sole trader, not launched yet. Services, examples of his work and contact in one tap. Website in Slovak.</p></figcaption></figure></div>
+<div class="wfl"><h3 class="v">Automations and workflows</h3><p>We built them for our own operations. We can set up a similar process for you.</p><ul>
+<li><b>Website enquiries without retyping</b><ol><li>Form or AI assistant</li><li>E-mail</li><li>Row in a spreadsheet</li></ol></li>
+<li><b>Reply with a PDF audit</b><ol><li>The customer replies “yes”</li><li>AI goes through their website</li><li>PDF by e-mail</li></ol></li>
+<li><b>Weekly traffic report</b><ol><li>Google Analytics and Search Console</li><li>Summary with alerts</li><li>E-mail</li></ol></li>
+</ul><a class="tl" href="/en/our-work/">All references and demos</a></div></div></section>
 <!-- VYSKÚŠAJTE -->
-<section class="sec" id="vyskusajte"><div class="wrap">
-  <div class="sec-h">
-    <h2>Try it right away</h2>
-    <p>No registration, directly in your browser.</p>
-  </div>
-  <div class="works works-3">
-    <a class="work card" href="/en/our-work/crm/">
-      <img src="/img/ukazka-crm-en.webp" width="1200" height="760" loading="lazy" alt="CRM: enquiries sorted into stages from a new enquiry to an order, with today’s tasks at the top.">
-      <span class="work-t"><b>CRM for enquiries</b><span>Every enquiry from first contact to order, and today’s tasks, in one place.</span></span>
-    </a>
-    <a class="work card" href="/en/ai-chatbots/#demo">
-      <img src="/img/ukazka-ai-asistent-en.webp" width="1100" height="487" loading="lazy" alt="AI assistant: a conversation with a prospect and four automatic steps after they leave their contact details.">
-      <span class="work-t"><b>AI assistant for your website</b><span>Three assistants to try: a real estate agency, a financial adviser and customer support.</span></span>
-    </a>
-    <a class="work card" href="/obaly-check/" hreflang="sk">
-      <img src="/img/ukazka-obaly-check.webp" width="800" height="1298" loading="lazy" alt="Obaly-check: a form for choosing the countries an online shop ships to.">
-      <span class="work-t"><b>Obaly-check (in Slovak)</b><span>Three questions show an online shop in which EU countries it should check its packaging obligations.</span></span>
-    </a>
-  </div>
-</div></section>
-
+<section class="skc" id="vyskusajte"><div class="obal"><h2>Try it right away</h2><p>No registration, directly in your browser.</p><ul>
+<li><a class="sk" href="/en/our-work/crm/"><span class="rm"><img src="/img/ukazka-crm-en.webp" width="1200" height="760" loading="lazy" alt="CRM: enquiries sorted into stages from new enquiry to order"></span><b>CRM for enquiries</b><span class="t">Every enquiry from first contact to order, and today’s tasks, in one place.</span></a></li>
+<li><a class="sk" href="/en/ai-chatbots/#demo"><span class="rm"><img src="/img/ukazka-ai-asistent-en.webp" width="1100" height="487" loading="lazy" alt="AI assistant: a conversation with a prospect and four automatic steps after they leave their contact details"></span><b>AI assistant for your website</b><span class="t">Three assistants to try: a real estate agency, a financial adviser and customer support.</span></a></li>
+<li><a class="sk" href="/obaly-check/" hreflang="sk"><span class="rm"><img src="/img/ukazka-obaly-check.webp" width="800" height="1298" loading="lazy" alt="Obaly-check: a form with a choice of countries the online shop ships to"></span><b>Obaly-check (in Slovak)</b><span class="t">Answer three questions to see which EU countries’ packaging rules your online shop should check.</span></a></li>
+</ul></div></section>
 <!-- AKO PRACUJEME -->
-<section class="sec" id="ako-pracujeme"><div class="wrap">
-  <div class="sec-h">
-    <h2>How we work</h2>
-    <p>This is how custom software is built. For automation and websites the process is shorter.</p>
-  </div>
-  <ol class="flow flow-p">
-    <li class="card"><h3>Free analysis</h3><p>You show us how you do it today. We tell you what can be simplified and whether it is worth it.</p></li>
-    <li class="card"><h3>Written proposal</h3><p>Scope, stages, deadline and a fixed price. Then you decide.</p></li>
-    <li class="card"><h3>Work in stages</h3><p>We hand over each finished stage for you to try. You only pay for it after that.</p></li>
-    <li class="card"><h3>Launch</h3><p>We connect the solution to your programs, train your people and fix errors free of charge for 30 days.</p></li>
-    <li class="card"><h3>Support</h3><p>If you like, we keep looking after it. Monthly, with no lock-in.</p></li>
-  </ol>
-</div></section>
-
+<section class="po" id="ako-pracujeme"><div class="obal"><h2>From the first sentence to launch</h2><ol><li><h3>Free analysis</h3><p>You show us how you do it today. We tell you what can be simplified and whether it is worth it.</p></li><li><h3>Written proposal</h3><p>Scope, stages, deadline and a fixed price. Then you decide.</p></li><li><h3>Work in stages</h3><p>We hand over each finished stage for you to try. You only pay for it after that.</p></li><li><h3>Launch</h3><p>We connect the solution to your programs and train your people.</p></li><li><h3>Support</h3><p>If you like, we keep looking after it. Monthly, with no lock-in.</p></li></ol><p class="pozn">This is how custom software is built. For automation and websites the process is shorter.</p><ul class="zr"><li><b>A reply within 1 working day</b><span>Write to us and we will get back to you within one working day at the latest.</span></li><li><b>A fixed price, no extra charges</b><span>The amount in the written proposal stands. Anything you want on top, we price in advance.</span></li><li><b>You pay after delivery</b><span>We split custom software into stages. The invoice comes when the stage is finished.</span></li><li><b>30 days of free fixes</b><span>If an error shows up after launch, we fix it free of charge.</span></li></ul></div></section>
 <!-- O FIRME -->
-<section class="sec" id="o-firme"><div class="wrap">
-  <div class="about">
-    <div>
-      <h2>Who is behind it</h2>
-      <p>Axiona Group is a small software company near Spišská Nová Ves in Slovakia. The person who goes through your brief with you is the same person who builds the solution.</p>
-      <ol class="exp">
+<section class="ofi" id="o-firme"><div class="obal"><div class="dv"><div><h2>Who is behind it</h2><p class="uv1">Axiona Group is a small software company near Spišská Nová Ves in Slovakia. The person who goes through your brief with you is the same person who builds the solution.</p><ol>
         <li><b>Mechanical design</b><span>Five years of machine development (2014 to 2019). That is why we understand both drawings and production.</span></li>
         <li><b>Finance and real estate</b><span>Experience as a financial intermediary, plus a real estate licence. We know enquiries, contracts and spreadsheets from our own work.</span></li>
         <li><b>Software and AI</b><span>Since 2025, our own applications and smaller AI projects, including training AI.</span></li>
-      </ol>
-    </div>
-    <dl class="card facts-dl">
+      </ol></div><dl>
       <div><dt>Company name</dt><dd>Axiona Group s. r. o.</dd></div>
       <div><dt>Main activity</dt><dd>Computer programming (SK NACE 62.10)</dd></div>
       <div><dt>Company ID and tax ID</dt><dd>55 815 600, 2122102708</dd></div>
       <div><dt>Registered office</dt><dd>Za Kaštieľom 1308/2, 053 11 Smižany, Slovakia</dd></div>
       <div><dt>Where we work</dt><dd>The Košice and Prešov regions, remotely throughout Slovakia and the EU</dd></div>
       <div><dt>Contact</dt><dd><a href="tel:+421902087495">+421 902 087 495</a><br><a href="mailto:office@axiona-group.sk">office@axiona-group.sk</a></dd></div>
-    </dl>
-  </div>
-</div></section>
-
+    </dl></div></div></section>
 <!-- OTÁZKY -->
-<section class="sec" id="caste-otazky"><div class="wrap faq-wrap">
-  <div class="sec-h">
-    <h2>Frequently asked questions</h2>
-    <p>Have another question? Call us on <a href="tel:+421902087495">+421 902 087 495</a>.</p>
-  </div>
-  <div class="faq card">
-    <details><summary>What do I get in the free analysis?</summary><p>You show us how you do it today, for example a spreadsheet, an e-mail or a form. We tell you what can be simplified, where to start and whether it is worth doing at all. Then you get a written proposal with a fixed price and decide.</p></details>
-    <details><summary>How much does it cost?</summary><p>Automation, websites, the AI assistant, reports and the software for metal fabricators all have prices on this website. We price custom software after the analysis. Prices are final; we are not VAT-registered.</p></details>
-    <details><summary>When do I pay?</summary><p>You pay for custom software stage by stage, always after the stage has been delivered. For services with a monthly fee, the setup is paid before launch and the monthly fee in advance. The software for metal fabricators is paid in two parts, on signing and at launch, as shown in its price list.</p></details>
-    <details><summary>What if something doesn’t work after launch?</summary><p>We fix errors free of charge for 30 days after launch. After that, the agreed monthly support applies, or we give you a price for the fix in advance.</p></details>
-    <details><summary>Do we have to change our ERP or accounting system?</summary><p>No. We build on what you already use and hand the data over in a format your software can read.</p></details>
-    <details><summary>Can AI make a mistake?</summary><p>Yes. That is why AI only reads and prepares, a fixed formula does the calculations and your own people approve the important steps.</p></details>
-    <details><summary>Where will our data be?</summary><p>On your premises or on a server in the EU, as agreed. For sensitive documents we sign an NDA first.</p></details>
-  </div>
-</div></section>
-
+<section class="ota" id="caste-otazky"><div class="obal dv"><div><h2>Frequently asked questions</h2>
+    <p>Have another question? Call us on <a href="tel:+421902087495">+421 902 087 495</a>.</p></div><div><details><summary>What do I get in the free analysis?</summary><p>You show us how you do it today, for example a spreadsheet, an e-mail or a form. We tell you what can be simplified, where to start and whether it is worth doing at all. Then you get a written proposal with a fixed price and decide.</p></details>
+<details><summary>How much does it cost?</summary><p>Automation, websites, the AI assistant, reports and the software for metal fabricators all have prices on this website. We price custom software after the analysis. Prices are final; we are not VAT-registered.</p></details>
+<details><summary>When do I pay?</summary><p>You pay for custom software stage by stage, always after the stage has been delivered. For services with a monthly fee, the setup is paid before launch and the monthly fee in advance. The software for metal fabricators is paid in two parts, on signing and at launch, as shown in its price list.</p></details>
+<details><summary>What if something doesn’t work after launch?</summary><p>We fix errors free of charge for 30 days after launch. After that, the agreed monthly support applies, or we give you a price for the fix in advance.</p></details>
+<details><summary>Do we have to change our ERP or accounting system?</summary><p>No. We build on what you already use and hand the data over in a format your software can read.</p></details>
+<details><summary>Can AI make a mistake?</summary><p>Yes. That is why AI only reads and prepares, a fixed formula does the calculations and your own people approve the important steps.</p></details>
+<details><summary>Where will our data be?</summary><p>On your premises or on a server in the EU, as agreed. For sensitive documents we sign an NDA first.</p></details></div></div></section>
+</div><svg class="vrs inv" viewBox="0 0 1600 330" preserveAspectRatio="none" aria-hidden="true"><path d="M-40 -20L-40 210 0 221 40 228 80 228 120 222 160 211 200 200 240 195 280 199 320 209 360 223 400 237 440 248 480 256 520 262 560 270 600 281 640 295 680 306 720 312 760 309 800 296 840 276 880 255 920 238 960 227 1000 222 1040 220 1080 219 1120 215 1160 209 1200 204 1240 201 1280 204 1320 212 1360 221 1400 226 1440 225 1480 215 1520 201 1560 188 1600 179 1640 177L1640 -20Z" fill="none" stroke="#060c18" stroke-opacity=".1" stroke-width="14"/><path d="M-40 -20L-40 210 0 221 40 228 80 228 120 222 160 211 200 200 240 195 280 199 320 209 360 223 400 237 440 248 480 256 520 262 560 270 600 281 640 295 680 306 720 312 760 309 800 296 840 276 880 255 920 238 960 227 1000 222 1040 220 1080 219 1120 215 1160 209 1200 204 1240 201 1280 204 1320 212 1360 221 1400 226 1440 225 1480 215 1520 201 1560 188 1600 179 1640 177L1640 -20Z" fill="var(--l0)"/><path d="M-40 -20L-40 174 0 182 40 183 80 179 120 169 160 160 200 154 240 156 280 164 320 177 360 191 400 202 440 210 480 215 520 222 560 230 600 241 640 251 680 257 720 256 760 245 800 228 840 209 880 191 920 180 960 175 1000 174 1040 173 1080 171 1120 167 1160 162 1200 159 1240 161 1280 166 1320 174 1360 180 1400 180 1440 173 1480 161 1520 148 1560 139 1600 136 1640 141L1640 -20Z" fill="none" stroke="#060c18" stroke-opacity=".1" stroke-width="14"/><path d="M-40 -20L-40 174 0 182 40 183 80 179 120 169 160 160 200 154 240 156 280 164 320 177 360 191 400 202 440 210 480 215 520 222 560 230 600 241 640 251 680 257 720 256 760 245 800 228 840 209 880 191 920 180 960 175 1000 174 1040 173 1080 171 1120 167 1160 162 1200 159 1240 161 1280 166 1320 174 1360 180 1400 180 1440 173 1480 161 1520 148 1560 139 1600 136 1640 141L1640 -20Z" fill="var(--l1)"/><path d="M-40 -20L-40 135 0 138 40 135 80 128 120 119 160 113 200 113 240 120 280 131 320 144 360 155 400 163 440 168 480 173 520 179 560 188 600 196 640 202 680 202 720 194 760 179 800 162 840 145 880 134 920 128 960 127 1000 128 1040 127 1080 124 1120 120 1160 117 1200 117 1240 121 1280 128 1320 133 1360 134 1400 130 1440 120 1480 108 1520 99 1560 96 1600 99 1640 108L1640 -20Z" fill="none" stroke="#060c18" stroke-opacity=".1" stroke-width="14"/><path d="M-40 -20L-40 135 0 138 40 135 80 128 120 119 160 113 200 113 240 120 280 131 320 144 360 155 400 163 440 168 480 173 520 179 560 188 600 196 640 202 680 202 720 194 760 179 800 162 840 145 880 134 920 128 960 127 1000 128 1040 127 1080 124 1120 120 1160 117 1200 117 1240 121 1280 128 1320 133 1360 134 1400 130 1440 120 1480 108 1520 99 1560 96 1600 99 1640 108L1640 -20Z" fill="var(--l2)"/><path d="M-40 -20L-40 92 0 91 40 85 80 78 120 72 160 71 200 76 240 85 280 97 320 107 360 115 400 120 440 124 480 129 520 135 560 142 600 147 640 148 680 142 720 130 760 115 800 100 840 88 880 83 920 81 960 82 1000 83 1040 81 1080 78 1120 75 1160 74 1200 77 1240 82 1280 87 1320 89 1360 86 1400 78 1440 68 1480 60 1520 56 1560 58 1600 65 1640 75L1640 -20Z" fill="none" stroke="#060c18" stroke-opacity=".1" stroke-width="14"/><path d="M-40 -20L-40 92 0 91 40 85 80 78 120 72 160 71 200 76 240 85 280 97 320 107 360 115 400 120 440 124 480 129 520 135 560 142 600 147 640 148 680 142 720 130 760 115 800 100 840 88 880 83 920 81 960 82 1000 83 1040 81 1080 78 1120 75 1160 74 1200 77 1240 82 1280 87 1320 89 1360 86 1400 78 1440 68 1480 60 1520 56 1560 58 1600 65 1640 75L1640 -20Z" fill="var(--l3)"/><path d="M-40 -20L-40 46 0 42 40 36 80 30 120 29 160 32 200 40 240 50 280 60 320 67 360 72 400 75 440 79 480 83 520 88 560 93 600 94 640 90 680 80 720 67 760 54 800 43 840 37 880 36 920 37 960 38 1000 37 1040 35 1080 33 1120 31 1160 33 1200 37 1240 41 1280 43 1320 42 1360 36 1400 28 1440 20 1480 16 1520 17 1560 22 1600 31 1640 40L1640 -20Z" fill="none" stroke="#060c18" stroke-opacity=".1" stroke-width="14"/><path d="M-40 -20L-40 46 0 42 40 36 80 30 120 29 160 32 200 40 240 50 280 60 320 67 360 72 400 75 440 79 480 83 520 88 560 93 600 94 640 90 680 80 720 67 760 54 800 43 840 37 880 36 920 37 960 38 1000 37 1040 35 1080 33 1120 31 1160 33 1200 37 1240 41 1280 43 1320 42 1360 36 1400 28 1440 20 1480 16 1520 17 1560 22 1600 31 1640 40L1640 -20Z" fill="var(--l4)"/></svg></div>
 <!-- KONTAKT -->
-<section class="sec" id="kontakt"><div class="wrap">
-  <div class="ask">
-    <div class="card dark ask-txt">
-      <h2>Tell us what takes up your time</h2>
-      <p>The analysis is free and commits you to nothing. A few sentences in your own words are enough.</p>
-      <ol class="mini">
-        <li>We get back to you within one working day.</li>
-        <li>We go through how you do it today and tell you what is worth doing.</li>
-        <li>You get a written proposal with a fixed price.</li>
-      </ol>
-      <p class="direct"><a href="tel:+421902087495">+421 902 087 495</a><a href="mailto:office@axiona-group.sk">office@axiona-group.sk</a></p>
-    </div>
-    <div>
-      <form class="form card" id="askForm" data-zdroj="Web EN – úvodná stránka" data-pred="Dopyt z úvodnej stránky" novalidate>
-        <label><span>Full name</span><input id="aName" type="text" autocomplete="name" required></label>
-        <label><span>Company</span><input id="aFirm" type="text" autocomplete="organization" required></label>
-        <label><span>E-mail</span><input id="aMail" type="email" autocomplete="email" required></label>
-        <label><span>Phone</span><input id="aTel" type="tel" autocomplete="tel" required></label>
-        <label class="full"><span>What you want to solve <small>optional</small></span><textarea id="aMsg" rows="4"></textarea></label>
-        <label class="hp" aria-hidden="true">Company website<input id="aHp" type="text" name="company_website" tabindex="-1" autocomplete="off"></label>
-        <p class="form-err" id="aErr" role="alert" hidden></p>
-        <button class="btn btn-big" type="submit">Send enquiry <svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
-        <p class="form-note">We use the phone number only for this enquiry. We process data according to our <a href="/en/privacy.html">privacy policy</a>.</p>
-      </form>
-      <div class="sent card" id="askSent" hidden tabindex="-1">
-        <h3>Thank you, we have your enquiry.</h3>
-        <p>We will get back to you within one working day.</p>
-      </div>
-    </div>
-  </div>
-</div></section>
-
+<section class="kon" id="kontakt"><div><h2>Why are your lights still on?</h2>
+<form class="form1" id="askForm" data-zdroj="Web EN – úvodná stránka" data-pred="Dopyt z úvodnej stránky" novalidate>
+<div class="v1"><label for="aMsg">Tell us in one sentence. The analysis is free.</label><div class="bx"><textarea id="aMsg" rows="1" placeholder="For example: every evening I retype enquiries into Excel"></textarea><button class="dalej" type="button">Next</button></div></div>
+<div class="v2"><h3>How can we reach you?</h3>
+<label>Full name<input id="aName" type="text" autocomplete="name" required></label>
+<label>Company<input id="aFirm" type="text" autocomplete="organization" required></label>
+<label>E-mail<input id="aMail" type="email" autocomplete="email" required></label>
+<label>Phone<input id="aTel" type="tel" autocomplete="tel" required></label>
+<label class="hp" aria-hidden="true">Company website<input id="aHp" type="text" name="company_website" tabindex="-1" autocomplete="off"></label>
+<p class="err" id="aErr" role="alert" hidden></p>
+<p class="no ods"><button type="submit">Send</button><span>We use the phone number only for this enquiry. We process data according to our <a href="/en/privacy.html">privacy policy</a>.</span></p></div>
+</form>
+<div class="hot" id="askSent" hidden tabindex="-1"><h3>Thank you. We have received your enquiry.</h3><p>We will get back to you within one working day.</p></div>
+<p class="stavs" aria-live="polite"></p>
+<p class="pri2">Rather talk directly? <a href="tel:+421902087495">+421 902 087 495</a> <a href="mailto:office@axiona-group.sk">office@axiona-group.sk</a></p></div></section>
 </main>
-
+<div class="ost"><div class="obal"><p>Who it’s for:</p><a href="#kovovyroba">Metal fabricators</a><a href="#kancelaria">Offices</a><a href="#sklad">Warehouses and service</a><a href="#obchod">Shops</a><a href="#realitka">Real estate agencies</a><a href="#remeselnik">Tradespeople</a></div></div>
 <footer><div class="wrap">
   <div class="foot">
     <div>
@@ -533,7 +397,7 @@
       </ul>
     </div>
   </div>
-  <p class="legal">© 2026 Axiona Group s. r. o., Za Kaštieľom 1308/2, 053 11 Smižany, Slovakia. Company ID 55 815 600, tax ID 2122102708, not VAT-registered. Registered in the Business Register of the Municipal Court Košice, Section: Sro, Insert No. 57994/V.</p>
+  <p class="legal">© 2027 Axiona Group s. r. o., Za Kaštieľom 1308/2, 053 11 Smižany, Slovakia. Company ID 55 815 600, tax ID 2122102708, not VAT-registered. Registered in the Business Register of the Municipal Court Košice, Section: Sro, Insert No. 57994/V.</p>
 </div></footer>
 
 <div class="mcta" id="mcta"><a class="btn" href="#kontakt" data-cta="mobil">Free analysis</a></div>
@@ -546,7 +410,11 @@
   </div>
 </div>
 
-<script src="/site.js?v=20270102b" defer></script>
-<script src="/mf.js?v=20270102b" defer></script>
+<script>window.UV={"chyba":"missing, ask the customer","neuv":"not stated","nic":"This text has none of the details an enquiry usually contains. Try another e-mail.","citaj":"Read the e-mail","uprav":"Edit text","skop":"Copied, paste it into Excel","neskop":"The browser did not allow copying","hod":["hour","hours","hours"],"hodk":["hour","hours","hours"],"rok":"a month, {x} a year","veta":"Manual work takes us about {x} a week. Most of it is ","pis":"Type and watch the windows.","zhas":"The lights are going out…","doma":"Everyone is home. The wires keep working."}</script>
+<script src="/site.js?v=20270102c" defer></script>
+<script src="/mf.js?v=20270102c" defer></script>
+<script src="/citaj.js?v=20270102c" defer></script>
+<script src="/uvod.js?v=20270102c" defer></script>
+<script src="/skuska.js?v=20270102c" defer></script>
 </body>
 </html>

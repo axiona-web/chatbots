@@ -577,23 +577,26 @@ footer{border-top:1px solid var(--border2);padding:40px 48px}
 <!-- Google Analytics -->
 <!-- Google Analytics: načíta sa až po súhlase s analytickými cookies (bez súhlasu žiadny request na Google) -->
 <script>window.axionaLoadGA=function(){if(window.__gaLoaded)return;window.__gaLoaded=true;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("consent","default",{analytics_storage:"granted",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});gtag("js",new Date());gtag("config","G-TCK43PYDBN");var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-TCK43PYDBN";document.head.appendChild(s);};(function(){var c=(document.cookie.match(/(?:^|; )cookie_consent=([^;]*)/)||[])[1]||"";if(c==="all"||c.indexOf("analytics")!==-1)window.axionaLoadGA();})();</script>
+<link rel="preload" as="image" href="/img/udolie/obchod-den-m.webp" media="(max-width:720px)" fetchpriority="high">
+<link rel="preload" as="image" href="/img/udolie/obchod-den.webp" media="(min-width:721px)" fetchpriority="high">
 <link rel="stylesheet" href="/theme.css?v=6">
-<link rel="preload" href="/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/onest-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geologica-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geologica-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/skin.css?v=20270102a">
 <link rel="stylesheet" href="/hlavicka.css?v=1">
+<link rel="stylesheet" href="/udolie.css?v=20270102c">
 <link rel="stylesheet" href="/logo.css?v=1">
-<script src="/theme.js?v=2" defer></script>
+<script src="/theme.js?v=3" defer></script>
 <link rel="alternate" type="text/markdown" href="/llms.txt" title="Axiona Group – súhrn pre AI asistentov">
 </head>
-<body>
+<body class="sc">
 <style>
 @media(max-width:600px){.comparison-table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
 </style>
 
 <!-- NAV -->
 <nav>
-  <a class="logo ax-logo" href="/" aria-label="Axiona Group"><svg viewBox="0 0 196 123" aria-hidden="true"><g class="mk-l"><line x1="34" y1="61" x2="76" y2="31"/><line x1="34" y1="61" x2="76" y2="91"/><line x1="76" y1="31" x2="118" y2="11"/><line x1="76" y1="31" x2="118" y2="61"/><line x1="76" y1="31" x2="118" y2="111"/><line x1="76" y1="91" x2="118" y2="11"/><line x1="76" y1="91" x2="118" y2="61"/><line x1="76" y1="91" x2="118" y2="111"/><line x1="118" y1="11" x2="144" y2="61"/><line x1="118" y1="111" x2="144" y2="61"/></g><line class="mk-a" x1="118" y1="61" x2="134" y2="61"/><circle class="mk-o dim" cx="118" cy="11" r="6"/><circle class="mk-o dim" cx="118" cy="111" r="6"/><circle class="mk-o go" cx="34" cy="61" r="8.5"/><circle class="mk-o go" cx="76" cy="91" r="8.5"/><circle class="mk-f" cx="76" cy="31" r="8"/><circle class="mk-f" cx="118" cy="61" r="8"/><circle class="mk-r" cx="144" cy="61" r="10"/><circle class="mk-f" cx="144" cy="61" r="4.5"/><path class="mk-r" d="M154 61H178M166 53L178 61L166 69"/></svg><span class="ax-wm" aria-hidden="true"><span class="w">Axiona</span><span class="g">GROUP</span></span></a>
+  <a class="logo ax-logo ax-logo--dark" href="/" aria-label="Axiona Group"><svg viewBox="0 0 196 123" aria-hidden="true"><g class="mk-l"><line x1="34" y1="61" x2="76" y2="31"/><line x1="34" y1="61" x2="76" y2="91"/><line x1="76" y1="31" x2="118" y2="11"/><line x1="76" y1="31" x2="118" y2="61"/><line x1="76" y1="31" x2="118" y2="111"/><line x1="76" y1="91" x2="118" y2="11"/><line x1="76" y1="91" x2="118" y2="61"/><line x1="76" y1="91" x2="118" y2="111"/><line x1="118" y1="11" x2="144" y2="61"/><line x1="118" y1="111" x2="144" y2="61"/></g><line class="mk-a" x1="118" y1="61" x2="134" y2="61"/><circle class="mk-o dim" cx="118" cy="11" r="6"/><circle class="mk-o dim" cx="118" cy="111" r="6"/><circle class="mk-o go" cx="34" cy="61" r="8.5"/><circle class="mk-o go" cx="76" cy="91" r="8.5"/><circle class="mk-f" cx="76" cy="31" r="8"/><circle class="mk-f" cx="118" cy="61" r="8"/><circle class="mk-r" cx="144" cy="61" r="10"/><circle class="mk-f" cx="144" cy="61" r="4.5"/><path class="mk-r" d="M154 61H178M166 53L178 61L166 69"/></svg><span class="ax-wm" aria-hidden="true"><span class="w">Axiona</span><span class="g">GROUP</span></span></a>
   <div class="nav-links">
     <details class="nav-more"><summary>Riešenia</summary><div class="nav-drop">
       <a href="/vyvoj-softveru/">Softvér na mieru</a>
@@ -613,9 +616,9 @@ footer{border-top:1px solid var(--border2);padding:40px 48px}
 </nav>
 
 <!-- HERO -->
-<section class="hero">
+<section class="hero uv uv-obchod">
   <div class="hero-inner">
-    <h1>AI chatbot pre firmy:<br>zachyťte dopyty, ktoré vám dnes odchádzajú <em>bez&nbsp;odpovede</em></h1>
+    <h1>AI chatbot pre firmy: <br>zachyťte dopyty, ktoré vám dnes odchádzajú <em>bez&nbsp;odpovede</em></h1>
     <p class="hero-sub">Nasadíme AI chatbota, ktorý odpovie na otázky, kvalifikuje záujemcu a pošle kontakt rovno vám — do e-mailu, Google Sheets alebo CRM.</p>
     <div class="hero-actions">
       <button class="btn-primary" onclick="scroll2('kontakt')">Nezáväzná konzultácia</button>
@@ -627,7 +630,7 @@ footer{border-top:1px solid var(--border2);padding:40px 48px}
       <div class="trust-item"><span class="trust-check">✓</span>Kontakty rovno do e-mailu</div>
       <div class="trust-item"><span class="trust-check">✓</span>Funguje 24/7 bez obsluhy</div>
     </div>
-  </div>
+  </div><svg class="vrs" viewBox="0 0 1600 330" preserveAspectRatio="none" aria-hidden="true"><path d="M-40 350L-40 135 0 141 40 145 80 143 120 135 160 123 200 110 240 103 280 103 320 110 360 122 400 131 440 136 480 133 520 126 560 116 600 107 640 101 680 96 720 89 760 78 800 62 840 43 880 26 920 16 960 17 1000 26 1040 42 1080 59 1120 74 1160 83 1200 89 1240 93 1280 100 1320 109 1360 120 1400 127 1440 129 1480 124 1520 115 1560 105 1600 99 1640 102L1640 350Z" fill="none" stroke="#060c18" stroke-opacity=".1" stroke-width="14"/><path d="M-40 350L-40 135 0 141 40 145 80 143 120 135 160 123 200 110 240 103 280 103 320 110 360 122 400 131 440 136 480 133 520 126 560 116 600 107 640 101 680 96 720 89 760 78 800 62 840 43 880 26 920 16 960 17 1000 26 1040 42 1080 59 1120 74 1160 83 1200 89 1240 93 1280 100 1320 109 1360 120 1400 127 1440 129 1480 124 1520 115 1560 105 1600 99 1640 102L1640 350Z" fill="var(--l0)"/><path d="M-40 350L-40 181 0 185 40 185 80 179 120 168 160 157 200 149 240 147 280 153 320 163 360 172 400 178 440 176 480 170 520 161 560 152 600 145 640 140 680 134 720 126 760 112 800 96 840 81 880 71 920 70 960 77 1000 92 1040 108 1080 122 1120 132 1160 137 1200 141 1240 146 1280 153 1320 162 1360 169 1400 172 1440 169 1480 161 1520 152 1560 146 1600 146 1640 154L1640 350Z" fill="none" stroke="#060c18" stroke-opacity=".1" stroke-width="14"/><path d="M-40 350L-40 181 0 185 40 185 80 179 120 168 160 157 200 149 240 147 280 153 320 163 360 172 400 178 440 176 480 170 520 161 560 152 600 145 640 140 680 134 720 126 760 112 800 96 840 81 880 71 920 70 960 77 1000 92 1040 108 1080 122 1120 132 1160 137 1200 141 1240 146 1280 153 1320 162 1360 169 1400 172 1440 169 1480 161 1520 152 1560 146 1600 146 1640 154L1640 350Z" fill="var(--l1)"/><path d="M-40 350L-40 225 0 226 40 221 80 213 120 203 160 195 200 192 240 196 280 204 320 213 360 219 400 219 440 214 480 205 520 197 560 189 600 184 640 180 680 173 720 162 760 149 800 135 840 126 880 124 920 129 960 142 1000 157 1040 170 1080 180 1120 186 1160 189 1200 192 1240 198 1280 205 1320 211 1360 215 1400 213 1440 207 1480 199 1520 193 1560 192 1600 197 1640 207L1640 350Z" fill="none" stroke="#060c18" stroke-opacity=".1" stroke-width="14"/><path d="M-40 350L-40 225 0 226 40 221 80 213 120 203 160 195 200 192 240 196 280 204 320 213 360 219 400 219 440 214 480 205 520 197 560 189 600 184 640 180 680 173 720 162 760 149 800 135 840 126 880 124 920 129 960 142 1000 157 1040 170 1080 180 1120 186 1160 189 1200 192 1240 198 1280 205 1320 211 1360 215 1400 213 1440 207 1480 199 1520 193 1560 192 1600 197 1640 207L1640 350Z" fill="var(--l2)"/><path d="M-40 350L-40 266 0 264 40 257 80 248 120 241 160 238 200 240 240 246 280 254 320 260 360 262 400 258 440 250 480 242 520 235 560 229 600 225 640 220 680 212 720 201 760 190 800 181 840 178 880 182 920 192 960 205 1000 218 1040 228 1080 234 1120 236 1160 239 1200 242 1240 248 1280 253 1320 257 1360 257 1400 252 1440 245 1480 240 1520 238 1560 241 1600 249 1640 260L1640 350Z" fill="none" stroke="#060c18" stroke-opacity=".1" stroke-width="14"/><path d="M-40 350L-40 266 0 264 40 257 80 248 120 241 160 238 200 240 240 246 280 254 320 260 360 262 400 258 440 250 480 242 520 235 560 229 600 225 640 220 680 212 720 201 760 190 800 181 840 178 880 182 920 192 960 205 1000 218 1040 228 1080 234 1120 236 1160 239 1200 242 1240 248 1280 253 1320 257 1360 257 1400 252 1440 245 1480 240 1520 238 1560 241 1600 249 1640 260L1640 350Z" fill="var(--l3)"/><path d="M-40 350L-40 306 0 301 40 294 80 287 120 283 160 284 200 289 240 296 280 302 320 304 360 301 400 295 440 287 480 280 520 275 560 271 600 267 640 261 680 252 720 243 760 235 800 232 840 235 880 243 920 254 960 266 1000 275 1040 281 1080 284 1120 285 1160 287 1200 291 1240 296 1280 299 1320 300 1360 297 1400 291 1440 286 1480 283 1520 286 1560 292 1600 301 1640 309L1640 350Z" fill="none" stroke="#060c18" stroke-opacity=".1" stroke-width="14"/><path d="M-40 350L-40 306 0 301 40 294 80 287 120 283 160 284 200 289 240 296 280 302 320 304 360 301 400 295 440 287 480 280 520 275 560 271 600 267 640 261 680 252 720 243 760 235 800 232 840 235 880 243 920 254 960 266 1000 275 1040 281 1080 284 1120 285 1160 287 1200 291 1240 296 1280 299 1320 300 1360 297 1400 291 1440 286 1480 283 1520 286 1560 292 1600 301 1640 309L1640 350Z" fill="var(--l4)"/></svg>
 </section>
 <!-- DEMO -->
 <section id="demo">
@@ -1040,47 +1043,46 @@ footer{border-top:1px solid var(--border2);padding:40px 48px}
 </section>
 
 <!-- FOOTER -->
-<footer>
-  <div class="footer-inner">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <span class="logo ax-logo ax-logo--dark" role="img" aria-label="Axiona Group"><svg viewBox="0 0 196 123" aria-hidden="true"><g class="mk-l"><line x1="34" y1="61" x2="76" y2="31"/><line x1="34" y1="61" x2="76" y2="91"/><line x1="76" y1="31" x2="118" y2="11"/><line x1="76" y1="31" x2="118" y2="61"/><line x1="76" y1="31" x2="118" y2="111"/><line x1="76" y1="91" x2="118" y2="11"/><line x1="76" y1="91" x2="118" y2="61"/><line x1="76" y1="91" x2="118" y2="111"/><line x1="118" y1="11" x2="144" y2="61"/><line x1="118" y1="111" x2="144" y2="61"/></g><line class="mk-a" x1="118" y1="61" x2="134" y2="61"/><circle class="mk-o dim" cx="118" cy="11" r="6"/><circle class="mk-o dim" cx="118" cy="111" r="6"/><circle class="mk-o go" cx="34" cy="61" r="8.5"/><circle class="mk-o go" cx="76" cy="91" r="8.5"/><circle class="mk-f" cx="76" cy="31" r="8"/><circle class="mk-f" cx="118" cy="61" r="8"/><circle class="mk-r" cx="144" cy="61" r="10"/><circle class="mk-f" cx="144" cy="61" r="4.5"/><path class="mk-r" d="M154 61H178M166 53L178 61L166 69"/></svg><span class="ax-wm" aria-hidden="true"><span class="w">Axiona</span><span class="g">GROUP</span></span></span>
-        <div class="fb-desc">Digitálny partner a vývoj softvéru pre malé a stredné firmy.</div>
-      </div>
-      <div>
-        <div class="footer-col-title">Služby</div>
-        <div class="footer-links">
-          <a href="/vyvoj-softveru/">Softvér na mieru</a>
-          <a href="/ai-chatboty/">AI chatboty</a>
-          <a href="/weby/">Tvorba webov</a>
-          <a href="/automatizacie/">Automatizácie</a>
-          <a href="/data-reporty/">Dáta a reporty</a>
-          <a href="/audity/">Audit webu</a>
-          <a href="/reality/">Ponuka pre členov Realitnej únie SR</a>
-          <a href="/mfgi/">Pre kovovýroby (MFGI)</a>
-          <a href="/llms.txt" title="Axiona Group – súhrn pre AI asistentov">Súhrn pre AI asistentov</a>
-          <a href="https://projekty.axiona-group.sk/" target="_blank" rel="noopener" title="Neverejná časť, len pre pozvaných">Projekty (pre pozvaných)</a>
-          <a onclick="scroll2('kontakt')">Kontakt</a>
-        </div>
-      </div>
-      <div>
-        <div class="footer-col-title">Právne</div>
-        <div class="footer-links">
-          <a href="/privacy.html">Ochrana osobných údajov</a>
-          <a href="/terms.html">Obchodné podmienky</a>
-          <a href="/cookies.html">Cookies</a>
-        </div>
-      </div>
+<footer><svg class="vrs inv" viewBox="0 0 1600 330" preserveAspectRatio="none" aria-hidden="true"><path d="M-40 -20L-40 210 0 221 40 228 80 228 120 222 160 211 200 200 240 195 280 199 320 209 360 223 400 237 440 248 480 256 520 262 560 270 600 281 640 295 680 306 720 312 760 309 800 296 840 276 880 255 920 238 960 227 1000 222 1040 220 1080 219 1120 215 1160 209 1200 204 1240 201 1280 204 1320 212 1360 221 1400 226 1440 225 1480 215 1520 201 1560 188 1600 179 1640 177L1640 -20Z" fill="none" stroke="#060c18" stroke-opacity=".1" stroke-width="14"/><path d="M-40 -20L-40 210 0 221 40 228 80 228 120 222 160 211 200 200 240 195 280 199 320 209 360 223 400 237 440 248 480 256 520 262 560 270 600 281 640 295 680 306 720 312 760 309 800 296 840 276 880 255 920 238 960 227 1000 222 1040 220 1080 219 1120 215 1160 209 1200 204 1240 201 1280 204 1320 212 1360 221 1400 226 1440 225 1480 215 1520 201 1560 188 1600 179 1640 177L1640 -20Z" fill="var(--l0)"/><path d="M-40 -20L-40 174 0 182 40 183 80 179 120 169 160 160 200 154 240 156 280 164 320 177 360 191 400 202 440 210 480 215 520 222 560 230 600 241 640 251 680 257 720 256 760 245 800 228 840 209 880 191 920 180 960 175 1000 174 1040 173 1080 171 1120 167 1160 162 1200 159 1240 161 1280 166 1320 174 1360 180 1400 180 1440 173 1480 161 1520 148 1560 139 1600 136 1640 141L1640 -20Z" fill="none" stroke="#060c18" stroke-opacity=".1" stroke-width="14"/><path d="M-40 -20L-40 174 0 182 40 183 80 179 120 169 160 160 200 154 240 156 280 164 320 177 360 191 400 202 440 210 480 215 520 222 560 230 600 241 640 251 680 257 720 256 760 245 800 228 840 209 880 191 920 180 960 175 1000 174 1040 173 1080 171 1120 167 1160 162 1200 159 1240 161 1280 166 1320 174 1360 180 1400 180 1440 173 1480 161 1520 148 1560 139 1600 136 1640 141L1640 -20Z" fill="var(--l1)"/><path d="M-40 -20L-40 135 0 138 40 135 80 128 120 119 160 113 200 113 240 120 280 131 320 144 360 155 400 163 440 168 480 173 520 179 560 188 600 196 640 202 680 202 720 194 760 179 800 162 840 145 880 134 920 128 960 127 1000 128 1040 127 1080 124 1120 120 1160 117 1200 117 1240 121 1280 128 1320 133 1360 134 1400 130 1440 120 1480 108 1520 99 1560 96 1600 99 1640 108L1640 -20Z" fill="none" stroke="#060c18" stroke-opacity=".1" stroke-width="14"/><path d="M-40 -20L-40 135 0 138 40 135 80 128 120 119 160 113 200 113 240 120 280 131 320 144 360 155 400 163 440 168 480 173 520 179 560 188 600 196 640 202 680 202 720 194 760 179 800 162 840 145 880 134 920 128 960 127 1000 128 1040 127 1080 124 1120 120 1160 117 1200 117 1240 121 1280 128 1320 133 1360 134 1400 130 1440 120 1480 108 1520 99 1560 96 1600 99 1640 108L1640 -20Z" fill="var(--l2)"/><path d="M-40 -20L-40 92 0 91 40 85 80 78 120 72 160 71 200 76 240 85 280 97 320 107 360 115 400 120 440 124 480 129 520 135 560 142 600 147 640 148 680 142 720 130 760 115 800 100 840 88 880 83 920 81 960 82 1000 83 1040 81 1080 78 1120 75 1160 74 1200 77 1240 82 1280 87 1320 89 1360 86 1400 78 1440 68 1480 60 1520 56 1560 58 1600 65 1640 75L1640 -20Z" fill="none" stroke="#060c18" stroke-opacity=".1" stroke-width="14"/><path d="M-40 -20L-40 92 0 91 40 85 80 78 120 72 160 71 200 76 240 85 280 97 320 107 360 115 400 120 440 124 480 129 520 135 560 142 600 147 640 148 680 142 720 130 760 115 800 100 840 88 880 83 920 81 960 82 1000 83 1040 81 1080 78 1120 75 1160 74 1200 77 1240 82 1280 87 1320 89 1360 86 1400 78 1440 68 1480 60 1520 56 1560 58 1600 65 1640 75L1640 -20Z" fill="var(--l3)"/><path d="M-40 -20L-40 46 0 42 40 36 80 30 120 29 160 32 200 40 240 50 280 60 320 67 360 72 400 75 440 79 480 83 520 88 560 93 600 94 640 90 680 80 720 67 760 54 800 43 840 37 880 36 920 37 960 38 1000 37 1040 35 1080 33 1120 31 1160 33 1200 37 1240 41 1280 43 1320 42 1360 36 1400 28 1440 20 1480 16 1520 17 1560 22 1600 31 1640 40L1640 -20Z" fill="none" stroke="#060c18" stroke-opacity=".1" stroke-width="14"/><path d="M-40 -20L-40 46 0 42 40 36 80 30 120 29 160 32 200 40 240 50 280 60 320 67 360 72 400 75 440 79 480 83 520 88 560 93 600 94 640 90 680 80 720 67 760 54 800 43 840 37 880 36 920 37 960 38 1000 37 1040 35 1080 33 1120 31 1160 33 1200 37 1240 41 1280 43 1320 42 1360 36 1400 28 1440 20 1480 16 1520 17 1560 22 1600 31 1640 40L1640 -20Z" fill="var(--l4)"/></svg><div class="wrap">
+  <div class="foot">
+    <div>
+      <a class="logo ax-logo ax-logo--dark" href="/" aria-label="Axiona Group, úvodná stránka"><svg viewBox="0 0 196 123" aria-hidden="true"><g class="mk-l"><line x1="34" y1="61" x2="76" y2="31"/><line x1="34" y1="61" x2="76" y2="91"/><line x1="76" y1="31" x2="118" y2="11"/><line x1="76" y1="31" x2="118" y2="61"/><line x1="76" y1="31" x2="118" y2="111"/><line x1="76" y1="91" x2="118" y2="11"/><line x1="76" y1="91" x2="118" y2="61"/><line x1="76" y1="91" x2="118" y2="111"/><line x1="118" y1="11" x2="144" y2="61"/><line x1="118" y1="111" x2="144" y2="61"/></g><line class="mk-a" x1="118" y1="61" x2="134" y2="61"/><circle class="mk-o dim" cx="118" cy="11" r="6"/><circle class="mk-o dim" cx="118" cy="111" r="6"/><circle class="mk-o go" cx="34" cy="61" r="8.5"/><circle class="mk-o go" cx="76" cy="91" r="8.5"/><circle class="mk-f" cx="76" cy="31" r="8"/><circle class="mk-f" cx="118" cy="61" r="8"/><circle class="mk-r" cx="144" cy="61" r="10"/><circle class="mk-f" cx="144" cy="61" r="4.5"/><path class="mk-r" d="M154 61H178M166 53L178 61L166 69"/></svg><span class="ax-wm" aria-hidden="true"><span class="w">Axiona</span><span class="g">GROUP</span></span></a>
+      <p>Digitálny partner a vývoj softvéru pre malé a stredné firmy.</p>
     </div>
-    <div class="footer-bottom">
-      <div class="footer-copy">© 2026 Axiona Group s. r. o. Všetky práva vyhradené.<span class="footer-company">IČO: 55 815 600 · DIČ: 2122102708 · Nie sme platiteľom DPH<br>Zapísaná v Obchodnom registri Mestského súdu Košice, oddiel: Sro, vložka č. 57994/V</span></div>
-      <div class="footer-legal">
-        <a href="/privacy.html">Ochrana osobných údajov</a>
-        <a href="/terms.html">Obchodné podmienky</a>
-      </div>
+    <div>
+      <h3>Softvér</h3>
+      <ul>
+        <li><a href="/vyvoj-softveru/">Softvér na mieru</a></li>
+        <li><a href="/automatizacie/">Automatizácie</a></li>
+        <li><a href="/ai-chatboty/">AI asistent na web</a></li>
+        <li><a href="/ukazky-prace/">Referencie a ukážky</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Weby a dáta</h3>
+      <ul>
+        <li><a href="/weby/">Tvorba webov</a></li>
+        <li><a href="/data-reporty/">Dáta a reporty</a></li>
+        <li><a href="/audity/">Audit webu a e-shopu</a></li>
+        <li><a href="/reality/">Pre realitné kancelárie</a></li>
+        <li><a href="/mfgi/">Pre kovovýroby (MFGI)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Axiona Group</h3>
+      <ul>
+        <li><a href="mailto:office@axiona-group.sk">office@axiona-group.sk</a></li>
+        <li><a href="tel:+421902087495">0902 087 495</a></li>
+        <li><a href="/privacy.html">Ochrana osobných údajov</a></li>
+        <li><a href="/terms.html">Obchodné podmienky</a></li>
+        <li><a href="/cookies.html">Cookies</a></li>
+        <li><a href="/llms.txt" title="Axiona Group – súhrn pre AI asistentov">Súhrn pre AI asistentov</a></li>
+        <li><a href="https://projekty.axiona-group.sk/" target="_blank" rel="noopener" title="Neverejná časť, len pre pozvaných">Projekty (pre pozvaných)</a></li>
+      </ul>
     </div>
   </div>
-</footer>
+  <p class="legal">© 2027 Axiona Group s. r. o., Za Kaštieľom 1308/2, 053 11 Smižany. IČO 55 815 600, DIČ 2122102708, nie sme platiteľom DPH. Zapísaná v Obchodnom registri Mestského súdu Košice, oddiel Sro, vložka č. 57994/V.</p>
+</div></footer>
 
 <!-- STICKY MOBILE CTA -->
 <div class="sticky-cta">

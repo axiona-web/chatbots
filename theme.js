@@ -11,4 +11,13 @@
       document.querySelectorAll('.theme-toggle').forEach(label);
     });
   });
+  /* Hlavička nad obrázkom: pri posunutí dostane podklad; logo má na tmavom podklade svetlú verziu. */
+  var body=document.body;
+  if(body.classList.contains('sc')){
+    var lg=document.querySelector('nav .ax-logo'),hl=function(){
+      var p=window.scrollY>24;body.classList.toggle('pas',p);
+      if(lg)lg.classList.toggle('ax-logo--dark',!p||root.dataset.theme==='dark');
+    };
+    addEventListener('scroll',hl,{passive:true});new MutationObserver(hl).observe(root,{attributes:true,attributeFilter:['data-theme']});hl();
+  }
 })();

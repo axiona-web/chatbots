@@ -32,7 +32,7 @@ SWITCH_LABEL = {"sk": "Jazyk", "en": "Language", "de": "Sprache"}
 
 # URL podľa jazyka; None = stránka v jazyku neexistuje (prepínač vedie na domovskú stránku jazyka)
 PAGES = {
-    "home":          {"sk": "/", "en": "/en/", "de": "/de/"},
+    "home":          {"sk": "/", "en": "/en/", "de": "/de/", "manual": True},
     "vyvoj-softveru": {"sk": "/vyvoj-softveru/", "en": "/en/software-development/", "de": "/de/softwareentwicklung/"},
     "ukazky-prace":  {"sk": "/ukazky-prace/", "en": "/en/our-work/", "de": "/de/arbeitsproben/"},
     "crm":           {"sk": "/ukazky-prace/crm/", "en": "/en/our-work/crm/", "de": "/de/arbeitsproben/crm/"},
