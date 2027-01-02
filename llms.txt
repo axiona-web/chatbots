@@ -20,8 +20,14 @@ Sľuby zákazníkom:
 ## Projekty z praxe (zverejnené so súhlasom)
 
 - Pilotná prevádzka MFGI v slovenskej kovovýrobe (firma neuvedená menom): v pilote sa príprava cenovej ponuky skrátila o 90 %. Je to výsledok jedného pilotu, nie prísľub pre každú firmu.
-- [Poistka pod Lupou](https://poistkapodlupou.sk/): vlastný projekt, web o poistení, kde AI prečíta nahranú poistnú zmluvu, s porovnaním zmlúv a kalkulačkami.
+- [Poistka pod Lupou](https://poistkapodlupou.sk/): web pre poistenie a financie, kde AI prečíta nahranú poistnú zmluvu, s porovnaním zmlúv a kalkulačkami.
 - František Nálepka, domáci majster: jednostránkový web pre živnostníka, pred spustením.
+
+Automatizácie, ktoré sme postavili pre vlastnú prevádzku:
+- Dopyt z formulára alebo od AI asistenta príde e-mailom a zapíše sa do tabuľky.
+- Keď zákazník odpíše „áno“, AI prejde jeho web a e-mailom mu odíde jednostranový audit v PDF.
+- Z objednávky v tabuľke sa vystaví faktúra a PDF odíde zákazníkovi (zatiaľ overené na skúšobných objednávkach).
+- Týždenný report návštevnosti z Google Analytics a Search Console príde do e-mailu.
 
 Prax, z ktorej firma vychádza: päť rokov strojárskej konštrukcie a vývoja strojov (2014 až 2019), financie a reality, od roku 2025 vlastné aplikácie a menšie projekty v oblasti AI.
 
